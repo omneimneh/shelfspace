@@ -150,7 +150,8 @@ We took posters that Commons lists as public domain, or that a distributor relea
 Most new movies have no streaming services yet, because we do not want to invent more of them.
 
 ### Regions near Lebanon
-Railway, Supabase, and Backblaze have no region in the Middle East. We use Amsterdam and Frankfurt, which are close to Lebanon and to each other.
+Railway, Supabase, and Backblaze have no region in the Middle East. We use Amsterdam for the app and the images, and Ireland for the database.
+Supabase chose Ireland when we asked for Europe. Frankfurt is closer, but moving means a new project, and the gain is small.
 The distance between the API and the database matters most, because one page can need several queries.
 
 ### Unused uploads

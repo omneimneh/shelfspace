@@ -8,7 +8,7 @@ None of the three services has a region in the Middle East. These are the closes
 | Service | Region |
 | --- | --- |
 | Railway | EU West (Amsterdam), for both services |
-| Supabase | Central EU (Frankfurt), `eu-central-1` |
+| Supabase | Ireland, `eu-west-1` |
 | Backblaze B2 | EU Central (Amsterdam) |
 
 Supabase cannot move a project. Pick the region when you create it.
