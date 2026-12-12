@@ -7,3 +7,6 @@ coverage/
 # Prettier pads Markdown tables, which makes agent files larger to read.
 *.md
 apps/api/schema.graphql
+
+# Rendered by packages/emails.
+apps/api/src/email/templates/

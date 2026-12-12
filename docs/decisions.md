@@ -122,6 +122,10 @@ A lawyer should confirm this before launch, and again if we add analytics.
 ### React Router in framework mode
 It gives server rendering, page metadata, and correct status codes, and it fits a separate API. Next.js was the main alternative, but it is heavier to self-host.
 
+### Designed emails
+React Email has components that work in old mail apps. The designs are rendered ahead, so the API needs no React at run time.
+The emails have no images, so nothing is blocked and nothing tracks the reader.
+
 ### Own site server
 The stock React Router server logs full addresses, and those hold the secret tokens of email links. Our `server.js` is a few lines on the same Express parts.
 It also sends the security headers. Each page gets a content security policy that only runs our own scripts.

@@ -1,0 +1,15 @@
+Shelfspace
+
+
+YOUR SEAT IS WAITING
+
+Confirm that this address is yours. Then sign in, and start your watchlist.
+
+Confirm my email {{link}}
+
+Or copy this address into your browser:
+{{link}}
+
+----------------------------------------
+
+The link works for one hour. If you did not sign up, ignore this email.

@@ -5,7 +5,8 @@ People join with an email and a password, confirm the email, and then sign in. A
 ## Code map
 - `apps/api/src/features/accounts/auth.ts`: every Better Auth setting
 - `apps/api/src/features/accounts/`: passwords, emails, the allowed routes, and the `viewer` query
-- `apps/api/src/email/`: prints emails, or sends them with Resend
+- `apps/api/src/email/`: fills in the email templates, and prints them or sends them with Resend
+- `packages/emails/`: the design of each email, built with React Email
 - `apps/web/app/site/features/account/`: the forms, and the calls to the API
 - `apps/web/app/site/pages/`: one file for each step, such as `sign-up.tsx`
 
@@ -32,6 +33,8 @@ There is no default admin account. Sign up, confirm the email, and run `pnpm mak
 
 ## See the emails
 Locally, the API prints each email with its link in the `pnpm dev` output. Production refuses to start unless `EMAIL_DELIVERY=resend`.
+
+The API cannot run React files, so it sends templates that are rendered ahead. After a design change, run `pnpm emails` and commit the new files. A test fails if they are old. Open a file from `apps/api/src/email/templates/` in a browser to see the design.
 
 ## Test
 `pnpm --filter @shelfspace/api test accounts`

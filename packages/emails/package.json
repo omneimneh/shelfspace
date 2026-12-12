@@ -1,0 +1,20 @@
+{
+  "name": "@shelfspace/emails",
+  "description": "The design of every email, rendered to files that the API fills in",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "render": "vitest run --update"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-email": "6.11.20",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

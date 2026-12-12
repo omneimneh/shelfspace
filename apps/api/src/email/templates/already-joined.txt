@@ -1,0 +1,14 @@
+Shelfspace
+
+
+YOU ALREADY HAVE A SEAT
+
+Someone tried to sign up with this address, but it already has an account. If it was you, sign in instead.
+
+Sign in {{site}}/sign-in
+
+Forgot your password? Choose a new one {{site}}/forgot-password
+
+----------------------------------------
+
+If it was not you, ignore this email. Nothing has changed.

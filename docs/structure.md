@@ -11,6 +11,7 @@ One repository with pnpm workspaces. The reasons are in [decisions.md](decisions
 | `apps/web/app/root.tsx`, `routes.ts` | The thin shell that joins both areas |
 | `apps/api/` | The GraphQL API, the database schema, and the seed. See [features/api.md](features/api.md). |
 | `apps/e2e/` | Journeys through the built site in a real browser. `apps/api/src/testing/serve.ts` runs their API. |
+| `packages/emails/` | The design of every email. `pnpm emails` renders it to files for the API. |
 | `packages/api-client/` | How the site and admin servers call the API, with typed queries |
 | `packages/ui/` | The design system and shared components, with its own Storybook and tests |
 

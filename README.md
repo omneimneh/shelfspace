@@ -37,6 +37,7 @@ The tests do not need Docker. Before the first one, run `pnpm --filter @shelfspa
 | --- | --- |
 | `pnpm check` | Format, lint, types, and all tests |
 | `pnpm test` | Unit, API, and component tests |
+| `pnpm emails` | Render the email designs for the API |
 | `pnpm journeys` | Visits the built site as a visitor, member, and admin |
 | `pnpm scan` | Known vulnerabilities in packages |
 | `pnpm storybook` | Shows each UI component at port 6006 |

@@ -1,4 +1,10 @@
-export type Email = { to: string; subject: string; text: string };
+export type Email = {
+  to: string;
+  subject: string;
+  html: string;
+  /** The same message for mail apps that do not show designs. */
+  text: string;
+};
 
 /** Sends in the background. Waiting would show callers whether an account exists. */
 export type SendEmail = (email: Email) => void;
