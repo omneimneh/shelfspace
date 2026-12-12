@@ -1,4 +1,106 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/anybody/wdth.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
 
 /* Tailwind skips node_modules, so it must be told to scan this package. */
-@source '.';
+@source '..';
+
+@theme {
+  --color-background: #0a0908;
+  --color-panel: #1b1713;
+  --color-control: #26211c;
+  --color-line: #3a332c;
+  --color-edge: #6b6055;
+  --color-foreground: #f6efe2;
+  --color-muted: #b9ad9c;
+  --color-accent: #ffb23e;
+
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-title: 'Anybody Variable', Impact, sans-serif;
+
+  --radius-control: 4px;
+  --ease-spring: cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Like hover, but it also follows items that move under a still mouse. */
+@custom-variant hovered {
+  @media (hover: hover) {
+    &:is(:hover:not([data-moving] *), [data-hovered]) {
+      @slot;
+    }
+  }
+}
+
+/* Outside the layers, so it wins over the cursor of any item. */
+[data-dragging],
+[data-dragging] * {
+  cursor: grabbing;
+}
+
+@utility title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+@utility condensed {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-stretch: 66%;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+@utility gutter {
+  padding-inline: max(1rem, 3vw);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  button,
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      /* biome-ignore-start lint/complexity/noImportantStyles: must win over every component style. */
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+      /* biome-ignore-end lint/complexity/noImportantStyles: end of the reset. */
+    }
+  }
+}

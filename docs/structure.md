@@ -10,7 +10,7 @@ One repository with pnpm workspaces. The reasons are in [DECISIONS.md](../DECISI
 | `apps/web/app/admin/` | Pages and features for catalog and user management |
 | `apps/web/app/root.tsx`, `routes.ts` | The thin shell that joins both areas |
 | `apps/api/` | The Node API, and later the database schema and seed. Empty until its framework is chosen. |
-| `packages/ui/` | The design system and shared components |
+| `packages/ui/` | The design system and shared components, with its own Storybook and tests |
 
 ## Boundaries
 
@@ -19,12 +19,29 @@ One repository with pnpm workspaces. The reasons are in [DECISIONS.md](../DECISI
 - Code needed by both areas goes into a package. Do not add a shared folder inside `apps/web`.
 - Admin URLs start with `/admin`. Hiding an admin page is not security, so the API checks every permission.
 
+Everything in `packages/ui` is a generic part, such as a shelf or a dialog. Its API rules are in [design-system.md](design-system.md). Movie data and URLs stay in the app.
+
 A lint rule in `biome.json` fails the checks when an import crosses the site and admin boundary.
 
 ## Features
 
 Each area has its own route list in `routes.ts`, and its page files in `pages/`. Put a feature in `site/features/<name>/` or `admin/features/<name>/`, with its components, data access, and tests together.
 Use the same feature name in the API, so both sides are easy to find.
+
+## Design system folders
+
+Components live in `packages/ui/src/<group>/<component>/`, with their story and tests beside them.
+
+| Group | Contents |
+| --- | --- |
+| `foundations` | Colors, type, fonts, and the icon list |
+| `controls` | Buttons, choice groups, search, and switches |
+| `overlays` | Dialogs and menus |
+| `layout` | Top bar, footer, and logo |
+| `cinema` | Shelves, scenes, film strips, the range dial, and other movie parts |
+| `gestures` | Shared hooks for dragging and swiping, not components |
+
+Each component has its own entry in `package.json`, such as `@shelfspace/ui/button`. Add the entry when you add a component.
 
 ## Move admin to its own app
 

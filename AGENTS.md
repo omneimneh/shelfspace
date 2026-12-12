@@ -78,6 +78,7 @@ Run these from the repository root. They need Node 26 and pnpm 12.
 | --- | --- |
 | `pnpm install` | Install packages |
 | `pnpm dev` | Run the web app with live reload |
+| `pnpm storybook` | Show the design system at port 6006 |
 | `pnpm build` | Build for production |
 | `pnpm check` | Run format, lint, type, and test checks |
 | `pnpm format` | Format all files |

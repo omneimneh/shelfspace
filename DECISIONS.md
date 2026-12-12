@@ -64,6 +64,21 @@ The trade-off is that a change to a shared component can affect both areas, so e
 | Linting | Biome | typescript-eslint does not support TypeScript 7 yet, checked on 2026-12-12. |
 | Styling | Tailwind 4 | Design system colors become shared tokens. |
 | Tests | Vitest and Playwright | Fast unit tests, and real browser tests for full flows. |
+| Component preview | Storybook | It shows and tests each component without running the app. |
+| Icons | Lucide | ISC license, a consistent line style, and one file per icon keeps bundles small. |
+
+### Own component library on Ark UI
+Shelfspace needs its own look, so a styled library such as MUI would mean fighting its design. We build our own components instead.
+Ark UI gives those components their behavior without any styles. It is well tested and widely used, and Chakra UI is built on it.
+It handles keyboard use, focus, screen readers, and right-to-left languages, which are hard to get right alone.
+Each component has a Storybook story. Stories with interactions run as browser tests, so the design system can be checked without the app.
+Storybook needs the TypeScript 6 compiler to read component props, so only the `ui` package installs it next to TypeScript 7.
+
+
+### Motion for thrown rows
+Dragging with a mouse needs real momentum, and browsers do not offer it. Motion calculates the glide, has an MIT license, and adds about 2 KB.
+Rows still use normal browser scrolling, so touch, trackpads, and the keyboard keep working. Our code handles the drag and the hover effects.
+Embla replaces normal scrolling and assumes a 60 Hz screen. Blossom loses momentum on faster screens. Flickity needs a paid or GPL license.
 
 ### GraphQL API
 The site and admin need different slices of the same movie data. GraphQL lets each page ask for exactly what it shows, in one request.
@@ -114,4 +129,6 @@ In production with real users, we would move to a costlier database plan with ba
 - **Rejected designs:** the author also rejected the second round. It was striking, but it looked like an art gallery and not like a movie site.
 - **Missed feature:** the AI left trailers out of the movie page. The author caught this and called it very important.
 - **Corrected structure:** the AI proposed UI components inside the web app. The author asked for a separate package and a clear boundary between the site and admin.
+- **Reorganized code:** the AI kept all components in one flat folder. The author asked for folders by group, which makes the library easier to browse.
+- **Neutral component names:** the AI gave basic components themed names, such as a "theater" dialog. The author asked for neutral ones, so the parts stay reusable.
 - **Simplified suggestion:** the AI proposed writing our own parental guidance. The author asked for a link to existing guidance instead, which needs no upkeep.

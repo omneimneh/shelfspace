@@ -1,0 +1,16 @@
+# Third-party notices
+
+Shelfspace ships these works. Each license allows commercial use.
+
+| Work | License | Copyright |
+| --- | --- | --- |
+| [Anybody](https://github.com/Etcetera-Type-Co/Anybody) font | [SIL OFL 1.1](https://openfontlicense.org) | The Anybody Project Authors |
+| [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) font | [SIL OFL 1.1](https://openfontlicense.org) | The Hanken Grotesk Project Authors |
+| [Lucide](https://lucide.dev) icons | ISC, and MIT for icons from Feather | Lucide Icons and Contributors, Cole Bemis |
+| [Ark UI](https://ark-ui.com) | MIT | Chakra UI |
+| [Motion](https://motion.dev) | MIT | Motion B.V. |
+| [React](https://react.dev) | MIT | Meta Platforms, Inc. and affiliates |
+| [React Router](https://reactrouter.com) | MIT | React Training LLC, Remix Software Inc., Shopify Inc. |
+
+Movie facts come from [Wikidata](https://www.wikidata.org) under CC0.
+Posters and film frames come from Wikimedia Commons. The site's image credits page lists each one.

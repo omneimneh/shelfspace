@@ -4,9 +4,58 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/foundations/styles.css",
+    "./fonts": "./src/foundations/fonts.ts",
+    "./icons": "./src/foundations/icons.ts",
+    "./button": "./src/controls/button/button.tsx",
+    "./choice-group": "./src/controls/choice-group/choice-group.tsx",
+    "./dialog": "./src/overlays/dialog/dialog.tsx",
+    "./film-strip": "./src/cinema/film-strip/film-strip.tsx",
+    "./logo": "./src/layout/logo/logo.tsx",
+    "./page-footer": "./src/layout/page-footer/page-footer.tsx",
+    "./poster-fan": "./src/cinema/poster-fan/poster-fan.tsx",
+    "./range-dial": "./src/cinema/range-dial/range-dial.tsx",
+    "./scene": "./src/cinema/scene/scene.tsx",
+    "./search-field": "./src/controls/search-field/search-field.tsx",
+    "./shelf": "./src/cinema/shelf/shelf.tsx",
+    "./switch": "./src/controls/switch/switch.tsx",
+    "./top-bar": "./src/layout/top-bar/top-bar.tsx"
   },
   "dependencies": {
+    "@ark-ui/react": "5.40.2",
+    "@fontsource-variable/anybody": "5.3.1",
+    "@fontsource-variable/hanken-grotesk": "5.3.1",
+    "lucide-react": "1.90.0",
+    "motion": "15.0.2",
     "tailwindcss": "catalog:"
+  },
+  "scripts": {
+    "storybook": "storybook dev --port 6006 --no-open",
+    "storybook:build": "storybook build",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "11.0.4",
+    "@storybook/addon-vitest": "11.0.4",
+    "@storybook/react-vite": "11.0.4",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.66.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "storybook": "11.0.4",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
   }
 }

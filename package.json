@@ -8,19 +8,19 @@
   },
   "scripts": {
     "dev": "pnpm --filter @shelfspace/web dev",
+    "storybook": "pnpm --filter @shelfspace/ui storybook",
     "build": "pnpm -r build",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "biome lint --error-on-warnings .",
     "typecheck": "pnpm -r typecheck",
-    "test": "vitest run --passWithNoTests",
+    "test": "pnpm -r test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "scan": "pnpm audit"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "prettier": "3.10.2",
-    "prettier-plugin-tailwindcss": "0.8.1",
-    "vitest": "5.1.2"
+    "prettier-plugin-tailwindcss": "0.8.1"
   }
 }

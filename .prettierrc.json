@@ -1,5 +1,5 @@
 {
   "singleQuote": true,
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./packages/ui/src/styles.css"
+  "tailwindStylesheet": "./packages/ui/src/foundations/styles.css"
 }
