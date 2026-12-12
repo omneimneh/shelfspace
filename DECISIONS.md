@@ -65,6 +65,11 @@ The trade-off is that a change to a shared component can affect both areas, so e
 | Styling | Tailwind 4 | Design system colors become shared tokens. |
 | Tests | Vitest and Playwright | Fast unit tests, and real browser tests for full flows. |
 
+### GraphQL API
+The site and admin need different slices of the same movie data. GraphQL lets each page ask for exactly what it shows, in one request.
+The trade-off is more setup than REST, and caching needs care because most requests use one address.
+
+
 ### React Router in framework mode
 It gives server rendering, page metadata, and correct status codes, and it fits a separate API. Next.js was the main alternative, but it is heavier to self-host.
 

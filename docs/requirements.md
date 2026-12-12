@@ -66,10 +66,10 @@ The answer is both: the frontend is what users see, and the backend carries secu
 - A 3D reel of posters helps people who cannot decide what to watch.
 - Admins can import movies, review possible duplicates, and publish or unpublish them. Imports start as drafts.
 - Rotten Tomatoes and Metacritic scores stay hidden behind an off switch until their owners give permission.
+- The API uses GraphQL.
 - The app must be useful while it has few users. Outside data fills gaps, and empty sections stay hidden or invite an action.
 
 ## Open questions
 
-- Is the API GraphQL or REST? GraphQL is preferred, but not confirmed.
 - Which API framework and auth solution do we use?
 - Which address on the Cloudflare domain sends email?
