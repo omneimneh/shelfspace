@@ -149,6 +149,18 @@ The seed has 306 movies. Their facts come from Wikidata, and their synopses were
 We took posters that Commons lists as public domain, or that a distributor released under Creative Commons. A few newer labels looked wrong, so we left those movies out.
 Most new movies have no streaming services yet, because we do not want to invent more of them.
 
+### Regions near Lebanon
+Railway, Supabase, and Backblaze have no region in the Middle East. We use Amsterdam and Frankfurt, which are close to Lebanon and to each other.
+The distance between the API and the database matters most, because one page can need several queries.
+
+### Unused uploads
+Someone can upload a poster and then leave the form. New uploads wait in their own folder, and the bucket deletes old ones itself.
+A daily job that compares the bucket with the database would also work, but it is one more thing to run and watch.
+
+### One database address
+Prisma guides often show a pooled address and a direct one. That helps serverless apps, which open many short connections.
+Our API runs all the time and keeps few connections, so the session pooler serves both queries and migrations.
+
 ### Docker images
 The site and the API have one image each, so each can restart and grow alone. Both run as a user that cannot change the app's files.
 Packages come straight from the lockfile, so an image gets the same versions that the tests used.

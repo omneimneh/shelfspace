@@ -32,4 +32,5 @@ This needs only Docker and the `.env` file from step 1. It builds the app as pro
 
 - [DECISIONS.md](DECISIONS.md): why the app is built this way
 - [docs/structure.md](docs/structure.md): where everything is
+- [docs/deployment.md](docs/deployment.md): how to put it online
 - [docs/features/](docs/features/): how each feature works
