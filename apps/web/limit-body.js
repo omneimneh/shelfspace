@@ -15,6 +15,7 @@ export function limitBody(request, response, next) {
   const length = Number(headers['content-length'] ?? Number.NaN);
   const isAdmin = /^\/admin(\/|\.|$)/i.test(path);
   if (length <= (isAdmin ? ADMIN_FORM : SMALL_FORM)) return next();
-  response.set('connection', 'close');
+  // Throws the rest away. Hanging up early would hide the answer.
+  request.resume();
   response.status(Number.isNaN(length) ? 411 : 413).end();
 }
