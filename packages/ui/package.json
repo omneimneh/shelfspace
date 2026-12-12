@@ -20,6 +20,7 @@
     "./page-footer": "./src/layout/page-footer/page-footer.tsx",
     "./poster-fan": "./src/cinema/poster-fan/poster-fan.tsx",
     "./range-dial": "./src/cinema/range-dial/range-dial.tsx",
+    "./reel": "./src/cinema/reel/reel.tsx",
     "./scene": "./src/cinema/scene/scene.tsx",
     "./search-field": "./src/controls/search-field/search-field.tsx",
     "./select": "./src/controls/select/select.tsx",

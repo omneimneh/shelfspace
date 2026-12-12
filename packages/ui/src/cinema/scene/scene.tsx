@@ -7,7 +7,7 @@ import {
   useState,
 } from 'react';
 import { useSwipe } from '../../gestures/use-swipe.ts';
-import { type Dust, startDust } from './dust.ts';
+import { type Dust, startDust } from '../dust/dust.ts';
 
 export type SceneFrame = {
   src: string;
