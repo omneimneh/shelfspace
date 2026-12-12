@@ -8,6 +8,7 @@ import { data, redirect } from 'react-router';
 import { paths } from '../../paths.ts';
 import { ask, toSignIn } from '../viewer/ask.server.ts';
 import { explainProblems, type Outcome } from '../viewer/outcome.server.ts';
+import { readForm } from '../viewer/read-form.server.ts';
 import { type MovieValues, readMovie } from './movie-values.server.ts';
 import { publishMovie, rowFields, unpublishMovie } from './movies.server.ts';
 
@@ -127,11 +128,9 @@ async function saveForm(
 ): Promise<Response | FormOutcome> {
   const cookie = readSessionCookie(request);
   if (!cookie) throw toSignIn(request);
-  // Reading the form keeps all of it in memory, so check its size first.
-  const size = Number(request.headers.get('content-length') ?? Number.NaN);
-  if (!(size <= LARGEST_FORM))
+  const form = await readForm(request, LARGEST_FORM);
+  if (!form)
     return { problem: 'This image is too large. Use a file of up to 2 MB.' };
-  const form = await request.formData();
   let upload = String(form.get('upload') ?? '');
   try {
     const image = form.get('image');

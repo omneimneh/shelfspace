@@ -8,13 +8,22 @@ import { describeGaps } from './statuses.ts';
 export type MovieTableProps = {
   movies: MovieRow[];
   canPublish: boolean;
+  /** Scores need permission from their owners, so they can be off. */
+  showsScores: boolean;
   onPublish: (movie: MovieRow) => void;
   onUnpublish: (movie: MovieRow) => void;
+};
+
+const criticsColumn: TableColumn<MovieRow> = {
+  header: 'Critics',
+  wideOnly: true,
+  cell: ({ scores }) => (scores ? `${scores.rottenTomatoes}%` : 'None yet'),
 };
 
 export function MovieTable({
   movies,
   canPublish,
+  showsScores,
   onPublish,
   onUnpublish,
 }: MovieTableProps) {
@@ -29,6 +38,7 @@ export function MovieTable({
       cell: (movie) => <Status movie={movie} />,
     },
     { header: 'Genre', wideOnly: true, cell: ({ genre }) => genre },
+    ...(showsScores ? [criticsColumn] : []),
     {
       header: 'Trailer',
       wideOnly: true,

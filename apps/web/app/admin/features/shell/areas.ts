@@ -7,6 +7,7 @@ const areas: { name: string; to: string; needs: Permission[] }[] = [
     to: paths.movies,
     needs: ['EDIT_MOVIES', 'PUBLISH_MOVIES', 'DELETE_MOVIES'],
   },
+  { name: 'Import', to: paths.import, needs: ['EDIT_MOVIES'] },
   { name: 'Members', to: paths.members, needs: ['SEE_MEMBERS'] },
   { name: 'Roles', to: paths.roles, needs: ['MANAGE_ROLES'] },
 ];

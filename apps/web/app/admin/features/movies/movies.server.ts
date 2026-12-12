@@ -17,6 +17,9 @@ export const rowFields = graphql(`
     glow
     directors
     trailerId
+    scores {
+      rottenTomatoes
+    }
     status
     gaps
     poster {
@@ -47,6 +50,7 @@ const MoviesQuery = graphql(
       ) {
         totalCount
         readyCount
+        showsScores
         movies {
           ...MovieRow
         }
@@ -83,6 +87,7 @@ export async function loadMovies(request: Request) {
     page,
     pageCount: Math.max(1, Math.ceil(adminMovies.totalCount / PAGE_SIZE)),
     readyCount: adminMovies.readyCount,
+    showsScores: adminMovies.showsScores,
     movies: adminMovies.movies,
     drafts: isWholeList ? drafts.movies : [],
     permissions: viewer?.permissions ?? [],

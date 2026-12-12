@@ -139,6 +139,11 @@ A new app has few ratings and reviews, so outside data makes it useful from the 
 
 The streaming terms do not license posters or descriptions, so we do not use them. We store results to stay within the request limit.
 
+### Imports from Wikidata
+The importer uses the official Wikidata and Wikimedia Commons APIs. Both are open for commercial use, and neither needs a key.
+IMDb ids work as search terms only. We never read IMDb pages, because its terms forbid scraping.
+People decide on possible duplicates, because two movies can share a title and year. Dracula (1931) has an English and a Spanish version.
+
 ### Prisma 7
 Prisma 7 is the newest stable major version, and its GraphQL plugin supports it. The Drizzle plugin depends on a Drizzle release candidate.
 The npm `latest` tag for `prisma` points to a version 8 release candidate, so we must pin version 7 for every Prisma package.
@@ -175,3 +180,5 @@ In production with real users, we would move to a costlier database plan with ba
 - **Rejected component:** the AI used the browser's select, although the author had chosen Ark UI. The author said it did not look good, so the AI rebuilt it on Ark UI.
 - **Rejected background:** the AI put a movie photo behind the sign-in form. The author asked for a procedural film animation and a list of member benefits.
 - **Wrong answer:** the AI said NestJS does not work with TypeScript 7. The author doubted it. Only the NestJS build tool fails, and there are workarounds.
+- **Simplified suggestion:** the AI drafted an "Archived" status for movies. The author saw that a draft already does the same, so we left it out.
+- **Caught early:** the author warned about rate limits. The first bulk import did hit one, so the importer now names itself and waits between requests.

@@ -94,6 +94,7 @@ export default function Movies({ loaderData }: Route.ComponentProps) {
             <MovieTable
               movies={movies}
               canPublish={canPublish}
+              showsScores={loaderData.showsScores}
               onPublish={publish}
               onUnpublish={({ id }) => send('unpublish', id)}
             />

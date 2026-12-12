@@ -4,6 +4,7 @@ export const paths = {
   movies: '/admin/movies',
   newMovie: '/admin/movies/new',
   movie: (id: string) => `/admin/movies/${id}`,
+  import: '/admin/import',
   members: '/admin/members',
   roles: '/admin/roles',
   newRole: '/admin/roles/new',
