@@ -1,6 +1,6 @@
 # Project structure
 
-One repository with pnpm workspaces. The reasons are in [DECISIONS.md](../DECISIONS.md).
+One repository with pnpm workspaces. The reasons are in [decisions.md](decisions.md).
 
 ## Map
 

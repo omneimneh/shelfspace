@@ -1,7 +1,7 @@
 # Shelfspace
 
 Shelfspace is a production-grade movie library web app, built from zero. Books may follow later as a separate feature.
-Scope: [docs/requirements.md](docs/requirements.md). Decisions and reasons: [DECISIONS.md](DECISIONS.md).
+Scope: [docs/requirements.md](docs/requirements.md). Decisions and reasons: [docs/decisions.md](docs/decisions.md).
 
 Decided: React Router in framework mode with server rendering, a GraphQL API on Yoga and Pothos, TypeScript, Prisma 7, Docker, Railway, Supabase Postgres, and Backblaze B2. The user decides everything else in the stack.
 

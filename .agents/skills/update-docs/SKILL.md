@@ -18,7 +18,9 @@ Update docs in the same change as the code. Skip this for small fixes that make 
 | Folders, boundaries, and where code goes | `docs/structure.md` |
 | Colors, type, shared UI parts, and motion rules | `docs/design-system.md` |
 | Setup and usage for people | `README.md` |
-| Lasting decisions and AI usage | `DECISIONS.md` |
+| Lasting decisions, with reasons | `docs/decisions.md` |
+| The short version for reviewers, with AI usage | `DECISIONS.md`, under 900 words |
+| How to use the GraphQL API | `docs/api-guide.md` |
 
 State each fact in one place and link to it elsewhere.
 

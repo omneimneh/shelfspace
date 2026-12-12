@@ -1,6 +1,11 @@
 # Shelfspace
 
 A movie library for people who cannot pick what to watch.
+See it at https://shelfspace.omneimneh.com.
+
+- **Visitors** search, filter, and browse 306 movies, or throw a 3D reel of posters and watch what it stops on.
+- **Members** keep a private Watchlist and a list of what they have watched.
+- **Curators** add, edit, publish, and import movies. **Admins** also manage members, and create roles with their own permissions.
 
 ## Run it locally
 
@@ -26,11 +31,37 @@ This needs only Docker and the `.env` file from step 1. It builds the app as pro
 
 ## Check it
 
-`pnpm check` runs the format, lint, type, and test checks. The tests do not need Docker.
+The tests do not need Docker.
+
+| Command | What it checks |
+| --- | --- |
+| `pnpm check` | Format, lint, types, and all tests |
+| `pnpm test` | Unit, API, and component tests |
+| `pnpm scan` | Known vulnerabilities in packages |
+| `pnpm storybook` | Shows each UI component at port 6006 |
+
+## How it was built
+
+The stack is TypeScript everywhere. React Router 8 renders the pages, and Tailwind and Ark UI build the interface.
+The API uses Yoga, Pothos, Prisma, and Postgres. Better Auth handles sign-in.
+
+```
+Browser ──> Site (React Router) ──> API (GraphQL) ──> Postgres
+                                        └──────────> Image bucket
+```
+
+1. **Rules first.** [AGENTS.md](AGENTS.md) and its skills set the standards for code, security, licenses, and docs. The original brief is kept in [docs/requirements.md](docs/requirements.md).
+2. **Design next.** Three rounds of drafts led to a dark movie theater with lit shelves. The UI came before the API, so the API has only what pages need.
+3. **One feature at a time.** Each has its code, tests, and a short doc together, and the same name on the site and in the API.
+4. **Licensed content only.** Movie facts come from Wikidata, and posters from Wikimedia Commons. The site credits each image.
+5. **The same images everywhere.** The Docker images that run locally also run in production.
+
+AI wrote much of the code under the author's direction. [DECISIONS.md](DECISIONS.md) says where it helped and where it was wrong.
 
 ## Read more
 
 - [DECISIONS.md](DECISIONS.md): why the app is built this way
+- [docs/api-guide.md](docs/api-guide.md): how to use the GraphQL API
 - [docs/structure.md](docs/structure.md): where everything is
 - [docs/deployment.md](docs/deployment.md): how to put it online
 - [docs/features/](docs/features/): how each feature works

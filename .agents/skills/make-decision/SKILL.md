@@ -9,7 +9,7 @@ The user owns product and tech stack decisions. Your job is to make each choice 
 
 ## 1. Understand
 
-- Read `docs/requirements.md`, and `DECISIONS.md` if it exists. Do not reopen a settled decision without new facts.
+- Read `docs/requirements.md`, and `docs/decisions.md`. Do not reopen a settled decision without new facts.
 - Separate what is known from what you assume.
 
 ## 2. Research
@@ -29,9 +29,11 @@ The user owns product and tech stack decisions. Your job is to make each choice 
 
 ## 4. Record
 
-Add lasting decisions to `DECISIONS.md` in the repository root. Create it with the first decision. It has exactly two sections:
+Add lasting decisions to `docs/decisions.md`. It has two sections:
 
 - **Architecture & trade-offs:** the choice, the reason, rejected options, shortcuts, and what production would do differently.
-- **AI usage:** the tools used, their purpose, and where AI output was wrong, rejected, or rewritten, and why.
+- **AI suggestions that changed:** where AI output was wrong, rejected, or rewritten, and why.
+
+`DECISIONS.md` in the root is the short version that reviewers read. Keep it under 900 words, with exactly two sections. Change it only for a key decision.
 
 Keep entries short and factual. Never invent a reason, a mistake, or a user opinion. The user must be able to defend every line.
