@@ -17,18 +17,15 @@ export async function loader({ request }: Route.LoaderArgs) {
     featured,
     listed: await getListedMovies(request, slugs),
     thisYear: new Date().getFullYear(),
-    siteUrl: process.env.SITE_URL,
   };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) =>
-  pageMeta({
-    title: 'Shelfspace | Find a movie to watch tonight',
+export const meta = ({ matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: 'Find a movie to watch tonight',
     description:
       'Browse classic and new movies by genre, age, and streaming service. Watch trailers, or spin the reel when nobody can pick.',
     path: '/',
-    image: loaderData?.featured[0]?.scene.src,
-    siteUrl: loaderData?.siteUrl,
   });
 
 export default function Home({ loaderData }: Route.ComponentProps) {

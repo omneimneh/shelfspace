@@ -18,6 +18,7 @@ import {
   ListedMovie,
 } from '../features/lists/listed-movie.tsx';
 import { getList, setList } from '../features/lists/lists.server.ts';
+import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/lists';
 
@@ -65,10 +66,13 @@ export async function action({ request, url }: Route.ActionArgs) {
   return { problem: await change(request, form) };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) => [
-  { title: `${loaderData?.name ?? 'My lists'} | Shelfspace` },
-  { name: 'robots', content: 'noindex' },
-];
+export const meta = ({ loaderData, matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: loaderData?.name ?? 'My lists',
+    description: 'The movies you want to watch, and the ones you have seen.',
+    path: paths.lists,
+    isPrivate: true,
+  });
 
 const invites: Record<ListName, string> = {
   WATCHLIST: 'Nothing is waiting for you yet. Add a movie you want to see.',

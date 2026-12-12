@@ -9,3 +9,6 @@ export async function loader({ request }: Route.LoaderArgs) {
     headers: { 'cache-control': 'private, max-age=60' },
   });
 }
+
+// React Router drops the headers of a loader unless the page asks for them.
+export const headers = ({ loaderHeaders }: Route.HeadersArgs) => loaderHeaders;

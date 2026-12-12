@@ -10,7 +10,7 @@ import { movieStructuredData } from '../features/movie/structured-data.ts';
 import { WatchNext } from '../features/movie/watch-next.tsx';
 import { WhereToWatch } from '../features/movie/where-to-watch.tsx';
 import { MessagePage } from '../features/shell/message-page.tsx';
-import { pageMeta } from '../page-meta.ts';
+import { pageMeta, readSiteUrl } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/movie';
 
@@ -21,27 +21,29 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     getListChoices(request, params.slug),
   ]);
   if (!movieData) throw data(null, { status: 404 });
-  return { movieData, listed, choices, siteUrl: process.env.SITE_URL };
+  return { movieData, listed, choices };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) => {
+export const meta = ({ loaderData, matches }: Route.MetaArgs) => {
   if (!loaderData) {
     return [
       { title: 'Movie not found | Shelfspace' },
       { name: 'robots', content: 'noindex' },
     ];
   }
-  const { movieData, siteUrl } = loaderData;
+  const { movieData } = loaderData;
   const { movie, scene } = movieData;
   return [
-    ...pageMeta({
-      title: `${movie.title} (${movie.year}) | Shelfspace`,
+    ...pageMeta(matches, {
+      title: `${movie.title} (${movie.year})`,
       description: movie.overview,
       path: paths.movie(movie.slug),
-      image: scene?.src ?? movie.poster.src,
-      siteUrl,
+      image: {
+        ...(scene ?? movie.poster),
+        alt: scene ? `A scene from ${movie.title}` : `Poster of ${movie.title}`,
+      },
     }),
-    { 'script:ld+json': movieStructuredData(movieData, siteUrl) },
+    { 'script:ld+json': movieStructuredData(movieData, readSiteUrl(matches)) },
   ];
 };
 

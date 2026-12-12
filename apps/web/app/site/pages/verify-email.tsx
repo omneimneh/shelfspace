@@ -1,16 +1,22 @@
 import { data, Link, redirect } from 'react-router';
 import { explain } from '../features/account/account-form.ts';
-import { accountMeta } from '../features/account/account-meta.ts';
 import {
   AccountForm,
   AccountLinks,
   AccountPage,
 } from '../features/account/account-page.tsx';
 import { verifyEmail } from '../features/account/auth.server.ts';
+import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/verify-email';
 
-export const meta = () => accountMeta('Confirm your email');
+export const meta = ({ matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: 'Confirm your email',
+    description: 'One last step before you can sign in.',
+    path: paths.verifyEmail,
+    isPrivate: true,
+  });
 
 export async function action({ request }: Route.ActionArgs) {
   const token = new URL(request.url).searchParams.get('token') ?? '';
@@ -28,7 +34,7 @@ export default function VerifyEmail({ actionData }: Route.ComponentProps) {
   return (
     <AccountPage
       title="One last step"
-      lead="Confirm that this email address is yours."
+      lead="Did you just join with this email address? If not, close this page, and nothing happens."
     >
       <AccountForm submit="Confirm my email" problem={actionData?.problem} />
       <AccountLinks>

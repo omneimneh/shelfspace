@@ -6,6 +6,19 @@
 @source '..';
 
 @theme {
+  --animate-loading-line: loading-line 8s cubic-bezier(0.1, 0.7, 0.2, 1) 150ms
+    both;
+
+  @keyframes loading-line {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(0.92);
+    }
+  }
+
   --color-background: #0a0908;
   --color-panel: #1b1713;
   --color-control: #26211c;

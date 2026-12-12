@@ -1,17 +1,23 @@
 import { data, Link, redirect } from 'react-router';
 import { NewPasswordField } from '../features/account/account-fields.tsx';
 import { explain, readForm } from '../features/account/account-form.ts';
-import { accountMeta } from '../features/account/account-meta.ts';
 import {
   AccountForm,
   AccountLinks,
   AccountPage,
 } from '../features/account/account-page.tsx';
 import { postAuth } from '../features/account/auth.server.ts';
+import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/reset-password';
 
-export const meta = () => accountMeta('New password');
+export const meta = ({ matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: 'New password',
+    description: 'Choose a new password for your account.',
+    path: paths.resetPassword,
+    isPrivate: true,
+  });
 
 type Outcome = {
   problem?: string | undefined;

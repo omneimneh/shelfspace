@@ -1,15 +1,17 @@
 import { listAllMovies } from '../features/catalog/catalog.server.ts';
 import type { SourcedImage } from '../features/catalog/movie.ts';
 import { listFrames } from '../features/credits/frames.server.ts';
+import { pageMeta } from '../page-meta.ts';
+import { paths } from '../paths.ts';
 import type { Route } from './+types/credits';
 
-export const meta = () => [
-  { title: 'Image credits | Shelfspace' },
-  {
-    name: 'description',
-    content: 'Authors, sources, and licenses of the posters and film frames.',
-  },
-];
+export const meta = ({ matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: 'Image credits',
+    description:
+      'Authors, sources, and licenses of the posters and film frames.',
+    path: paths.credits,
+  });
 
 export async function loader() {
   const [movies, frames] = await Promise.all([listAllMovies(), listFrames()]);

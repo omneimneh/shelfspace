@@ -6,6 +6,8 @@ const unfinished = (path: string) =>
   route(path, './pages/unfinished.tsx', { id: `unfinished-${path}` });
 
 export const siteRoutes: RouteConfigEntry[] = [
+  route('robots.txt', './pages/robots.ts'),
+  route('sitemap.xml', './pages/sitemap.ts'),
   route('suggestions', './pages/suggestions.ts'),
   layout('./layout.tsx', [
     index('./pages/home.tsx'),

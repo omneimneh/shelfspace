@@ -8,6 +8,7 @@ import {
 import { describeSelection } from '../features/browse/describe.ts';
 import { MoreMovies } from '../features/catalog/more-movies.tsx';
 import { MovieItem } from '../features/catalog/movie-item.tsx';
+import { toPage } from '../features/catalog/pages.ts';
 import { PreviousMovies } from '../features/catalog/previous-movies.tsx';
 import { useMoviePages } from '../features/catalog/use-movie-pages.ts';
 import { pageMeta } from '../page-meta.ts';
@@ -15,8 +16,7 @@ import { paths } from '../paths.ts';
 import type { Route } from './+types/browse';
 
 export async function loader({ url }: Route.LoaderArgs) {
-  const result = await browseMovies(url);
-  return { result, siteUrl: process.env.SITE_URL };
+  return { result: await browseMovies(url) };
 }
 
 const filtersOf = ({ genre, decade, service }: BrowseResult) => ({
@@ -35,23 +35,19 @@ const isNarrowed = (result: BrowseResult) =>
     result.hasTrailer,
   );
 
-export const meta = ({ loaderData }: Route.MetaArgs) => {
+export const meta = ({ loaderData, matches }: Route.MetaArgs) => {
   if (!loaderData) return [];
-  const { result, siteUrl } = loaderData;
+  const { result } = loaderData;
   const filters = filtersOf(result);
   const heading = describeSelection(filters);
   const isFiltered = Object.values(filters).some(Boolean);
-  return [
-    ...pageMeta({
-      title: `${heading} | Shelfspace`,
-      description: `${heading}. See posters, cast, and where to watch.`,
-      path: isFiltered ? paths.moviesBy(filters) : paths.movies,
-      siteUrl,
-    }),
-    ...(isNarrowed(result) || result.count === 0
-      ? [{ name: 'robots', content: 'noindex' }]
-      : []),
-  ];
+  const path = isFiltered ? paths.moviesBy(filters) : `${paths.movies}?`;
+  return pageMeta(matches, {
+    title: result.page > 1 ? `${heading}, page ${result.page}` : heading,
+    description: `${heading}. See posters, cast, trailers, and where to watch.`,
+    path: result.page > 1 ? toPage(path, result.page) : path.replace(/\?$/, ''),
+    isPrivate: isNarrowed(result) || result.count === 0,
+  });
 };
 
 export default function Browse({ loaderData }: Route.ComponentProps) {

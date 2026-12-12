@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { posters } from '../../../.storybook/pictures.ts';
 import { ShelfItem } from '../shelf/shelf.tsx';
-import { ShelfGrid } from './shelf-grid.tsx';
+import { ShelfGrid, ShelfGridSkeleton } from './shelf-grid.tsx';
 
 const meta = {
   component: ShelfGrid,
@@ -24,3 +24,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Items: Story = {};
 export const Busy: Story = { args: { busy: true } };
+
+export const Loading: StoryObj = { render: () => <ShelfGridSkeleton /> };

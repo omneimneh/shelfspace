@@ -1,6 +1,12 @@
+import { LoadingLine } from '@shelfspace/ui/loading-line';
 import { MessagePage } from '@shelfspace/ui/message-page';
 import { SkipLink } from '@shelfspace/ui/skip-link';
-import { isRouteErrorResponse, Link, Outlet } from 'react-router';
+import {
+  isRouteErrorResponse,
+  Link,
+  Outlet,
+  useNavigation,
+} from 'react-router';
 import type { Route } from './+types/layout';
 import { AdminHeader } from './features/shell/admin-header.tsx';
 import { requireViewer } from './features/viewer/viewer.server.ts';
@@ -11,8 +17,10 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export default function AdminLayout({ loaderData }: Route.ComponentProps) {
+  const isLoading = useNavigation().state !== 'idle';
   return (
     <>
+      <LoadingLine isLoading={isLoading} />
       <SkipLink target="content" />
       <AdminHeader viewer={loaderData.viewer} />
       <main id="content" tabIndex={-1} className="outline-none">

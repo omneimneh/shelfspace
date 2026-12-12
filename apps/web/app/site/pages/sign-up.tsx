@@ -9,7 +9,6 @@ import {
   type Problems,
   readForm,
 } from '../features/account/account-form.ts';
-import { accountMeta } from '../features/account/account-meta.ts';
 import {
   AccountForm,
   AccountLinks,
@@ -18,10 +17,18 @@ import {
 import { NoEmail } from '../features/account/no-email.tsx';
 import { postAuth } from '../features/account/auth.server.ts';
 import { getViewer } from '../features/account/viewer.server.ts';
+import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/sign-up';
 
-export const meta = () => accountMeta('Join');
+export const meta = ({ matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: 'Join',
+    description:
+      'Join to keep a watchlist, mark what you have watched, and make lists of your own.',
+    path: paths.signUp,
+    isPrivate: true,
+  });
 
 export async function loader({ request }: Route.LoaderArgs) {
   if (await getViewer(request)) throw redirect(paths.home);

@@ -5,7 +5,6 @@ import {
   type Problems,
   readForm,
 } from '../features/account/account-form.ts';
-import { accountMeta } from '../features/account/account-meta.ts';
 import {
   AccountForm,
   AccountLinks,
@@ -13,10 +12,17 @@ import {
 } from '../features/account/account-page.tsx';
 import { NoEmail } from '../features/account/no-email.tsx';
 import { postAuth } from '../features/account/auth.server.ts';
+import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/forgot-password';
 
-export const meta = () => accountMeta('Forgot your password?');
+export const meta = ({ matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: 'Forgot your password?',
+    description: 'Get a link to choose a new password.',
+    path: paths.forgotPassword,
+    isPrivate: true,
+  });
 
 type Outcome = {
   email: string;

@@ -16,17 +16,15 @@ export async function loader({ request }: Route.LoaderArgs) {
     seed,
     movies,
     listed: await getListedMovies(request, slugs),
-    siteUrl: process.env.SITE_URL,
   };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) =>
-  pageMeta({
-    title: 'Spin the reel | Shelfspace',
+export const meta = ({ matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: 'Spin the reel',
     description:
       'Nobody can pick a movie? Throw the reel of posters, and watch the one it stops on.',
     path: paths.reel,
-    siteUrl: loaderData?.siteUrl,
   });
 
 export default function ReelPage({ loaderData }: Route.ComponentProps) {

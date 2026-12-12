@@ -8,7 +8,6 @@ import {
   type Problems,
   readForm,
 } from '../features/account/account-form.ts';
-import { accountMeta } from '../features/account/account-meta.ts';
 import {
   AccountForm,
   AccountLinks,
@@ -18,10 +17,18 @@ import { NoEmail } from '../features/account/no-email.tsx';
 import { postAuth } from '../features/account/auth.server.ts';
 import { readNextPage } from '../features/account/next-page.ts';
 import { getViewer } from '../features/account/viewer.server.ts';
+import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/sign-in';
 
-export const meta = () => accountMeta('Sign in');
+export const meta = ({ matches }: Route.MetaArgs) =>
+  pageMeta(matches, {
+    title: 'Sign in',
+    description:
+      'Sign in to keep a watchlist, and to see what you have watched.',
+    path: paths.signIn(),
+    isPrivate: true,
+  });
 
 const nextPage = (request: Request) =>
   readNextPage(new URL(request.url).searchParams.get('next'));

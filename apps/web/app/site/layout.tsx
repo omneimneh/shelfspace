@@ -1,35 +1,26 @@
 import { SkipLink } from '@shelfspace/ui/skip-link';
-import { Outlet } from 'react-router';
 import type { Route } from './+types/layout';
 import { getViewer } from './features/account/viewer.server.ts';
-import {
-  getMovieFilters,
-  type MovieFilters,
-} from './features/catalog/catalog.server.ts';
+import { getPopularFilters } from './features/catalog/popular-filters.server.ts';
 import { readChoices } from './features/cookies/cookie-choices.ts';
 import { CookieProvider } from './features/cookies/cookie-provider.tsx';
 import { MessagePage } from './features/shell/message-page.tsx';
+import { PageContent } from './features/shell/page-content.tsx';
 import { SiteFooter } from './features/shell/site-footer.tsx';
 import { SiteHeader } from './features/shell/site-header.tsx';
-
-/** One movie alone looks like a mistake behind a link. */
-const FEWEST_MOVIES = 2;
 
 export async function loader({ request }: Route.LoaderArgs) {
   // The header and footer still work when the API is down.
   const [filters, viewer] = await Promise.all([
-    getMovieFilters().catch(() => null),
+    getPopularFilters().catch(() => null),
     getViewer(request).catch(() => null),
   ]);
-  const names = (choices: MovieFilters['genres'] = []) =>
-    choices
-      .filter(({ movieCount }) => movieCount >= FEWEST_MOVIES)
-      .map(({ name }) => name);
   return {
+    siteUrl: process.env.SITE_URL,
     viewer,
     cookieChoices: readChoices(request.headers.get('Cookie')),
-    genres: names(filters?.genres),
-    decades: names(filters?.decades),
+    genres: filters?.genres ?? [],
+    decades: filters?.decades ?? [],
   };
 }
 
@@ -40,7 +31,7 @@ export default function SiteLayout({ loaderData }: Route.ComponentProps) {
       <SkipLink target="content" />
       <SiteHeader viewer={viewer} />
       <main id="content" tabIndex={-1} className="outline-none">
-        <Outlet />
+        <PageContent />
       </main>
       <SiteFooter genres={genres} decades={decades} />
     </CookieProvider>

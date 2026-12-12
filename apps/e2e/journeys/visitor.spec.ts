@@ -13,10 +13,13 @@ test('finds a movie with filters and search', async ({ page }) => {
 test('loads more movies while scrolling', async ({ page }) => {
   await page.goto('/movies');
   await expect(page.getByText('Showing 24 of 36 movies')).toBeVisible();
-  await page.mouse.wheel(0, 20_000);
-  await expect(
-    page.getByRole('list', { name: 'All movies' }).locator('li'),
-  ).toHaveCount(36);
+  const movies = page.getByRole('list', { name: 'All movies' }).locator('li');
+  // The browser can drop a scroll while the page starts. At the end of the
+  // page a second one does nothing, so this cannot hide a list that is stuck.
+  await expect(async () => {
+    await page.mouse.wheel(0, 20_000);
+    await expect(movies).toHaveCount(36, { timeout: 2_000 });
+  }).toPass();
   await expect(page).toHaveURL(/page=2/);
   await expect(page.getByText('Showing 36 of 36 movies')).toHaveCount(0);
   await expect(page.getByRole('link', { name: /^Show more/ })).toHaveCount(0);
@@ -120,6 +123,54 @@ test('answers with a real 404', async ({ page }) => {
   const response = await page.goto('/movies/no-such-movie');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Lost reel' })).toBeVisible();
+});
+
+test('gives every public page a title, a description, and a preview', async ({
+  page,
+  request,
+}) => {
+  const titles = new Set<string>();
+  for (const path of ['/', '/movies', '/movies/charade', '/reel', '/credits']) {
+    await page.goto(path);
+    titles.add(await page.title());
+    const description = page.locator('meta[name=description]');
+    await expect(description).toHaveAttribute('content', /\w{3}/);
+    const image = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute('content');
+    expect((await request.get(image ?? '')).ok(), path).toBe(true);
+    await expect(page.locator('meta[name=robots]')).toHaveCount(0);
+  }
+  expect(titles.size).toBe(5);
+});
+
+test('shows the shape of a page that loads slowly', async ({ page }) => {
+  await page.goto('/reel');
+  await page.waitForLoadState('networkidle');
+  let finish = () => {};
+  const wait = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  await page.route('**/credits.data*', async (route) => {
+    await wait;
+    await route.continue();
+  });
+  await page.getByRole('link', { name: 'Image credits' }).click();
+  await expect(page.getByRole('status').getByText('Loading')).toBeAttached();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(0);
+  finish();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText('Loading', { exact: true })).toHaveCount(0);
+});
+
+test('tells search engines what to show', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  const sitemap = robots.match(/Sitemap: (\S+)/)?.[1] ?? '';
+  expect(await (await request.get(sitemap)).text()).toContain(
+    '/movies/charade</loc>',
+  );
+  for (const path of ['/admin', '/sign-in', '/lists'])
+    expect(await (await request.get(path)).text(), path).toContain('noindex');
 });
 
 test('no public page scrolls sideways', async ({ page }) => {

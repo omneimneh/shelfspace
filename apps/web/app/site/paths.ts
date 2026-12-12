@@ -37,6 +37,8 @@ export const paths = {
   signUp: '/sign-up',
   signOut: '/sign-out',
   forgotPassword: '/forgot-password',
+  resetPassword: '/reset-password',
+  verifyEmail: '/verify-email',
   customList: (id: string) => `/lists?${new URLSearchParams({ show: id })}`,
   credit: (slug: string) => `/credits#${slug}`,
 };
