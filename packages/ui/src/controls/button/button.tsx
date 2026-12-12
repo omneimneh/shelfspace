@@ -3,7 +3,9 @@ import type { ComponentProps } from 'react';
 
 const variants = {
   primary: 'bg-accent text-background hover:bg-foreground',
-  secondary: 'bg-foreground/15 text-foreground hover:bg-foreground/25',
+  /** It lights up as a pressed toggle, and as the link to the open page. */
+  secondary:
+    'bg-foreground/15 text-foreground hover:bg-foreground/25 aria-pressed:bg-foreground aria-pressed:text-background aria-[current=page]:bg-foreground aria-[current=page]:text-background',
   /** For the less common action next to another button. */
   quiet: 'text-foreground hover:bg-foreground/15',
 };

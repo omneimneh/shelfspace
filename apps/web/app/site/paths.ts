@@ -7,6 +7,7 @@ export const paths = {
   movies: '/movies',
   reel: '/reel',
   lists: '/lists',
+  watched: '/lists?show=watched',
   credits: '/credits',
   privacy: '/privacy',
   terms: '/terms',
@@ -32,6 +33,11 @@ export const paths = {
   signUp: '/sign-up',
   signOut: '/sign-out',
   forgotPassword: '/forgot-password',
+  list: (isWatched: boolean, page: number) =>
+    `/lists?${new URLSearchParams({
+      ...(isWatched ? { show: 'watched' } : {}),
+      page: String(page),
+    })}`,
   credit: (slug: string) => `/credits#${slug}`,
 };
 

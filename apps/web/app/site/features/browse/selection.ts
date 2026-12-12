@@ -1,7 +1,6 @@
 import type { MovieFilters } from '../catalog/catalog.server.ts';
+import { readPage } from '../catalog/pages.ts';
 
-const PAGE_SIZE = 24;
-const LAST_PAGE = 40;
 const LONGEST_SEARCH = 100;
 
 export type Choice = { slug: string; name: string };
@@ -23,7 +22,6 @@ export function readSelection(query: URLSearchParams, filters: MovieFilters) {
     filters.sorts.find((name) => name.toLowerCase() === query.get('sort')) ??
     filters.sorts[0] ??
     'NEWEST';
-  const page = Math.trunc(Number(query.get('page'))) || 1;
   return {
     genre: pick('genre', filters.genres),
     decade: pick('decade', filters.decades),
@@ -34,16 +32,8 @@ export function readSelection(query: URLSearchParams, filters: MovieFilters) {
       value: name.toLowerCase(),
       text: sortNames[name],
     })),
-    page: Math.min(Math.max(page, 1), LAST_PAGE),
+    page: readPage(query),
   };
 }
 
 export type Selection = ReturnType<typeof readSelection>;
-
-/** A page holds itself and all earlier ones, in steps that the API allows. */
-export function offsetsUpTo(page: number) {
-  return Array.from({ length: page }, (_, index) => ({
-    offset: index * PAGE_SIZE,
-    limit: PAGE_SIZE,
-  }));
-}

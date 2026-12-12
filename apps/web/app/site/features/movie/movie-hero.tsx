@@ -1,16 +1,21 @@
 import { Button } from '@shelfspace/ui/button';
-import { Check, Play, Plus } from '@shelfspace/ui/icons';
+import { Play } from '@shelfspace/ui/icons';
 import { Scene } from '@shelfspace/ui/scene';
 import { Spotlight } from '@shelfspace/ui/spotlight';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { paths } from '../../paths.ts';
 import { formatRuntime } from '../catalog/runtime.ts';
+import { ListButtons } from '../lists/list-buttons.tsx';
+import type { ListedMovies } from '../lists/list-name.ts';
 import { TrailerDialog } from '../trailers/trailer-dialog.tsx';
 import type { MovieData } from './movie-data.server.ts';
 
+type MovieHeroProps = { data: MovieData; listed: ListedMovies };
+
 /** Shows a film frame, or the poster when we have no frame. */
-export function MovieHero({ data }: { data: MovieData }) {
+export function MovieHero(props: MovieHeroProps) {
+  const { data } = props;
   const { movie, scene } = data;
   const { src, width, height, author, license } = movie.poster;
   return (
@@ -18,7 +23,7 @@ export function MovieHero({ data }: { data: MovieData }) {
       {scene ? (
         <Scene label={movie.title} frames={[scene]} active={0} height="part">
           <div className="gutter pt-72 pb-8 md:pt-32">
-            <HeroText data={data} />
+            <HeroText {...props} />
           </div>
         </Scene>
       ) : (
@@ -38,14 +43,14 @@ export function MovieHero({ data }: { data: MovieData }) {
             ) : undefined
           }
         >
-          <HeroText data={data} />
+          <HeroText {...props} />
         </Spotlight>
       )}
     </div>
   );
 }
 
-function HeroText({ data: { movie, hook } }: { data: MovieData }) {
+function HeroText({ data: { movie, hook }, listed }: MovieHeroProps) {
   const [playing, setPlaying] = useState(false);
   const { trailerId, minutes } = movie;
   return (
@@ -70,18 +75,7 @@ function HeroText({ data: { movie, hook } }: { data: MovieData }) {
             Play trailer
           </Button>
         ) : null}
-        <Button asChild variant="secondary">
-          <Link to={paths.signIn(paths.movie(movie.slug))}>
-            <Plus aria-hidden="true" />
-            Watchlist
-          </Link>
-        </Button>
-        <Button asChild variant="secondary">
-          <Link to={paths.signIn(paths.movie(movie.slug))}>
-            <Check aria-hidden="true" />
-            Mark as watched
-          </Link>
-        </Button>
+        <ListButtons slug={movie.slug} listed={listed} />
       </div>
       {trailerId ? (
         <TrailerDialog

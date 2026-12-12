@@ -2,7 +2,8 @@ import { graphql } from '@shelfspace/api-client/graphql';
 import { request } from '@shelfspace/api-client/request.server';
 import { getMovieFilters } from '../catalog/catalog.server.ts';
 import { movieFields } from '../catalog/movie.ts';
-import { offsetsUpTo, readSelection } from './selection.ts';
+import { offsetsUpTo } from '../catalog/pages.ts';
+import { readSelection } from './selection.ts';
 
 const BrowseQuery = graphql(
   `

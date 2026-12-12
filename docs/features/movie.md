@@ -20,7 +20,7 @@ Shows one movie at `/movies/<slug>`, so visitors can decide whether to watch it 
 - We link to IMDb for its rating and parents guide, and never copy them.
 - Critic scores appear only when `SHOW_CRITIC_SCORES=true`.
 - Streaming availability is invented until real data is imported. The page says so.
-- Watchlist and "Mark as watched" lead to sign in until accounts exist.
+- "Watchlist" and "Watched" put the movie on a private list. See [lists.md](lists.md).
 
 ## Test
 `pnpm --filter @shelfspace/web test movie`

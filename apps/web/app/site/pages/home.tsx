@@ -5,12 +5,17 @@ import { getHomeData } from '../features/home/home-data.server.ts';
 import { ReelInvite } from '../features/home/reel-invite.tsx';
 import { ServiceShelf } from '../features/home/service-shelf.tsx';
 import { TimeMachine } from '../features/home/time-machine.tsx';
+import { getListedMovies } from '../features/lists/lists.server.ts';
 import { pageMeta } from '../page-meta.ts';
 import type { Route } from './+types/home';
 
-export async function loader() {
+export async function loader({ request }: Route.LoaderArgs) {
+  const { movies, featured } = await getHomeData();
+  const slugs = featured.map(({ slug }) => slug);
   return {
-    ...(await getHomeData()),
+    movies,
+    featured,
+    listed: await getListedMovies(request, slugs),
     thisYear: new Date().getFullYear(),
     siteUrl: process.env.SITE_URL,
   };
@@ -27,10 +32,10 @@ export const meta = ({ loaderData }: Route.MetaArgs) =>
   });
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { movies, featured, thisYear } = loaderData;
+  const { movies, featured, listed, thisYear } = loaderData;
   return (
     <>
-      <FeaturedMovies movies={featured} />
+      <FeaturedMovies movies={featured} listed={listed} />
       <ServiceShelf movies={movies} />
       <CriticsShelf movies={movies} />
       <ReelInvite movies={movies} />

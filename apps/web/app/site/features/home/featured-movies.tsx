@@ -1,15 +1,23 @@
 import { Button } from '@shelfspace/ui/button';
 import { FilmStrip } from '@shelfspace/ui/film-strip';
-import { Play, Plus } from '@shelfspace/ui/icons';
+import { Play } from '@shelfspace/ui/icons';
 import { Scene } from '@shelfspace/ui/scene';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { paths } from '../../paths.ts';
 import { formatRuntime } from '../catalog/runtime.ts';
+import { ListButtons } from '../lists/list-buttons.tsx';
+import type { ListedMovies } from '../lists/list-name.ts';
 import { TrailerDialog } from '../trailers/trailer-dialog.tsx';
 import type { HeroMovie } from './home-data.server.ts';
 
-export function FeaturedMovies({ movies }: { movies: HeroMovie[] }) {
+export function FeaturedMovies({
+  movies,
+  listed,
+}: {
+  movies: HeroMovie[];
+  listed: ListedMovies;
+}) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const movie = movies[active];
@@ -67,12 +75,11 @@ export function FeaturedMovies({ movies }: { movies: HeroMovie[] }) {
               <Button asChild variant="secondary">
                 <Link to={paths.movie(movie.slug)}>More about it</Link>
               </Button>
-              <Button asChild variant="secondary">
-                <Link to={paths.lists}>
-                  <Plus aria-hidden="true" />
-                  Watchlist
-                </Link>
-              </Button>
+              <ListButtons
+                slug={movie.slug}
+                listed={listed}
+                lists={['WATCHLIST']}
+              />
             </div>
           </div>
           <FilmStrip
