@@ -68,3 +68,20 @@ export const Tickets: Story = {
     await expect(large).toHaveAttribute('aria-pressed', 'true');
   },
 };
+
+export const Cards: Story = {
+  args: {
+    label: 'Sizes',
+    variant: 'card',
+    options: [
+      { value: 'Small', detail: 'Fits in a pocket.' },
+      { value: 'Medium', detail: 'Fits in a bag.' },
+    ],
+    value: ['Small'],
+  },
+  play: async ({ canvas }) => {
+    const medium = canvas.getByRole('radio', { name: /Medium/ });
+    await userEvent.click(medium);
+    await expect(medium).toBeChecked();
+  },
+};

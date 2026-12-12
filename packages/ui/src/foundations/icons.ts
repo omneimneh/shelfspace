@@ -10,5 +10,6 @@ export {
   Plus,
   Search,
   Shuffle,
+  User,
   X,
 } from 'lucide-react';

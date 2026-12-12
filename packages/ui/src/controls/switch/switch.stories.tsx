@@ -29,3 +29,18 @@ export const AlwaysOn: Story = {
     await expect(canvas.getByRole('checkbox')).toBeDisabled();
   },
 };
+
+export const InForm: Story = {
+  args: { name: 'option', value: 'email', defaultChecked: true },
+  render: ({ checked: _, ...args }) => (
+    <form aria-label="Settings">
+      <Switch {...args} />
+    </form>
+  ),
+  play: async ({ canvas }) => {
+    const form = canvas.getByRole<HTMLFormElement>('form');
+    await expect(new FormData(form).getAll('option')).toEqual(['email']);
+    await userEvent.click(canvas.getByRole('checkbox'));
+    await expect(new FormData(form).getAll('option')).toEqual([]);
+  },
+};

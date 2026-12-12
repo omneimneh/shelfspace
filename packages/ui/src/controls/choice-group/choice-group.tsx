@@ -6,17 +6,22 @@ import { useReveal } from '../../gestures/use-reveal.ts';
 
 const variants = {
   chip: {
-    list: 'max-md:no-scrollbar max-w-full gap-2 max-md:overflow-x-auto max-md:p-1.5 max-md:-m-1.5 md:flex-wrap',
+    list: 'flex max-md:no-scrollbar max-w-full gap-2 max-md:overflow-x-auto max-md:p-1.5 max-md:-m-1.5 md:flex-wrap',
     item: 'min-h-11 shrink-0 rounded-control border-2 border-edge px-4 font-semibold hovered:border-foreground data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background',
+  },
+  /** A card, for a few options that need an explanation. */
+  card: {
+    list: 'grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-3',
+    item: 'group/choice rounded-control border-2 border-edge p-4 text-left hovered:border-foreground data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background',
   },
   /** A ticket with a stub, for options that have a detail. */
   ticket: {
-    list: 'no-scrollbar max-w-full gap-3 overflow-x-auto p-1.5 -m-1.5',
+    list: 'flex no-scrollbar max-w-full gap-3 overflow-x-auto p-1.5 -m-1.5',
     item: 'group/ticket relative isolate flex min-h-16 shrink-0 items-stretch text-left before:absolute before:inset-0 before:-z-10 before:bg-control before:mask-[radial-gradient(circle_9px_at_calc(100%_-_52px)_0,transparent_97%,#000),radial-gradient(circle_9px_at_calc(100%_-_52px)_100%,transparent_97%,#000)] before:mask-intersect before:transition-colors hovered:before:bg-line data-[state=on]:text-background data-[state=on]:before:bg-foreground',
   },
 };
 
-/** Plain text, or text with more to show on a ticket. */
+/** Plain text, or text with more to show on a card or ticket. */
 export type Choice = string | { value: string; detail?: string };
 
 export type ChoiceGroupProps = {
@@ -56,7 +61,7 @@ export function ChoiceGroup({
       deselectable={multiple}
       value={value}
       onValueChange={(details) => onChange(details.value)}
-      className={`flex select-none ${variants[variant].list}`}
+      className={`select-none ${variants[variant].list}`}
     >
       {choices.map((choice) => (
         <ToggleGroup.Item
@@ -64,10 +69,25 @@ export function ChoiceGroup({
           value={choice.value}
           className={`transition-colors ${variants[variant].item}`}
         >
-          {variant === 'ticket' ? <Ticket {...choice} /> : choice.value}
+          {variant === 'ticket' ? <Ticket {...choice} /> : null}
+          {variant === 'card' ? <Card {...choice} /> : null}
+          {variant === 'chip' ? choice.value : null}
         </ToggleGroup.Item>
       ))}
     </ToggleGroup.Root>
+  );
+}
+
+function Card({ value, detail }: Exclude<Choice, string>) {
+  return (
+    <>
+      <span className="block text-lg leading-tight font-extrabold">
+        {value}
+      </span>
+      <span className="mt-1 block text-[15px] leading-snug text-muted group-data-[state=on]/choice:text-background/75">
+        {detail}
+      </span>
+    </>
   );
 }
 

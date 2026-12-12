@@ -9,6 +9,8 @@ export type DropdownMenuItem =
 export type DropdownMenuProps = {
   /** The text on the button. */
   label: string;
+  /** Replaces the text on phones, where a long one does not fit. */
+  icon?: ReactElement;
   items: DropdownMenuItem[];
   className?: string;
 };
@@ -16,7 +18,12 @@ export type DropdownMenuProps = {
 const itemStyle =
   'flex min-h-11 w-full cursor-pointer items-center rounded-control px-3 text-[17px] no-underline select-none data-highlighted:bg-control';
 
-export function DropdownMenu({ label, items, className }: DropdownMenuProps) {
+export function DropdownMenu({
+  label,
+  icon,
+  items,
+  className,
+}: DropdownMenuProps) {
   return (
     <Menu.Root
       positioning={{ placement: 'bottom-end', gutter: 8, overflowPadding: 12 }}
@@ -24,7 +31,10 @@ export function DropdownMenu({ label, items, className }: DropdownMenuProps) {
       unmountOnExit
     >
       <Menu.Trigger className={`gap-2 ${className ?? ''}`}>
-        <span className="max-w-24 truncate md:max-w-40">{label}</span>
+        {icon ? <span className="md:hidden">{icon}</span> : null}
+        <span className={`max-w-40 truncate ${icon ? 'max-md:sr-only' : ''}`}>
+          {label}
+        </span>
         <ChevronDown aria-hidden="true" className="size-4.5 shrink-0" />
       </Menu.Trigger>
       <Portal>

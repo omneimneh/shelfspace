@@ -59,6 +59,8 @@ Lists of options use our select, never the browser's. It can also sit inside a s
 - Only the `cinema` group may use movie words. Its props still stay neutral, so books could use a shelf too.
 - Leave page spacing and dividers to the app.
 
+Use `Table` for rows of facts with actions. It only shows rows, so sort and filter them on the server.
+
 Admin pages use the same parts, but stay calm and dense. They have no dust, beam, or auto-moving effects.
 
 ## Gestures

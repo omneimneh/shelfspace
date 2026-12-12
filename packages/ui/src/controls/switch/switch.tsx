@@ -3,7 +3,12 @@ import { Switch as ArkSwitch } from '@ark-ui/react/switch';
 export type SwitchProps = {
   label: string;
   description?: string;
-  checked: boolean;
+  checked?: boolean;
+  /** Lets a form keep the state. */
+  defaultChecked?: boolean;
+  /** Sends the value with a form while the switch is on. */
+  name?: string;
+  value?: string;
   disabled?: boolean;
   onChange?: (checked: boolean) => void;
   className?: string;
@@ -13,6 +18,9 @@ export function Switch({
   label,
   description,
   checked,
+  defaultChecked,
+  name,
+  value,
   disabled = false,
   onChange,
   className,
@@ -20,6 +28,9 @@ export function Switch({
   return (
     <ArkSwitch.Root
       checked={checked}
+      defaultChecked={defaultChecked}
+      name={name}
+      value={value}
       disabled={disabled}
       onCheckedChange={(details) => onChange?.(details.checked)}
       className={`flex cursor-pointer items-start justify-between gap-6 data-disabled:cursor-default ${className ?? ''}`}

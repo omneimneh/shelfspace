@@ -4,22 +4,32 @@ import type { ComponentProps } from 'react';
 const variants = {
   primary: 'bg-accent text-background hover:bg-foreground',
   secondary: 'bg-foreground/15 text-foreground hover:bg-foreground/25',
+  /** For the less common action next to another button. */
+  quiet: 'text-foreground hover:bg-foreground/15',
+};
+
+const sizes = {
+  regular: 'min-h-13 px-6 text-[17px] font-extrabold',
+  /** For several buttons close together, such as in a table. */
+  small: 'min-h-11 px-4 font-bold',
 };
 
 export type ButtonProps = ComponentProps<typeof ark.button> & {
   variant?: keyof typeof variants;
+  size?: keyof typeof sizes;
 };
 
 /** Use `asChild` to give a link the look of a button. */
 export function Button({
   variant = 'primary',
+  size = 'regular',
   className,
   ...props
 }: ButtonProps) {
   return (
     <ark.button
       type={props.asChild ? undefined : 'button'}
-      className={`inline-flex min-h-13 items-center justify-center gap-2.5 rounded-control px-6 text-[17px] leading-tight font-extrabold no-underline transition-colors disabled:opacity-50 [&_svg]:size-5 [&_svg]:shrink-0 ${variants[variant]} ${className ?? ''}`}
+      className={`inline-flex items-center justify-center gap-2.5 rounded-control leading-tight no-underline transition-colors disabled:opacity-50 [&_svg]:size-5 [&_svg]:shrink-0 ${variants[variant]} ${sizes[size]} ${className ?? ''}`}
       {...props}
     />
   );

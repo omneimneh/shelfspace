@@ -15,6 +15,7 @@
     "./film-backdrop": "./src/cinema/film-backdrop/film-backdrop.tsx",
     "./film-strip": "./src/cinema/film-strip/film-strip.tsx",
     "./logo": "./src/layout/logo/logo.tsx",
+    "./message-page": "./src/layout/message-page/message-page.tsx",
     "./page-footer": "./src/layout/page-footer/page-footer.tsx",
     "./poster-fan": "./src/cinema/poster-fan/poster-fan.tsx",
     "./range-dial": "./src/cinema/range-dial/range-dial.tsx",
@@ -23,8 +24,10 @@
     "./select": "./src/controls/select/select.tsx",
     "./shelf": "./src/cinema/shelf/shelf.tsx",
     "./shelf-grid": "./src/cinema/shelf-grid/shelf-grid.tsx",
+    "./skip-link": "./src/layout/skip-link/skip-link.tsx",
     "./spotlight": "./src/cinema/spotlight/spotlight.tsx",
     "./switch": "./src/controls/switch/switch.tsx",
+    "./table": "./src/layout/table/table.tsx",
     "./text-field": "./src/controls/text-field/text-field.tsx",
     "./ticket-panel": "./src/cinema/ticket-panel/ticket-panel.tsx",
     "./top-bar": "./src/layout/top-bar/top-bar.tsx"
