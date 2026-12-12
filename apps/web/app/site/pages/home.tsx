@@ -10,7 +10,7 @@ import type { Route } from './+types/home';
 
 export function loader() {
   return {
-    ...getHomeData(process.env.SHOW_CRITIC_SCORES === 'true'),
+    ...getHomeData(),
     thisYear: new Date().getFullYear(),
     siteUrl: process.env.SITE_URL,
   };

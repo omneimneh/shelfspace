@@ -781,9 +781,6 @@ export const sampleFeatured: FeaturedMovie[] = [
   {
     slug: 'north-by-northwest',
     hook: 'One wrong name, and the whole country is hunting him.',
-    cast: ['Cary Grant', 'Eva Marie Saint', 'James Mason'],
-    runtime: '2 h 16 min',
-    trailerId: 'cPNiwc3ogIo',
     scene: {
       src: '/sample/scenes/northwest.webp',
       thumbnail: '/sample/scenes/northwest-small.webp',
@@ -800,9 +797,6 @@ export const sampleFeatured: FeaturedMovie[] = [
   {
     slug: 'the-searchers',
     hook: 'A search for a lost girl becomes an obsession.',
-    cast: ['John Wayne', 'Jeffrey Hunter', 'Vera Miles'],
-    runtime: '1 h 59 min',
-    trailerId: 'ii_7QnXPQxA',
     scene: {
       src: '/sample/scenes/searchers.webp',
       thumbnail: '/sample/scenes/searchers-small.webp',
@@ -819,9 +813,6 @@ export const sampleFeatured: FeaturedMovie[] = [
   {
     slug: 'charade',
     hook: 'Her husband is dead, the money is gone, and everyone is lying.',
-    cast: ['Cary Grant', 'Audrey Hepburn', 'Walter Matthau'],
-    runtime: '1 h 53 min',
-    trailerId: 'C6T2Q4XO7uA',
     scene: {
       src: '/sample/scenes/charade.webp',
       thumbnail: '/sample/scenes/charade-small.webp',
@@ -838,9 +829,6 @@ export const sampleFeatured: FeaturedMovie[] = [
   {
     slug: 'casablanca',
     hook: 'He runs a bar to forget her. She walks in.',
-    cast: ['Humphrey Bogart', 'Ingrid Bergman', 'Paul Henreid'],
-    runtime: '1 h 42 min',
-    trailerId: 'MF7JH_54d8c',
     scene: {
       src: '/sample/scenes/casablanca.webp',
       thumbnail: '/sample/scenes/casablanca-small.webp',
@@ -857,9 +845,6 @@ export const sampleFeatured: FeaturedMovie[] = [
   {
     slug: 'vertigo',
     hook: 'He was hired to follow her. He never stopped.',
-    cast: ['James Stewart', 'Kim Novak', 'Barbara Bel Geddes'],
-    runtime: '2 h 8 min',
-    trailerId: 'Z5jvQwwHQNY',
     scene: {
       src: '/sample/scenes/vertigo.webp',
       thumbnail: '/sample/scenes/vertigo-small.webp',

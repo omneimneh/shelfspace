@@ -12,10 +12,17 @@ export const paths = {
   terms: '/terms',
   admin: '/admin',
   movie: (slug: string) => `/movies/${slug}`,
-  moviesBy: (filter: { genre?: string; decade?: string }) =>
+  moviesBy: (filter: {
+    genre?: string | undefined;
+    decade?: string | undefined;
+    service?: string | undefined;
+  }) =>
     `/movies?${new URLSearchParams(
-      Object.entries(filter).map(([name, value]) => [name, toSlug(value)]),
+      Object.entries(filter).flatMap(([name, value]) =>
+        value ? [[name, toSlug(value)]] : [],
+      ),
     )}`,
+  search: (words: string) => `/movies?${new URLSearchParams({ q: words })}`,
   signIn: (next: string) => `/sign-in?${new URLSearchParams({ next })}`,
   credit: (slug: string) => `/credits#${slug}`,
 };

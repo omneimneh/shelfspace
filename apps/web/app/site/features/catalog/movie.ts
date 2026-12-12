@@ -20,12 +20,21 @@ export type Movie = {
   scores?: { rottenTomatoes: number; metacritic?: number };
 };
 
+export type MovieDetails = {
+  overview: string;
+  minutes?: number;
+  writers: string[];
+  composers: string[];
+  countries: string[];
+  /** The leads come first. */
+  cast: { name: string; role?: string }[];
+  imdbId: string;
+  trailerId?: string;
+};
+
 export type FeaturedMovie = {
   slug: string;
   hook: string;
-  cast: string[];
-  runtime: string;
-  trailerId: string;
   scene: {
     src: string;
     thumbnail: string;

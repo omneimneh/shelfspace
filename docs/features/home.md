@@ -5,7 +5,7 @@ The first page visitors see. It helps them pick a movie fast, by service, genre,
 ## Code map
 - `apps/web/app/site/pages/home.tsx`: the route, its loader, and its metadata
 - `apps/web/app/site/features/home/`: one component per section, and the loader data
-- `apps/web/app/site/features/catalog/`: the movie type, sample movies, and grouping
+- `apps/web/app/site/features/catalog/`: the movie type, sample movies, grouping, and server access
 - `apps/web/app/site/features/shell/`: the top bar, footer, and message pages
 - `apps/web/app/site/features/cookies/`: cookie choices and the consent dialog
 - `apps/web/app/site/features/trailers/`: the trailer dialog

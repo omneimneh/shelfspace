@@ -11,7 +11,7 @@ export const siteRoutes: RouteConfigEntry[] = [
     route('credits', './pages/credits.tsx'),
     route('lists', './pages/lists.tsx'),
     route('sign-in', './pages/sign-in.tsx'),
-    unfinished('movies'),
+    route('movies', './pages/browse.tsx'),
     unfinished('movies/:slug'),
     unfinished('reel'),
     unfinished('privacy'),

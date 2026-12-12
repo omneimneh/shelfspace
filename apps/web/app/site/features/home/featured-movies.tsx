@@ -5,6 +5,7 @@ import { Scene } from '@shelfspace/ui/scene';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { paths } from '../../paths.ts';
+import { formatRuntime } from '../catalog/runtime.ts';
 import { TrailerDialog } from '../trailers/trailer-dialog.tsx';
 import type { HeroMovie } from './home-data.server.ts';
 
@@ -41,7 +42,9 @@ export function FeaturedMovies({ movies }: { movies: HeroMovie[] }) {
             </p>
             <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
               <span>{movie.year}</span>
-              <span>{movie.runtime}</span>
+              {movie.minutes ? (
+                <span>{formatRuntime(movie.minutes)}</span>
+              ) : null}
               <span>{movie.genre}</span>
               {movie.scores ? (
                 <span className="text-accent">
@@ -55,10 +58,12 @@ export function FeaturedMovies({ movies }: { movies: HeroMovie[] }) {
               ) : null}
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <Button onClick={() => setPlaying(true)}>
-                <Play aria-hidden="true" fill="currentColor" />
-                Play trailer
-              </Button>
+              {movie.trailerId ? (
+                <Button onClick={() => setPlaying(true)}>
+                  <Play aria-hidden="true" fill="currentColor" />
+                  Play trailer
+                </Button>
+              ) : null}
               <Button asChild variant="secondary">
                 <Link to={paths.movie(movie.slug)}>More about it</Link>
               </Button>
@@ -82,12 +87,14 @@ export function FeaturedMovies({ movies }: { movies: HeroMovie[] }) {
           />
         </div>
       </Scene>
-      <TrailerDialog
-        title={movie.title}
-        trailerId={movie.trailerId}
-        open={playing}
-        onClose={() => setPlaying(false)}
-      />
+      {movie.trailerId ? (
+        <TrailerDialog
+          title={movie.title}
+          trailerId={movie.trailerId}
+          open={playing}
+          onClose={() => setPlaying(false)}
+        />
+      ) : null}
     </div>
   );
 }
