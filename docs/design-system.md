@@ -58,6 +58,7 @@ Lists of options use our select, never the browser's. It can also sit inside a s
 - Use neutral sample text in stories, such as "Save changes".
 - Only the `cinema` group may use movie words. Its props still stay neutral, so books could use a shelf too.
 - Leave page spacing and dividers to the app.
+- Build form controls on `Field`, so their label, hint, and error work the same way.
 
 Use `Table` for rows of facts with actions. It only shows rows, so sort and filter them on the server.
 

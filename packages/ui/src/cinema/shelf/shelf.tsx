@@ -83,7 +83,10 @@ export type ShelfItemProps = {
   /** The main link, with the item's title as its text. */
   link: ReactNode;
   details: ReactNode;
-  image: { src: string; width: number; height: number };
+  /** Leave it out when there is none yet. An empty frame takes its place. */
+  image?: { src: string; width: number; height: number } | undefined;
+  /** Turns the light down, for an item that is not ready to show. */
+  isDim?: boolean;
   /** A color from the image. It lights up behind it on hover. */
   glow: string;
   /** A quiet line below the details, such as an image credit. */
@@ -95,6 +98,7 @@ export function ShelfItem({
   link,
   details,
   image,
+  isDim = false,
   glow,
   note,
 }: ShelfItemProps) {
@@ -104,14 +108,18 @@ export function ShelfItem({
       className="group relative row-span-2 grid snap-start grid-cols-1 grid-rows-subgrid"
     >
       <div className="flex items-end px-2">
-        <img
-          {...image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="h-auto w-full transition duration-300 ease-spring group-has-focus-visible:-translate-y-3 group-hovered:-translate-y-3 group-hovered:shadow-[0_0_60px_6px_var(--glow)]"
-        />
+        {image ? (
+          <img
+            {...image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className={`${isDim ? 'brightness-50 group-hovered:brightness-100' : ''} h-auto w-full transition duration-300 ease-spring group-has-focus-visible:-translate-y-3 group-hovered:-translate-y-3 group-hovered:shadow-[0_0_60px_6px_var(--glow)]`}
+          />
+        ) : (
+          <span className="aspect-2/3 w-full border-2 border-dashed border-edge" />
+        )}
       </div>
       <div className="border-t-4 border-accent bg-linear-to-b from-accent/25 to-transparent to-80% px-2 pt-3 pb-2 text-[15px] leading-snug">
         <ark.span
@@ -121,7 +129,9 @@ export function ShelfItem({
           {link}
         </ark.span>
         <p className="mt-0.5 flex gap-3 text-muted">{details}</p>
-        {note ? <p className="relative z-10 mt-1 text-muted">{note}</p> : null}
+        {note ? (
+          <div className="relative z-10 mt-1 text-muted">{note}</div>
+        ) : null}
       </div>
     </li>
   );

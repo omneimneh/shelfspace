@@ -15,6 +15,15 @@ const variants = {
     value: '',
     indicator: 'size-4.5',
   },
+  /** Fits between the text fields of a form, with its label above. */
+  form: {
+    root: 'block',
+    label: 'mb-2 block font-semibold',
+    trigger:
+      'flex h-13 w-full items-center justify-between gap-2 rounded-control border-2 border-edge bg-control px-4 text-[17px]',
+    value: 'truncate',
+    indicator: 'size-5',
+  },
   /** Sits inside a sentence and takes its type. The label is hidden. */
   inline: {
     root: 'inline',
@@ -35,6 +44,9 @@ export type SelectProps = {
   onChange?: (value: string) => void;
   /** Sends the value with a form. */
   name?: string;
+  /** Shown until someone picks an option. */
+  placeholder?: string;
+  disabled?: boolean;
   variant?: keyof typeof variants;
 };
 
@@ -46,6 +58,8 @@ export function Select({
   defaultValue,
   onChange,
   name,
+  placeholder,
+  disabled = false,
   variant = 'field',
 }: SelectProps) {
   const style = variants[variant];
@@ -61,6 +75,7 @@ export function Select({
     <ArkSelect.Root
       collection={collection}
       name={name}
+      disabled={disabled}
       value={value === undefined ? undefined : [value]}
       defaultValue={defaultValue === undefined ? undefined : [defaultValue]}
       onValueChange={({ value: [picked] }) => {
@@ -80,8 +95,13 @@ export function Select({
         <ArkSelect.Label className={style.label}>{label}</ArkSelect.Label>
         <ArkSelect.Control asChild>
           <span>
-            <ArkSelect.Trigger className={`cursor-pointer ${style.trigger}`}>
-              <ArkSelect.ValueText className={style.value} />
+            <ArkSelect.Trigger
+              className={`cursor-pointer disabled:cursor-default disabled:opacity-50 ${style.trigger}`}
+            >
+              <ArkSelect.ValueText
+                className={style.value}
+                placeholder={placeholder}
+              />
               <ArkSelect.Indicator asChild>
                 <ChevronDown
                   className={`shrink-0 transition-transform duration-200 data-[state=open]:rotate-180 ${style.indicator}`}

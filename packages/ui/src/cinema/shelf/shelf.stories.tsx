@@ -52,6 +52,27 @@ export const Full: Story = {
   },
 };
 
+export const UnfinishedItems: Story = {
+  args: {
+    children: [
+      <ShelfItem
+        key="dim"
+        link={<a href="#dim">Not ready</a>}
+        details={<span>1950</span>}
+        image={posters[0]}
+        isDim
+        glow="#e2502a"
+      />,
+      <ShelfItem
+        key="empty"
+        link={<a href="#empty">No image</a>}
+        details={<span>1951</span>}
+        glow="#e2502a"
+      />,
+    ],
+  },
+};
+
 /** A credit link must stay reachable, although the whole card is a link. */
 export const CreditIsClickable: Story = {
   play: async ({ canvas }) => {

@@ -71,3 +71,14 @@ export const InASentence: Story = {
     </p>
   ),
 };
+
+export const BetweenTextFields: Story = {
+  args: {
+    variant: 'form',
+    defaultValue: undefined,
+    placeholder: 'Pick a size',
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('combobox')).toHaveTextContent('Pick a size');
+  },
+};

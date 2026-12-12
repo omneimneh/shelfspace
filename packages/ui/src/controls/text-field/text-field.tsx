@@ -1,35 +1,18 @@
-import { type ComponentProps, useId } from 'react';
+import type { ComponentProps } from 'react';
+import { Field, type FieldNotes } from '../field/field.tsx';
 
-export type TextFieldProps = Omit<ComponentProps<'input'>, 'id'> & {
-  label: string;
-  hint?: string | undefined;
-  /** Explains what to fix. It replaces the hint. */
-  error?: string | undefined;
-};
+export type TextFieldProps = Omit<ComponentProps<'input'>, 'id'> & FieldNotes;
 
 export function TextField({ label, hint, error, ...props }: TextFieldProps) {
-  const id = useId();
-  const note = error ?? hint;
   return (
-    <div>
-      <label htmlFor={id} className="mb-2 block font-semibold">
-        {label}
-      </label>
-      <input
-        id={id}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={note ? `${id}-note` : undefined}
-        className="h-13 w-full rounded-control border-2 border-edge bg-control px-4 text-[17px] aria-invalid:border-danger"
-        {...props}
-      />
-      {note ? (
-        <p
-          id={`${id}-note`}
-          className={`mt-1.5 text-[15px] leading-snug ${error ? 'text-danger' : 'text-muted'}`}
-        >
-          {note}
-        </p>
-      ) : null}
-    </div>
+    <Field label={label} hint={hint} error={error}>
+      {(control) => (
+        <input
+          {...control}
+          className="h-13 w-full rounded-control border-2 border-edge bg-control px-4 text-[17px] aria-invalid:border-danger"
+          {...props}
+        />
+      )}
+    </Field>
   );
 }
