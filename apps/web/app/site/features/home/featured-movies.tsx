@@ -32,7 +32,7 @@ export function FeaturedMovies({
         onChange={setActive}
       >
         <div className="flex flex-col justify-between gap-8 gutter pt-40 pb-8 md:pt-32 lg:flex-row lg:items-end lg:gap-12">
-          <div aria-live="polite" className="max-w-3xl">
+          <div aria-live="polite" className="max-w-3xl lg:pb-[16svh]">
             <p className="mb-3.5 max-w-[30em] text-lg leading-snug font-semibold md:text-[21px]">
               {movie.hook}
             </p>
