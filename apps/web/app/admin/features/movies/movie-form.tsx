@@ -41,11 +41,17 @@ export function MovieForm({
         disabled={!canEdit}
         className="grid items-start gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]"
       >
-        <MovieFields movie={movie} genres={genres} disabled={!canEdit} />
+        <MovieFields
+          movie={movie}
+          genres={genres}
+          disabled={!canEdit}
+          hasProblem={Boolean(outcome?.problem)}
+        />
         <PosterFields
           poster={movie?.poster}
           upload={outcome?.upload || undefined}
           disabled={!canEdit}
+          hasProblem={Boolean(outcome?.problem)}
         />
       </fieldset>
       <p

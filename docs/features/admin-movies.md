@@ -11,11 +11,12 @@ Editors add, change, publish, and delete movies. A draft can wait for its poster
 - `apps/web/app/image.ts`: passes images from the API to browsers
 
 ## How it works
-1. The list searches titles, directors, and cast. Its status, words, and page stay in the address.
+1. The list searches titles, directors, and cast. It also filters by genre, decade, and what a movie lacks. Every choice stays in the address.
 2. The browser makes a picked poster smaller, saves it as WebP or JPEG, and finds its glow color.
 3. The site sends the file to `POST /images` on the API, and then sends the movie with the new image's name.
 4. If the movie has a mistake, the form keeps the stored image, so nobody must pick it again.
 5. Images live in a private bucket. Browsers get them from `/images/<name>` on the site, and may keep them forever.
+6. The form shows the basics first. People, details, and the license are in sections that say what they hold. A section opens when something in it is wrong.
 
 ## Rules
 - A movie needs a synopsis and a poster before it can go live, and it must keep both while it is live.

@@ -16,6 +16,7 @@ test('adds, publishes, changes, and deletes a movie', async ({
   await page.getByLabel('Year').fill('1961');
   await page.getByRole('combobox', { name: 'Genre' }).click();
   await page.getByRole('option', { name: 'Thriller' }).click();
+  await page.getByRole('button', { name: /^People/ }).click();
   await page.getByLabel('Directors').fill('Jo Writer');
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByText('Visitors cannot see this draft.')).toBeVisible();
@@ -45,6 +46,14 @@ test('adds, publishes, changes, and deletes a movie', async ({
   ).toBeVisible();
 
   await page.goto(address);
+  // A wrong value opens its closed section, so the browser can point at it.
+  await page.getByRole('button', { name: /^Details/ }).click();
+  await page.getByLabel('Length in minutes').fill('0');
+  await page.getByRole('button', { name: /^Details/ }).click();
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByLabel('Length in minutes')).toBeFocused();
+  await page.getByLabel('Length in minutes').fill('90');
+
   await page.getByLabel('Synopsis').fill('A conductor hides a stranger.');
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page.getByText('Saved The Night Train.')).toBeVisible();
