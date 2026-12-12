@@ -22,7 +22,14 @@ export type SceneProps = {
   active: number;
   /** Called when someone swipes or drags to another frame. */
   onChange?: (index: number) => void;
+  /** `screen` covers the whole screen. `part` shows that more follows. */
+  height?: keyof typeof heights;
   children: ReactNode;
+};
+
+const heights = {
+  screen: 'min-h-svh',
+  part: 'min-h-[clamp(560px,78svh,820px)]',
 };
 
 const shade =
@@ -37,6 +44,7 @@ export function Scene({
   frames,
   active,
   onChange,
+  height = 'screen',
   children,
 }: SceneProps) {
   const plate = useRef<HTMLDivElement>(null);
@@ -79,7 +87,7 @@ export function Scene({
       aria-label={label}
       onPointerMove={look}
       {...swipe}
-      className="relative flex min-h-svh touch-pan-y touch-pinch-zoom flex-col justify-end overflow-hidden select-none"
+      className={`relative flex touch-pan-y touch-pinch-zoom flex-col justify-end overflow-hidden select-none ${heights[height]}`}
     >
       <div
         ref={plate}

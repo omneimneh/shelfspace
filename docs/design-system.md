@@ -32,9 +32,11 @@ We use Lucide icons. Import them only from `@shelfspace/ui/icons`, so the set st
 ## Signature parts
 
 - **Shelf:** posters stand on a glowing edge, with title, year, and score underneath. Never crop a poster.
-- **Scene:** a film frame with a light beam and drifting dust. It fills the screen, and grows when its content needs more room.
+- **Scene:** a film frame with a light beam and drifting dust. It fills the screen or most of it, and grows when its content needs more room.
 - **Range dial:** a strip of numbers with a lit window that people can throw and stretch. Bars show where there is something to find.
 - **Ticket:** a choice with a detail and a stub. The stub shows a plus, or a check when picked.
+- **Spotlight:** one cover on a shelf edge, in its own light. Use it when there is no film frame.
+- **Shelf grid:** shelves from wall to wall, for long lists.
 - **Film strip:** frames between two rows of sprocket holes.
 - **Reel:** a 3D wheel of posters that people can throw. It stops on one movie.
 - **Lights down:** the page goes dark while a trailer plays. Never cover the YouTube player.
@@ -43,6 +45,8 @@ We use Lucide icons. Import them only from `@shelfspace/ui/icons`, so the set st
 
 Components use Ark UI for behavior, focus, and accessibility, and Tailwind for looks. The app has one dark theme, and Storybook uses it too.
 Every component has a story, and stories with interactions run as tests in a real browser.
+
+Lists of options use our select, never the browser's. It can also sit inside a sentence.
 
 ### API rules
 
