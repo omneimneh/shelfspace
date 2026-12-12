@@ -31,9 +31,11 @@ Create two services from this repository, named `api` and `web`. Leave the root 
 
 Add `&& npm run db:seed` to the pre-deploy command for the first release only. Later, it would bring back movies that an admin deleted.
 
+Set the variables first, and deploy the staged changes. A build log that mentions Railpack means that Railway did not find the Dockerfile.
+
 ### Variables for api
 ```
-RAILWAY_DOCKERFILE_PATH=apps/api/Dockerfile
+RAILWAY_DOCKERFILE_PATH=/apps/api/Dockerfile
 PORT=4000
 DATABASE_URL=
 AUTH_SECRET=
@@ -49,7 +51,7 @@ Use a new `AUTH_SECRET`, not the one from your computer. Mark the keys, the secr
 
 ### Variables for web
 ```
-RAILWAY_DOCKERFILE_PATH=apps/web/Dockerfile
+RAILWAY_DOCKERFILE_PATH=/apps/web/Dockerfile
 PORT=3000
 API_URL=http://${{api.RAILWAY_PRIVATE_DOMAIN}}:${{api.PORT}}/graphql
 SITE_URL=https://shelfspace.omneimneh.com
