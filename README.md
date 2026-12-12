@@ -4,7 +4,7 @@ A movie library for people who cannot pick what to watch.
 See it at https://shelfspace.omneimneh.com.
 
 - **Visitors** search, filter, and browse 306 movies, or throw a 3D reel of posters and watch what it stops on.
-- **Members** keep a private Watchlist and a list of what they have watched.
+- **Members** keep a private Watchlist, a list of what they have watched, and lists of their own.
 - **Curators** add, edit, publish, and import movies. **Admins** also manage members, and create roles with their own permissions.
 
 ## Run it locally

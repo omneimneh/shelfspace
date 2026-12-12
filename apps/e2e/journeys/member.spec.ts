@@ -17,11 +17,19 @@ test('joins, confirms the email, and keeps a watchlist', async ({
   await page.getByRole('button', { name: 'Create' }).click();
   await expect(page.getByRole('main')).toContainText(/email/i);
 
-  const emails: { to: string; text: string }[] = await (
-    await request.get(EMAILS)
-  ).json();
-  const text = emails.find(({ to }) => to === email)?.text ?? '';
-  await page.goto(text.match(/http\S+/)?.[0] ?? '');
+  // The site answers before the email leaves.
+  let link = '';
+  await expect
+    .poll(async () => {
+      const emails: { to: string; text: string }[] = await (
+        await request.get(EMAILS)
+      ).json();
+      const text = emails.find(({ to }) => to === email)?.text ?? '';
+      link = text.match(/http\S+/)?.[0] ?? '';
+      return link;
+    })
+    .not.toBe('');
+  await page.goto(link);
   await page.getByRole('button', { name: 'Confirm my email' }).click();
   await page.waitForURL(/sign-in/);
 
