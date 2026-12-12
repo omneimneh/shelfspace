@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+build/
+dist/
+.react-router/
+coverage/
+
+# Prettier pads Markdown tables, which makes agent files larger to read.
+*.md

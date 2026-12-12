@@ -1,0 +1,25 @@
+{
+  "name": "shelfspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run --passWithNoTests",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "scan": "pnpm audit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "prettier": "3.10.2",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "vitest": "5.1.2"
+  }
+}

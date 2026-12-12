@@ -1,0 +1,23 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Shared versions, so every workspace package uses the same one.
+catalog:
+  '@react-router/dev': 8.5.4
+  '@react-router/node': 8.5.4
+  '@react-router/serve': 8.5.4
+  '@tailwindcss/vite': 4.3.5
+  '@types/node': 26.6.12
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
+  react: 19.3.1
+  react-dom: 19.3.1
+  react-router: 8.5.4
+  tailwindcss: 4.3.5
+  typescript: 7.0.2
+
+engineStrict: true
+savePrefix: ''
+# Minutes. New releases wait one day, because most malicious ones are caught by then.
+minimumReleaseAge: 1440
