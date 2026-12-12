@@ -19,7 +19,7 @@ Admins can create roles and choose permissions in the UI. Member, Curator, and A
 Nobody can grant a permission they do not have, and the last admin cannot be removed. This needs more work and more tests than fixed roles, because a wrong permission change can expose data.
 
 ### One shared catalog with personal lists
-Curators maintain one catalog, and each user keeps a Watchlist and a Watched list. Custom lists are optional.
+Curators maintain one catalog, and each user keeps a Watchlist and a Watched list. They can also make lists of their own.
 A movie is on one of the two lists at a time, because "watched" means it no longer waits. Rewatching loses its place, which we accept for a simple model.
 This avoids duplicate movie records and the extra risk of full multi-tenancy.
 
@@ -193,6 +193,20 @@ We chose cheaper services that still meet the requirements. Limits were checked 
 | Files | Backblaze B2 | Storage and downloads above the included amount cost extra. |
 
 In production with real users, we would move to a costlier database plan with backups and no pausing.
+
+### Growth
+Search, filters, suggestions, and lists ask the database for one page at a time, with indexes. A trigram index (`pg_trgm`) finds text inside titles and names.
+
+Four parts still read the whole catalog: the home page, the credits page, the reel, and the country filter. They suit a few thousand movies.
+Home and credits fail above about 10,100 movies, because the API refuses larger offsets.
+
+The plan for a larger catalog:
+- Load only the movies that each shelf on the home page shows.
+- Split the credits into pages.
+- Pick the movies of the reel by an indexed random number.
+- Stop counting exactly.
+
+We do not build this now, because the catalog has a few hundred movies.
 
 ## AI suggestions that changed
 

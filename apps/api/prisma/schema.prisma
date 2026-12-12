@@ -45,6 +45,7 @@ model CatalogItem {
   @@unique([kind, slug])
   @@index([kind, status, year])
   @@index([genreId])
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
 }
 
 enum ItemKind {

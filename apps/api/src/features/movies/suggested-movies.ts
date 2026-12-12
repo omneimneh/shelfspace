@@ -1,8 +1,8 @@
+import { Prisma } from '../../database/generated/client.ts';
 import { badInput } from '../../graphql/bad-input.ts';
 import { builder } from '../../graphql/builder.ts';
 import { publishedMovies } from '../catalog/published.ts';
-import { toSearchText } from '../catalog/search-text.ts';
-import { findWords } from './find-words.ts';
+import { readWords } from './find-words.ts';
 import { Movie } from './movie-type.ts';
 
 const MOST = 12;
@@ -20,27 +20,27 @@ builder.queryField('suggestedMovies', (t) =>
     resolve: async (query, _root, { search, limit }, { database }) => {
       if (limit < 1 || limit > MOST)
         throw badInput(`limit must be from 1 to ${MOST}.`);
-      const found = await database.catalogItem.findMany({
-        where: { ...publishedMovies, AND: findWords(search) },
-        select: { id: true, title: true, year: true, searchText: true },
-      });
-      const typed = toSearchText([search]);
-      // The start of the title, of a later word in it, or of a name.
-      const rank = (title: string, searchText: string) => {
-        const text = toSearchText([title]);
-        if (text.startsWith(typed)) return 0;
-        if (text.includes(` ${typed}`)) return 1;
-        return searchText.includes(` ${typed}`) ? 2 : 3;
-      };
-      const ids = found
-        .map(({ id, title, year, searchText }) => ({
-          id,
-          year,
-          rank: rank(title, searchText),
-        }))
-        .sort((a, b) => a.rank - b.rank || b.year - a.year)
-        .slice(0, limit)
-        .map(({ id }) => id);
+      const words = readWords(search);
+      if (!words.length) return [];
+      const typed = words.join(' ');
+      // The start of the title, of a later word in it, of a name, or anything.
+      // The title comes first in the search text, and is never longer there.
+      const found = await database.$queryRaw<{ id: string }[]>`
+        SELECT "id" FROM "CatalogItem"
+        WHERE "kind" = ${publishedMovies.kind}::"ItemKind"
+          AND "status" = ${publishedMovies.status}::"PublishStatus"
+          AND ${hasWords(words)}
+        ORDER BY
+          CASE
+            WHEN starts_with("searchText", ${typed}) THEN 0
+            WHEN strpos(left("searchText", length("title")), ${` ${typed}`}) > 0
+              THEN 1
+            WHEN strpos("searchText", ${` ${typed}`}) > 0 THEN 2
+            ELSE 3
+          END,
+          "year" DESC, "id"
+        LIMIT ${limit}`;
+      const ids = found.map(({ id }) => id);
       const movies = await database.catalogItem.findMany({
         ...query,
         where: { id: { in: ids } },
@@ -49,3 +49,10 @@ builder.queryField('suggestedMovies', (t) =>
     },
   }),
 );
+
+/** One LIKE for each word, because LIKE ALL cannot use the index. */
+export const hasWords = (words: string[]) =>
+  Prisma.join(
+    words.map((word) => Prisma.sql`"searchText" LIKE ${`%${word}%`}`),
+    ' AND ',
+  );

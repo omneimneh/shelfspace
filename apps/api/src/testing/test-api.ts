@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
+import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 import {
   FEATURED_MOVIES,
@@ -32,7 +33,7 @@ type Result = {
 
 /** Runs the whole API on a real Postgres inside this process, without Docker. */
 export async function startTestApi(siteUrl = SITE) {
-  const postgres = await PGlite.create();
+  const postgres = await PGlite.create({ extensions: { pg_trgm } });
   const folders = (await readdir(migrations, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory())
     .map(({ name }) => name)

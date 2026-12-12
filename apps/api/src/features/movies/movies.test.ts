@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { startTestApi, type TestApi } from '../../testing/test-api.ts';
+import { hasWords } from './suggested-movies.ts';
 
 let api: TestApi;
 beforeAll(async () => {
@@ -89,7 +90,19 @@ test('suggests titles before people', async () => {
   expect(await suggest('search: "audrey hep"')).toEqual(['Charade']);
   expect(await suggest('search: "a", limit: 3')).toHaveLength(3);
   expect(await suggest('search: "?!"')).toEqual([]);
+  expect(await suggest('search: "100%_"')).toEqual([]);
   await expect(suggest('search: "a", limit: 50')).rejects.toThrow('limit');
+});
+
+test('search can use the index of the search text', async () => {
+  const plan = await api.database.$transaction(async (transaction) => {
+    // The test catalog is so small that reading all of it would be faster.
+    await transaction.$executeRaw`SET LOCAL enable_seqscan = off`;
+    return transaction.$queryRaw`
+      EXPLAIN SELECT "id" FROM "CatalogItem"
+      WHERE ${hasWords(['audrey', 'hepburn'])}`;
+  });
+  expect(JSON.stringify(plan)).toContain('CatalogItem_searchText_idx');
 });
 
 test('treats wildcards and quotes in a search as plain text', async () => {
