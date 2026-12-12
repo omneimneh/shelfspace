@@ -1,4 +1,3 @@
-import { Button } from '@shelfspace/ui/button';
 import { ShelfGrid } from '@shelfspace/ui/shelf-grid';
 import { Link, useNavigation, useSearchParams } from 'react-router';
 import { BrowseForm } from '../features/browse/browse-form.tsx';
@@ -7,6 +6,7 @@ import {
   browseMovies,
 } from '../features/browse/browse.server.ts';
 import { describeSelection } from '../features/browse/describe.ts';
+import { MoreMovies } from '../features/catalog/more-movies.tsx';
 import { MovieItem } from '../features/catalog/movie-item.tsx';
 import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
@@ -47,7 +47,11 @@ export default function Browse({ loaderData }: Route.ComponentProps) {
   const { result } = loaderData;
   const { movies, count, nextPage, words } = result;
   const [query] = useSearchParams();
-  const busy = useNavigation().location?.pathname === paths.movies;
+  const next = useNavigation().location;
+  // More movies join the end, so only a new selection dims the shelf.
+  const busy =
+    next?.pathname === paths.movies &&
+    !new URLSearchParams(next.search).has('page');
   const filters = filtersOf(result);
   const heading = describeSelection({ ...filters, words });
   const isFiltered = Object.values({ ...filters, words }).some(Boolean);
@@ -85,13 +89,12 @@ export default function Browse({ loaderData }: Route.ComponentProps) {
         </p>
       )}
       {nextPage ? (
-        <div className="flex justify-center gutter pt-4">
-          <Button asChild variant="secondary">
-            <Link to={`?${more}`} replace preventScrollReset>
-              Show more movies
-            </Link>
-          </Button>
-        </div>
+        <MoreMovies
+          to={`?${more}`}
+          nextPage={nextPage}
+          shown={movies.length}
+          count={count}
+        />
       ) : null}
       <p className="gutter pt-8 text-[15px] text-muted">
         Sample data. Real streaming services will follow.

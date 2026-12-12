@@ -48,10 +48,10 @@ test('limits long searches and large page numbers', () => {
 test('loads every page up to the current one', async () => {
   const calls = stubApi({
     MovieFilters: () => ({ movieFilters: filters }),
-    Browse: ({ offset }) => ({
+    Browse: ({ offset, limit }) => ({
       movies: {
         totalCount: 60,
-        movies: Array.from({ length: 24 }, (_, index) =>
+        movies: Array.from({ length: Number(limit) }, (_, index) =>
           makeMovie({ slug: `movie-${Number(offset) + index}` }),
         ),
       },
@@ -63,8 +63,13 @@ test('loads every page up to the current one', async () => {
   expect(new Set(result.movies.map(({ slug }) => slug)).size).toBe(48);
   expect(result.nextPage).toBe(3);
   expect(calls.filter(({ name }) => name === 'Browse')).toMatchObject([
-    { variables: { offset: 0, filter: { genre: 'film-noir', decade: null } } },
-    { variables: { offset: 24 } },
+    {
+      variables: {
+        offset: 0,
+        limit: 48,
+        filter: { genre: 'film-noir', decade: null },
+      },
+    },
   ]);
 });
 

@@ -3,6 +3,7 @@ import { ShelfGrid } from '@shelfspace/ui/shelf-grid';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { requireViewer } from '../features/account/viewer.server.ts';
+import { MoreMovies } from '../features/catalog/more-movies.tsx';
 import { type ListName, listNames } from '../features/lists/list-name.ts';
 import { ListedMovie } from '../features/lists/listed-movie.tsx';
 import { getList, setList } from '../features/lists/lists.server.ts';
@@ -84,17 +85,12 @@ export default function Lists({ loaderData }: Route.ComponentProps) {
         </div>
       )}
       {nextPage ? (
-        <div className="flex justify-center gutter pt-4">
-          <Button asChild variant="secondary">
-            <Link
-              to={paths.list(name === 'WATCHED', nextPage)}
-              replace
-              preventScrollReset
-            >
-              Show more movies
-            </Link>
-          </Button>
-        </div>
+        <MoreMovies
+          to={paths.list(name === 'WATCHED', nextPage)}
+          nextPage={nextPage}
+          shown={movies.length}
+          count={count}
+        />
       ) : null}
     </>
   );
