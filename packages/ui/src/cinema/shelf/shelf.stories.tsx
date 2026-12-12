@@ -104,10 +104,14 @@ export const Throwable: Story = {
 
     await waitFor(() => expect(list.scrollLeft).toBeGreaterThan(released + 50));
     await expect(list.querySelectorAll('[data-hovered]')).toHaveLength(1);
-    await waitFor(() => expect(list).not.toHaveAttribute('data-moving'), {
-      timeout: 4000,
-    });
-    await expect(list.querySelector('[data-hovered]')).toBeNull();
+    // A slow computer can pause the glide, so both must hold together.
+    await waitFor(
+      () => {
+        expect(list).not.toHaveAttribute('data-moving');
+        expect(list.querySelector('[data-hovered]')).toBeNull();
+      },
+      { timeout: 4000 },
+    );
   },
 };
 
