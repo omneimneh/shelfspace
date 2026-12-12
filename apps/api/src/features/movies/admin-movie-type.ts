@@ -6,7 +6,7 @@ import {
   licenseNames,
   type LicenseName,
 } from '../catalog/licenses.ts';
-import { CastMember } from './movie-type.ts';
+import { CastMember, Scores, toScores } from './movie-type.ts';
 
 export const PublishStatusType = builder.enumType(PublishStatus, {
   name: 'PublishStatus',
@@ -128,6 +128,16 @@ export const AdminMovie = builder.prismaObject('CatalogItem', {
       nullable: true,
       select: movie,
       resolve: ({ movie }) => movie?.trailerId ?? null,
+    }),
+    scores: t.field({
+      type: Scores,
+      nullable: true,
+      description: 'Empty unless SHOW_CRITIC_SCORES is on.',
+      select: {
+        movie: { select: { rottenTomatoes: true, metacritic: true } },
+      },
+      resolve: ({ movie }, _args, { showCriticScores }) =>
+        showCriticScores ? toScores(movie) : null,
     }),
     countries: t.stringList({
       select: movie,

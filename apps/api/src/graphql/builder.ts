@@ -4,12 +4,14 @@ import PrismaPlugin from '@pothos/plugin-prisma';
 import type { Database } from '../database/database.ts';
 import type PrismaTypes from '../database/pothos-types.ts';
 import type { ImageStore } from '../features/images/image-store.ts';
+import type { OpenData } from '../features/import/open-data.ts';
 import type { Viewer } from '../features/accounts/viewer.ts';
 import { getDatamodel } from '../database/pothos-types.ts';
 
 export type Context = {
   database: Database;
   images: ImageStore;
+  openData: OpenData;
   showCriticScores: boolean;
   /** Looks up the member on the first call only. */
   viewer: () => Promise<Viewer | null>;

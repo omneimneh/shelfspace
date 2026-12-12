@@ -5,6 +5,7 @@ import { seedMovies } from '../../prisma/seed/seed-movies.ts';
 import { connectDatabase } from '../database/database.ts';
 import type { Email } from '../email/send-email.ts';
 import { createAuth } from '../features/accounts/auth.ts';
+import { createTestOpenData } from './open-data.ts';
 import { createMemoryStore } from './memory-store.ts';
 import { createGraphQLServer } from '../graphql/server.ts';
 
@@ -59,6 +60,7 @@ export async function startTestApi() {
       database,
       auth,
       images,
+      openData: createTestOpenData(),
       showCriticScores,
       isProduction: true,
       log: false,

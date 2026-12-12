@@ -10,6 +10,8 @@ export type Config = {
   /** Signs sessions and email links. */
   authSecret: string;
   siteUrl: string;
+  /** Open data sources ask who is calling, and block programs that hide it. */
+  contactUrl: string;
   /** Where uploaded images are kept. */
   imageBucket: BucketSettings;
   /** Without it, emails are printed instead of sent. */
@@ -37,6 +39,7 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
     isProduction,
     authSecret,
     siteUrl: readSiteUrl(env.SITE_URL, isProduction),
+    contactUrl: env.CONTACT_URL || readSiteUrl(env.SITE_URL, isProduction),
     imageBucket: readImageBucket(env, isProduction),
     resend: readResend(env, isProduction),
   };

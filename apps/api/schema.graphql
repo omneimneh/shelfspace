@@ -17,6 +17,9 @@ type AdminMovie {
   minutes: Int
   overview: String!
   poster: AdminPoster
+
+  """Empty unless SHOW_CRITIC_SCORES is on."""
+  scores: Scores
   slug: String!
   status: PublishStatus!
   title: String!
@@ -30,6 +33,9 @@ type AdminMoviePage {
 
   """How many drafts could go live now, whatever the filter."""
   readyCount: Int!
+
+  """Whether we may show the scores of critics."""
+  showsScores: Boolean!
   totalCount: Int!
 }
 
@@ -72,6 +78,23 @@ type FilterChoice {
   slug: String!
 }
 
+"""A movie from Wikidata that we could import."""
+type FoundMovie {
+  cast: [CastMember!]!
+  countries: [String!]!
+  directors: [String!]!
+  genre: String!
+  imdbId: String
+  match: MovieMatch
+  minutes: Int
+
+  """Empty when Commons has none that we may show."""
+  poster: OpenPoster
+  title: String!
+  wikidataId: ID!
+  year: Int!
+}
+
 type Image {
   author: String
 
@@ -91,6 +114,17 @@ type License {
 
   """Empty when the owner gave permission directly."""
   url: String
+}
+
+enum MatchKind {
+  """Only the title matches."""
+  OTHER_VERSION
+
+  """The title and the year match."""
+  POSSIBLE
+
+  """Both have the same IMDb page."""
+  SAME
 }
 
 type Member {
@@ -149,6 +183,12 @@ type Movie {
   year: Int!
 }
 
+input MovieFactsInput {
+  imdbId: String
+  title: String!
+  year: Int!
+}
+
 input MovieFilter {
   """Such as `1950s`."""
   decade: String
@@ -203,6 +243,12 @@ input MovieInput {
   year: Int!
 }
 
+"""A movie in our catalog that an incoming movie may repeat."""
+type MovieMatch {
+  kind: MatchKind!
+  movie: AdminMovie!
+}
+
 type MoviePage {
   movies: [Movie!]!
   totalCount: Int!
@@ -216,6 +262,11 @@ enum MovieSort {
 }
 
 type Mutation {
+  """
+  Fills in what a movie misses with facts from Wikidata. It never changes a fact.
+  """
+  completeMovie(id: ID!, wikidataId: String!): AdminMovie!
+
   """Adds a draft."""
   createMovie(movie: MovieInput!): AdminMovie!
   createRole(role: RoleInput!): Role!
@@ -225,6 +276,9 @@ type Mutation {
 
   """Works only when no member has the role. Returns its id."""
   deleteRole(id: ID!): ID!
+
+  """Adds movies from Wikidata as drafts, with a free poster."""
+  importMovies(wikidataIds: [String!]!): [AdminMovie!]!
   publishMovie(id: ID!): AdminMovie!
 
   """Publishes every draft without gaps. Returns how many."""
@@ -246,6 +300,13 @@ type Offer {
   access: Access!
   countryCode: String!
   service: String!
+}
+
+type OpenPoster {
+  height: Int!
+  license: PosterLicense!
+  url: String!
+  width: Int!
 }
 
 enum Permission {
@@ -295,8 +356,18 @@ type Query {
   """The movies that open the home page, in order."""
   featuredMovies: [Movie!]!
 
+  """Finds movies on Wikidata, by words or by ids."""
+  findOpenMovies(
+    """Wikidata ids or IMDb ids."""
+    ids: [String!]
+    search: String
+  ): [FoundMovie!]!
+
   """Every genre, also those without a published movie."""
   genres: [String!]!
+
+  """Finds a possible duplicate for each movie, in the same order."""
+  matchMovies(movies: [MovieFactsInput!]!): [MovieMatch]!
 
   """The newest members come first."""
   members(

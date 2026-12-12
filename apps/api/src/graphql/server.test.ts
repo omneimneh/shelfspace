@@ -2,6 +2,7 @@ import { printSchema } from 'graphql';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { connectDatabase } from '../database/database.ts';
 import { startTestApi, type TestApi } from '../testing/test-api.ts';
+import { createTestOpenData } from '../testing/open-data.ts';
 import { schema } from './schema.ts';
 import { createGraphQLServer } from './server.ts';
 
@@ -49,6 +50,7 @@ test('never explains an internal error', async () => {
     database,
     auth: api.auth,
     images: api.images,
+    openData: createTestOpenData(),
     showCriticScores: false,
     isProduction: true,
     log: false,

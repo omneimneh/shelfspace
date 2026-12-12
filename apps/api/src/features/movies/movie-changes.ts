@@ -5,17 +5,12 @@ import { builder, type Context } from '../../graphql/builder.ts';
 import { isId } from '../../graphql/is-id.ts';
 import { requirePermission } from '../accounts/access.ts';
 import { licenses } from '../catalog/licenses.ts';
-import { toSearchText } from '../catalog/search-text.ts';
-import { toSlug } from '../catalog/slug.ts';
 import { IMAGE_PATH } from '../images/image-routes.ts';
 import { isImageName } from '../images/image-store.ts';
 import { readImage } from '../images/read-size.ts';
 import { AdminMovie, findGaps, readyDrafts } from './admin-movie-type.ts';
-import { toCredit, toCredits } from './create-movie.ts';
+import { toDraft, toFacts, toMovieFacts, toPeople } from './movie-facts.ts';
 import { type CleanMovie, MovieInputType, readMovie } from './movie-input.ts';
-
-/** A warm light for movies without a poster color. */
-const DEFAULT_GLOW = '#ffb23e';
 
 const gapNames = { SYNOPSIS: 'a synopsis', POSTER: 'a poster' };
 
@@ -27,19 +22,10 @@ builder.mutationFields((t) => ({
     resolve: async (query, _root, args, context) => {
       await requirePermission(context, 'EDIT_MOVIES');
       const movie = readMovie(args.movie);
-      const facts = await toFacts(context, movie);
       const cover = await toCover(context, movie, null);
       return context.database.catalogItem.create({
         ...query,
-        data: {
-          ...facts,
-          kind: 'MOVIE',
-          slug: await findFreeSlug(context, movie),
-          glow: movie.glow ?? DEFAULT_GLOW,
-          credits: { create: toPeople(movie) },
-          movie: { create: toMovieFacts(movie) },
-          ...(cover ? { cover: { create: cover } } : {}),
-        },
+        data: await toDraft(context, movie, cover),
       });
     },
   }),
@@ -129,7 +115,7 @@ builder.mutationFields((t) => ({
   }),
 }));
 
-async function findMovie({ database }: Context, id: string) {
+export async function findMovie({ database }: Context, id: string) {
   const movie =
     isId(id) &&
     (await database.catalogItem.findFirst({
@@ -160,54 +146,6 @@ function setStatus(
     data: { status },
   });
 }
-
-async function toFacts({ database }: Context, movie: CleanMovie, id?: string) {
-  const genre = await database.genre.findUnique({
-    where: { name: movie.genre },
-  });
-  if (!genre) throw badInput('Pick a genre from the list.');
-  const twin =
-    movie.imdbId &&
-    (await database.movie.findUnique({
-      where: { imdbId: movie.imdbId },
-      select: { itemId: true, item: { select: { title: true } } },
-    }));
-  if (twin && twin.itemId !== id)
-    throw badInput(`${twin.item.title} already has this IMDb page.`);
-  return {
-    title: movie.title,
-    year: movie.year,
-    overview: movie.overview,
-    genre: { connect: { id: genre.id } },
-    searchText: toSearchText([
-      movie.title,
-      ...movie.directors,
-      ...movie.cast.map(({ name }) => name),
-    ]),
-  };
-}
-
-const toMovieFacts = ({
-  minutes,
-  imdbId,
-  trailerId,
-  countries,
-}: CleanMovie) => ({
-  minutes,
-  imdbId,
-  trailerId,
-  countries,
-});
-
-const toPeople = (movie: CleanMovie) => [
-  ...toCredits('DIRECTOR', movie.directors),
-  ...toCredits('WRITER', movie.writers),
-  ...toCredits('COMPOSER', movie.composers),
-  ...movie.cast.map(({ name, role }, position) => ({
-    ...toCredit('ACTOR', name, position),
-    role,
-  })),
-];
 
 /** Returns null when the movie keeps the poster that it has, or has none. */
 async function toCover(
@@ -244,21 +182,4 @@ async function removeUpload({ images }: Context, src: string) {
   const name = src.slice(IMAGE_PATH.length);
   if (src.startsWith(IMAGE_PATH) && isImageName(name))
     await images.remove(name);
-}
-
-/** Keeps addresses short. Two movies with one title get the year, or a number. */
-async function findFreeSlug(
-  { database }: Context,
-  { title, year }: CleanMovie,
-) {
-  const base = toSlug(title) || 'movie';
-  const taken = await database.catalogItem.findMany({
-    where: { kind: 'MOVIE', slug: { startsWith: base } },
-    select: { slug: true },
-  });
-  const slugs = new Set(taken.map(({ slug }) => slug));
-  const choices = [base, `${base}-${year}`];
-  for (let count = 2; count <= slugs.size + 2; count++)
-    choices.push(`${base}-${year}-${count}`);
-  return choices.find((slug) => !slugs.has(slug)) ?? base;
 }

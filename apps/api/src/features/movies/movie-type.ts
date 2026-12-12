@@ -16,7 +16,7 @@ CastMember.implement({
   }),
 });
 
-const Scores = builder.objectRef<{
+export const Scores = builder.objectRef<{
   rottenTomatoes: number;
   metacritic: number | null;
 }>('Scores');
@@ -26,6 +26,13 @@ Scores.implement({
     metacritic: t.exposeInt('metacritic', { nullable: true }),
   }),
 });
+
+type ScoreRow = { rottenTomatoes: number | null; metacritic: number | null };
+
+export const toScores = (movie: ScoreRow | null) =>
+  movie?.rottenTomatoes
+    ? { rottenTomatoes: movie.rottenTomatoes, metacritic: movie.metacritic }
+    : null;
 
 builder.prismaObject('Offer', {
   description: 'A service that shows the movie in one country.',
@@ -137,12 +144,7 @@ export const Movie = builder.prismaObject('CatalogItem', {
         movie: { select: { rottenTomatoes: true, metacritic: true } },
       },
       resolve: ({ movie }, _args, { showCriticScores }) =>
-        showCriticScores && movie?.rottenTomatoes
-          ? {
-              rottenTomatoes: movie.rottenTomatoes,
-              metacritic: movie.metacritic,
-            }
-          : null,
+        showCriticScores ? toScores(movie) : null,
     }),
     services: t.stringList({
       description: 'Every service that shows the movie in any country.',

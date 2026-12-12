@@ -34,6 +34,10 @@ const AdminMoviePage = builder.objectRef<List>('AdminMoviePage').implement({
       resolve: ({ where }, _args, { database }) =>
         database.catalogItem.count({ where }),
     }),
+    showsScores: t.boolean({
+      description: 'Whether we may show the scores of critics.',
+      resolve: (_list, _args, { showCriticScores }) => showCriticScores,
+    }),
     readyCount: t.int({
       description: 'How many drafts could go live now, whatever the filter.',
       resolve: (_list, _args, { database }) =>

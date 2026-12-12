@@ -4,6 +4,7 @@ import { connectDatabase } from './database/database.ts';
 import { printEmail, sendWithResend } from './email/send-email.ts';
 import { createAuth } from './features/accounts/auth.ts';
 import { createBucketStore } from './features/images/image-store.ts';
+import { createWikidata } from './features/import/wikidata-movies.ts';
 import { createGraphQLServer } from './graphql/server.ts';
 
 const config = readConfig(process.env);
@@ -20,6 +21,7 @@ const server = createServer(
     database,
     auth,
     images: createBucketStore(config.imageBucket),
+    openData: createWikidata(`MovieLibrary/1.0 (${config.contactUrl})`),
     showCriticScores: config.showCriticScores,
     isProduction: config.isProduction,
   }),
