@@ -58,6 +58,7 @@ The answer is both: the frontend is what users see, and the backend carries secu
 - The default roles are Member, Curator, and Admin. Curators manage the catalog, and admins manage users.
 - Roles are dynamic. Admins can create roles and choose their permissions in the UI.
 - Nobody can grant a permission they do not have. The last admin cannot be removed.
+- The Member role has no permissions, and the Admin role has all of them. Neither can change.
 - Pages are server-rendered to support SEO.
 - Keep hosting costs low. Prefer cheaper services that still meet the requirements.
 - Movie pages embed the trailer from YouTube. The player loads only after the visitor presses play. We only embed official trailers.

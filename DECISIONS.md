@@ -74,6 +74,10 @@ It handles keyboard use, focus, screen readers, and right-to-left languages, whi
 Each component has a Storybook story. Stories with interactions run as browser tests, so the design system can be checked without the app.
 Storybook needs the TypeScript 6 compiler to read component props, so only the `ui` package installs it next to TypeScript 7.
 
+### Own table instead of TanStack Table
+TanStack Table is strong, and it supports data that the server sorts and filters. In that mode, it would mostly repeat what our page addresses already hold.
+Our small table turns columns and rows into accessible markup. We would add TanStack Table for column resizing, grouping, or picking rows across pages.
+
 ### Motion for thrown rows
 Dragging with a mouse needs real momentum, and browsers do not offer it. Motion calculates the glide, has an MIT license, and adds about 2 KB.
 Rows still use normal browser scrolling, so touch, trackpads, and the keyboard keep working. Our code handles the drag and the hover effects.

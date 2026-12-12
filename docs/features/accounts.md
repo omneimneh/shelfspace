@@ -24,7 +24,7 @@ People join with an email and a password, confirm the email, and then sign in. A
 - Sign-in, sign-up, and reset requests are limited for each visitor. Set `VISITOR_ADDRESS_HEADER` to a header that only your host can set. Without it, all visitors share one limit.
 - Keep the API private. It believes the visitor address that the site sends.
 - Emails never contain the name that someone typed, because it could be an advertisement.
-- New members get the Member role. A migration creates Member, Curator, and Admin.
+- New members get the Member role. A migration creates Member, Curator, and Admin. See [members-and-roles.md](members-and-roles.md).
 - Without JavaScript, people can sign in but not sign out, because the menu needs it.
 
 ## Make the first admin
