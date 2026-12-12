@@ -1,6 +1,6 @@
 # API and database
 
-The GraphQL API owns all data. It serves the public movie catalog, and handles [accounts](accounts.md) [admin](admin-movies.md), and [imports](import.md).
+The GraphQL API owns all data. It serves the public movie catalog, and handles [accounts](accounts.md), [admin](admin-movies.md), and [imports](import.md).
 
 ## Code map
 - `apps/api/prisma/schema.prisma`: the tables

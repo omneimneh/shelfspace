@@ -1,9 +1,11 @@
 import { Button } from '@shelfspace/ui/button';
 import { ChoiceGroup } from '@shelfspace/ui/choice-group';
+import { Download } from '@shelfspace/ui/icons';
 import { SearchField } from '@shelfspace/ui/search-field';
 import { TextArea } from '@shelfspace/ui/text-area';
 import { Form, useNavigate } from 'react-router';
 import { paths } from '../../paths.ts';
+import { csvTemplateLink } from './csv-template.ts';
 import { type SourceId, sources } from './sources.ts';
 
 export type ImportSourceProps = {
@@ -39,7 +41,10 @@ export function ImportSource({ source, text, isBusy }: ImportSourceProps) {
 
 function FindForm({ source, text, isBusy }: ImportSourceProps) {
   return (
-    <Form className="flex flex-wrap items-start gap-4">
+    <Form
+      // A tall field has its button below, and a short one has it beside.
+      className={`flex gap-4 ${source === 'ids' ? 'flex-col items-start' : 'flex-wrap items-end'}`}
+    >
       <input type="hidden" name="from" value={source} />
       <div className="w-full max-w-md">
         {source === 'search' ? (
@@ -88,11 +93,12 @@ function FileForm({ isBusy }: { isBusy: boolean }) {
       <Button type="submit" size="small" disabled={isBusy}>
         Read file
       </Button>
-      <p className="basis-full text-[15px] text-muted">
-        The first row names the columns: title, year, genre, synopsis, minutes,
-        directors, writers, composers, cast, countries, imdb, trailer. Only the
-        first three are needed. Put a semicolon between names.
-      </p>
+      <Button asChild variant="secondary" size="small">
+        <a href={csvTemplateLink} download="movies-template.csv">
+          <Download aria-hidden />
+          Download template
+        </a>
+      </Button>
     </Form>
   );
 }

@@ -10,7 +10,7 @@ Editors bring in movies from Wikidata or from a CSV file. Every import starts as
 - `apps/web/app/admin/features/import/`: the page, the choices, and the CSV reader
 
 ## How it works
-1. An editor searches Wikidata, pastes Wikidata or IMDb ids, or picks a CSV file.
+1. An editor searches Wikidata, pastes Wikidata or IMDb ids, or picks a CSV file. The page has a template for the file.
 2. The page shows each movie, its free poster, and whether the catalog may have it already.
 3. New movies are switched on. Possible duplicates stay out until the editor compares the facts and decides.
 4. The API loads each chosen movie again, copies its poster to our image store, and saves a draft.
@@ -27,7 +27,7 @@ Editors bring in movies from Wikidata or from a CSV file. Every import starts as
 ## Limits
 Wikimedia allows 200 requests in a minute for a program that names a public contact page, and only 10 for others.
 Set `CONTACT_URL` for local work. The API sends one request at a time, waits between them, and remembers movies for 15 minutes.
-One search finds up to 30 movies, and one file can have up to 200.
+One search finds up to 12 movies, one list can have up to 30 ids, and one file can have up to 200.
 
 ## Test
 `pnpm --filter @shelfspace/api test import`

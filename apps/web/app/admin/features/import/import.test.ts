@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { parseCsv } from './csv.ts';
 import { readCsvMovies } from './csv-movies.server.ts';
+import { csvTemplate } from './csv-template.ts';
 import { compareFacts, decideFor, describeFound, type Found } from './found.ts';
 import { describeCounts } from './run-import.server.ts';
 import { readIds } from './sources.ts';
@@ -26,6 +27,24 @@ test('reads movies from columns in any order', () => {
     },
   ]);
   expect(problems).toEqual(['Row 3 needs a title, a year, and a genre.']);
+});
+
+test('reads every column of the template', () => {
+  const { movies, problems } = readCsvMovies(csvTemplate);
+  expect(problems).toEqual([]);
+  expect(movies).toMatchObject([
+    { title: 'Casablanca', imdbId: 'tt0034583', minutes: 102 },
+  ]);
+  expect(movies[0]?.cast[1]).toEqual({
+    name: 'Ingrid Bergman',
+    role: 'Ilsa Lund',
+  });
+  // Only the parts of a poster have no column.
+  expect(
+    Object.entries(movies[0] ?? {})
+      .filter(([, fact]) => !fact || (Array.isArray(fact) && !fact.length))
+      .map(([name]) => name),
+  ).toEqual(['glow', 'poster']);
 });
 
 test('finds ids inside links, each one once', () => {

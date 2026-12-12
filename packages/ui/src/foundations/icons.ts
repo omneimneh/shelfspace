@@ -4,6 +4,7 @@ export {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Download,
   ExternalLink,
   Menu,
   Play,
