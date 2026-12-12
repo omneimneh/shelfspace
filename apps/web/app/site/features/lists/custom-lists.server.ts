@@ -1,12 +1,10 @@
 import { graphql, type TadaDocumentNode } from '@shelfspace/api-client/graphql';
-import {
-  FixableError,
-  request as ask,
-} from '@shelfspace/api-client/request.server';
+import { request as ask } from '@shelfspace/api-client/request.server';
 import { readSessionCookie } from '@shelfspace/api-client/session-cookie';
 import { data, redirect } from 'react-router';
 import { paths } from '../../paths.ts';
 import { movieFields } from '../catalog/movie.ts';
+import { explainProblem } from './explain-problem.ts';
 import { loadPage } from '../catalog/pages.ts';
 
 const MenuQuery = graphql(`
@@ -147,7 +145,6 @@ export async function changeCustomList(
         throw data(null, { status: 400 });
     }
   } catch (error) {
-    if (error instanceof FixableError) return error.message;
-    throw error;
+    return explainProblem(error);
   }
 }

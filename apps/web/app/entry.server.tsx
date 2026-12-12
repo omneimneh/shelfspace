@@ -8,6 +8,13 @@ import { contentSecurityPolicy } from './security-policy.ts';
 
 const LONGEST_RENDER = 6_000;
 
+/** Data for a page can be private too, so a loader must ask for a cache. */
+export function handleDataRequest(response: Response) {
+  if (!response.headers.has('cache-control'))
+    response.headers.set('cache-control', 'private, no-cache');
+  return response;
+}
+
 /** Renders a page, and allows only its own scripts to run. */
 export default function handleRequest(
   request: Request,

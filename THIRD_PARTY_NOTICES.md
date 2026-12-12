@@ -11,6 +11,10 @@ Shelfspace ships these works. Each license allows commercial use.
 | [Motion](https://motion.dev) | MIT | Motion B.V. |
 | [React](https://react.dev) | MIT | Meta Platforms, Inc. and affiliates |
 | [React Router](https://reactrouter.com) | MIT | React Training LLC, Remix Software Inc., Shopify Inc. |
+| [Express](https://expressjs.com) | MIT | TJ Holowaychuk, Roman Shtylman, Douglas Christopher Wilson |
+| [compression](https://github.com/expressjs/compression) | MIT | Jonathan Ong, Douglas Christopher Wilson |
+| [isbot](https://github.com/omrilotan/isbot) | Unlicense | Omri Lotan |
+| [Tailwind CSS](https://tailwindcss.com) | MIT | Tailwind Labs, Inc. |
 | [Better Auth](https://better-auth.com) | MIT | Bereket Engida |
 | [GraphQL.js](https://www.graphql-js.org) | MIT | GraphQL Contributors |
 | [GraphQL Yoga](https://the-guild.dev/graphql/yoga-server) | MIT | Graphcool, Prisma, The Guild |

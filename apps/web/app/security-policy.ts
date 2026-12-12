@@ -7,7 +7,8 @@ export function contentSecurityPolicy(nonce: string) {
     "default-src 'none'",
     `script-src 'self' 'nonce-${nonce}'`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    // The import page in admin shows posters before we store them.
+    "img-src 'self' data: blob: https://upload.wikimedia.org",
     "font-src 'self'",
     "connect-src 'self'",
     'frame-src https://www.youtube-nocookie.com',

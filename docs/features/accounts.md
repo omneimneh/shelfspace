@@ -19,7 +19,8 @@ People join with an email and a password, confirm the email, and then sign in. A
 ## Rules
 - Only the routes listed in `auth-routes.ts` exist. Better Auth has many more.
 - Answers never show whether an email has an account. The owner gets an email instead.
-- Confirming an email does not sign anyone in. Otherwise, a stranger could prepare an account with your address.
+- Confirming an email does not sign anyone in, and the page asks if you just joined.
+- A stranger can still join with your address, and their password works if you confirm. A new password locks them out.
 - A password has 12 to 128 characters. Argon2id protects it.
 - A new password ends every session. Sessions last 30 days, and email links last one hour.
 - Sign-in, sign-up, and reset requests are limited for each visitor. Set `VISITOR_ADDRESS_HEADER` to a header that only your host can set. Without it, all visitors share one limit.

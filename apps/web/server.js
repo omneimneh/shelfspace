@@ -6,6 +6,7 @@ import { createRequestHandler } from '@react-router/express';
 import compression from 'compression';
 import express from 'express';
 import * as build from './build/server/index.js';
+import { limitBody } from './limit-body.js';
 
 const { SITE_URL, HOST = 'localhost', PORT = '3000' } = process.env;
 if (!SITE_URL) throw new Error('Set SITE_URL. See .env.example.');
@@ -30,6 +31,12 @@ app.use((_request, response, next) => {
   response.set(headers);
   next();
 });
+// Redirects and errors carry no page, so the tag on admin pages is not enough.
+app.use('/admin', (_request, response, next) => {
+  response.set('x-robots-tag', 'noindex');
+  next();
+});
+app.use(limitBody);
 app.use(compression());
 app.use(
   '/assets',

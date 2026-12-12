@@ -68,15 +68,24 @@ export const toMovieFacts = ({
   countries,
 });
 
+/** A person has each job once, so a name that repeats counts once. */
 export const toPeople = (movie: CleanMovie) => [
-  ...toCredits('DIRECTOR', movie.directors),
-  ...toCredits('WRITER', movie.writers),
-  ...toCredits('COMPOSER', movie.composers),
-  ...movie.cast.map(({ name, role }, position) => ({
-    ...toCredit('ACTOR', name, position),
-    role,
-  })),
+  ...toCredits('DIRECTOR', unique(movie.directors)),
+  ...toCredits('WRITER', unique(movie.writers)),
+  ...toCredits('COMPOSER', unique(movie.composers)),
+  ...[
+    ...new Map(
+      movie.cast.toReversed().map((part) => [part.name, part]),
+    ).values(),
+  ]
+    .toReversed()
+    .map(({ name, role }, position) => ({
+      ...toCredit('ACTOR', name, position),
+      role,
+    })),
 ];
+
+const unique = (names: string[]) => [...new Set(names)];
 
 /** Keeps addresses short. Two movies with one title get the year, or a number. */
 async function findFreeSlug(

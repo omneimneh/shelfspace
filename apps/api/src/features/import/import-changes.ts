@@ -1,5 +1,7 @@
+import type { Job } from '../../database/generated/enums.ts';
 import { randomUUID } from 'node:crypto';
 import type { Prisma } from '../../database/generated/client.ts';
+import { toSearchText } from '../catalog/search-text.ts';
 import { badInput } from '../../graphql/bad-input.ts';
 import { builder, type Context } from '../../graphql/builder.ts';
 import { requirePermission } from '../accounts/access.ts';
@@ -54,9 +56,16 @@ builder.mutationFields((t) => ({
       const { database } = context;
       const credits = await database.credit.findMany({
         where: { itemId: id },
-        select: { job: true },
+        select: { job: true, person: { select: { name: true } } },
+        orderBy: { position: 'asc' },
       });
       const jobs = new Set(credits.map(({ job }) => job));
+      const namesOf = (job: Job, names: string[]) =>
+        jobs.has(job)
+          ? credits
+              .filter((credit) => credit.job === job)
+              .map(({ person }) => person.name)
+          : names;
       const isTaken =
         found.imdbId &&
         (await database.movie.findUnique({ where: { imdbId: found.imdbId } }));
@@ -68,6 +77,14 @@ builder.mutationFields((t) => ({
           ...query,
           where: { id },
           data: {
+            searchText: toSearchText([
+              old.title,
+              ...namesOf('DIRECTOR', found.directors),
+              ...namesOf(
+                'ACTOR',
+                found.cast.map(({ name }) => name),
+              ),
+            ]),
             credits: {
               create: toPeople(toMovie(found)).filter(
                 ({ job }) => !jobs.has(job),

@@ -30,7 +30,11 @@ export async function withKeptImage<Saved>(
 /** Images that came with the app stay, because the app may still need them. */
 export async function removeUpload({ images }: Context, src: string) {
   const name = toUploadName(src);
-  if (name) await images.remove(name);
+  // The change is saved already, so a leftover file must not look like a failure.
+  if (name)
+    await images
+      .remove(name)
+      .catch((error) => console.error('An old image stays stored.', error));
 }
 
 function toUploadName(src: string) {

@@ -19,7 +19,7 @@ const SuggestionsQuery = graphql(`
   }
 `);
 
-/** Repeats the words, because an older answer can arrive after a newer one. */
+/** Finds a few movies for the words that someone types. */
 export async function suggestMovies(text: string) {
   const words = text.trim().slice(0, LONGEST_SEARCH);
   if (!words) return { words, movies: [] };

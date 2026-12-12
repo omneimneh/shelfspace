@@ -44,3 +44,18 @@ test('refuses forms from other sites', async ({ request }) => {
   });
   expect(response.status()).toBe(400);
 });
+
+test('refuses large forms before it reads them', async ({ request }) => {
+  const post = (path: string, size: number) =>
+    request.post(path, { data: Buffer.alloc(size), timeout: 5_000 });
+  expect((await post('/sign-in', 100_000)).status()).toBe(413);
+  expect((await post('/admin/movies/new', 3_000_000)).status()).toBe(413);
+  expect((await post('/administrator', 100_000)).status()).toBe(413);
+});
+
+test('keeps private data out of caches', async ({ request }) => {
+  const headersOf = async (path: string) =>
+    (await request.get(path)).headers()['cache-control'];
+  expect(await headersOf('/lists.data')).toBe('private, no-cache');
+  expect(await headersOf('/suggestions.data?q=a')).toBe('private, max-age=60');
+});

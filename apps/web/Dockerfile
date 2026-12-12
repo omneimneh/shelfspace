@@ -19,7 +19,7 @@ ENV NODE_ENV=production HOST=:: PORT=3000
 WORKDIR /repo/apps/web
 COPY --from=packages /repo /repo
 COPY --from=build /repo/apps/web/build build
-COPY apps/web/server.js ./
+COPY apps/web/server.js apps/web/limit-body.js ./
 # Root owns the files, so the app cannot change itself.
 USER node
 EXPOSE 3000

@@ -30,7 +30,8 @@ Scores.implement({
 type ScoreRow = { rottenTomatoes: number | null; metacritic: number | null };
 
 export const toScores = (movie: ScoreRow | null) =>
-  movie?.rottenTomatoes
+  // A score of 0 is a score.
+  typeof movie?.rottenTomatoes === 'number'
     ? { rottenTomatoes: movie.rottenTomatoes, metacritic: movie.metacritic }
     : null;
 

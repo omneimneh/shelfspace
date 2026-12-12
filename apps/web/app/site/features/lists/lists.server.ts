@@ -1,12 +1,10 @@
 import { graphql } from '@shelfspace/api-client/graphql';
-import {
-  FixableError,
-  request as ask,
-} from '@shelfspace/api-client/request.server';
+import { request as ask } from '@shelfspace/api-client/request.server';
 import { readSessionCookie } from '@shelfspace/api-client/session-cookie';
 import { data } from 'react-router';
 import { loadPage } from '../catalog/pages.ts';
 import { movieFields } from '../catalog/movie.ts';
+import { explainProblem } from './explain-problem.ts';
 import { type ListedMovies, type ListName, toListName } from './list-name.ts';
 
 const LONGEST_SLUG = 200;
@@ -87,7 +85,6 @@ export async function setList(
     await ask(SetListMutation, { slug, list }, readSessionCookie(request));
     return null;
   } catch (error) {
-    if (error instanceof FixableError) return error.message;
-    throw error;
+    return explainProblem(error);
   }
 }

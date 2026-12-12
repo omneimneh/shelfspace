@@ -106,6 +106,11 @@ test('fills in only what a movie misses', async () => {
     directors: ['Dee Rector'],
     poster: { file: 'Test poster' },
   });
+  // Visitors can search for the people that it added.
+  const { searchText } = await api.database.catalogItem.findUniqueOrThrow({
+    where: { id },
+  });
+  expect(searchText).toBe('test old dee rector al actor');
 });
 
 test('a curator who cannot publish cannot complete a live movie', async () => {
