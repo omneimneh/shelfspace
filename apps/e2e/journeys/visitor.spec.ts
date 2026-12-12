@@ -22,6 +22,35 @@ test('loads more movies while scrolling', async ({ page }) => {
   await expect(page.getByRole('link', { name: /^Show more/ })).toHaveCount(0);
 });
 
+test('stays in place after a press on "Show more movies"', async ({ page }) => {
+  // Without it, only the press loads more, as on every fifth page.
+  await page.addInitScript(() => {
+    Object.assign(window, {
+      IntersectionObserver: class {
+        observe() {}
+        disconnect() {}
+      },
+    });
+  });
+  await page.goto('/movies');
+  await page.waitForLoadState('networkidle');
+  const measure = () =>
+    page.evaluate(() => ({
+      position: scrollY,
+      height: document.documentElement.scrollHeight,
+    }));
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  const before = await measure();
+  // A normal click would scroll to the button first.
+  await page
+    .getByRole('link', { name: 'Show more movies' })
+    .dispatchEvent('click');
+  await expect
+    .poll(async () => (await measure()).height)
+    .toBeGreaterThan(before.height + 100);
+  expect((await measure()).position).toBeLessThanOrEqual(before.position + 5);
+});
+
 test('opens a later page alone, and adds the page before it in place', async ({
   page,
 }) => {

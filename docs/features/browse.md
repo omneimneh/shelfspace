@@ -21,6 +21,7 @@ Lists the whole catalog at `/movies`. Visitors narrow it down with a sentence, s
 - Every fifth page waits for a press on "Show more movies", so people can reach the footer.
 - "Show previous movies" appears when the first page on screen is not page 1. The movies on screen stay in place.
 - Every column count of `ShelfGrid` divides 24, so earlier pages never move movies sideways.
+- The browser must not hold the scroll position itself. It would keep the end in view, and load every page.
 - A movie never shows twice, even if the catalog changes between pages.
 - Pass the `url` of a loader to `loadPage`. `request.url` can end in `.data`.
 - Unknown filter values are ignored, so an old link still shows movies.

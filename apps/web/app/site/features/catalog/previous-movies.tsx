@@ -42,12 +42,7 @@ export function PreviousMovies({ shown, children }: PreviousMoviesProps) {
   });
 
   return (
-    // The browser would also correct the scroll position, and move twice.
-    <div
-      ref={area}
-      tabIndex={-1}
-      className="outline-none [overflow-anchor:none]"
-    >
+    <div ref={area} tabIndex={-1} className="outline-none">
       {first > 1 ? (
         <div className="flex justify-center gutter pt-6">
           <Button asChild variant="secondary">
