@@ -20,7 +20,7 @@ export const siteRoutes: RouteConfigEntry[] = [
     route('sign-out', './pages/sign-out.ts'),
     route('movies', './pages/browse.tsx'),
     route('movies/:slug', './pages/movie.tsx'),
-    unfinished('reel'),
+    route('reel', './pages/reel.tsx'),
     unfinished('privacy'),
     unfinished('terms'),
     route('*', './pages/not-found.tsx'),

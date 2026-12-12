@@ -6,6 +6,8 @@ export const paths = {
   home: '/',
   movies: '/movies',
   reel: '/reel',
+  /** Another set of movies. Each number always gives the same ones. */
+  reelMix: (mix: number) => `/reel?mix=${mix}`,
   lists: '/lists',
   watched: '/lists?show=watched',
   credits: '/credits',
