@@ -5,6 +5,7 @@ RUN npm install --global pnpm@12.29.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json apps/api/prisma.config.ts apps/api/
 COPY apps/api/prisma/schema.prisma apps/api/prisma/
+COPY apps/api/src/database/supabase.ts apps/api/src/database/
 # Also writes the Prisma client.
 RUN pnpm install --frozen-lockfile --prod --filter @shelfspace/api
 
