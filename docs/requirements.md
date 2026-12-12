@@ -60,7 +60,6 @@ The user decided these. They add to the initial requirements, and never replace 
 - Movies come first. The shared catalog design must let us add books later as a separate feature.
 - All users share one catalog.
 - Every user has two default lists: Watchlist and Watched.
-- Optional: users can create their own custom lists.
 - Personal lists are private by default. Sharing may come later.
 - Sign-in uses email and password, with Better Auth. Google sign-in is added only if time allows.
 - Seed posters must be real posters that are in the public domain or openly licensed. Do not use generated posters.
@@ -93,6 +92,15 @@ The user decided these. They add to the initial requirements, and never replace 
 - Only users who can open admin see the admin link. Guests who open My lists go to sign in first.
 - The app must be useful while it has few users. Outside data fills gaps, and empty sections stay hidden or invite an action.
 - Emails have a designed layout in the look of the site, built with React Email, not only plain text. Build this after the core features.
+- The search field suggests movies while someone types, with their poster, title, and year.
+- Browse and the admin movie list have advanced filters.
+- The hero text sits higher, so its buttons are not at the very bottom of the screen.
+- The reel shows its title soon after it slows down. Nobody waits for the last bit of motion.
+- Members can create their own lists, next to Watchlist and Watched.
+- The admin movie form shows fewer fields at once.
+- Movie pages without a film frame have a calm film backdrop instead of empty space.
+- Every public page has a description and a share image. Admin pages stay out of search engines.
+- Pages show skeletons or a progress line while they load.
 
 ### Open questions
 
