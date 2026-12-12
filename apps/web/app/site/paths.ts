@@ -23,7 +23,15 @@ export const paths = {
       ),
     )}`,
   search: (words: string) => `/movies?${new URLSearchParams({ q: words })}`,
-  signIn: (next: string) => `/sign-in?${new URLSearchParams({ next })}`,
+  /** Pass the page to open after signing in. */
+  signIn: (next?: string) =>
+    next ? `/sign-in?${new URLSearchParams({ next })}` : '/sign-in',
+  /** Explains what just worked, so the visitor can sign in. */
+  signInAfter: (done: 'email' | 'password') =>
+    `/sign-in?${new URLSearchParams({ done })}`,
+  signUp: '/sign-up',
+  signOut: '/sign-out',
+  forgotPassword: '/forgot-password',
   credit: (slug: string) => `/credits#${slug}`,
 };
 

@@ -81,6 +81,7 @@ Run these from the repository root. They need Node 26 and pnpm 12.
 | `pnpm db:start` | Start the local database in Docker |
 | `pnpm db:migrate` | Apply table changes, or create them with `--name` |
 | `pnpm db:seed` | Add missing movies |
+| `pnpm make-admin <email>` | Make a confirmed member an admin |
 | `pnpm storybook` | Show the design system at port 6006 |
 | `pnpm build` | Build for production |
 | `pnpm check` | Run format, lint, type, and test checks |

@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router';
 import type { Route } from './+types/layout';
-import { getViewer } from './features/account/viewer.ts';
+import { getViewer } from './features/account/viewer.server.ts';
 import {
   getMovieFilters,
   type MovieFilters,
@@ -15,14 +15,17 @@ import { SiteHeader } from './features/shell/site-header.tsx';
 const FEWEST_MOVIES = 2;
 
 export async function loader({ request }: Route.LoaderArgs) {
-  // The footer can do without its links when the API is down.
-  const filters = await getMovieFilters().catch(() => null);
+  // The header and footer still work when the API is down.
+  const [filters, viewer] = await Promise.all([
+    getMovieFilters().catch(() => null),
+    getViewer(request).catch(() => null),
+  ]);
   const names = (choices: MovieFilters['genres'] = []) =>
     choices
       .filter(({ movieCount }) => movieCount >= FEWEST_MOVIES)
       .map(({ name }) => name);
   return {
-    viewer: getViewer(request),
+    viewer,
     cookieChoices: readChoices(request.headers.get('Cookie')),
     genres: names(filters?.genres),
     decades: names(filters?.decades),

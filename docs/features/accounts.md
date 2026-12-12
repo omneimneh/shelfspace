@@ -1,0 +1,38 @@
+# Accounts and roles
+
+People join with an email and a password, confirm the email, and then sign in. A role decides what each member may do.
+
+## Code map
+- `apps/api/src/features/accounts/auth.ts`: every Better Auth setting
+- `apps/api/src/features/accounts/`: passwords, emails, the allowed routes, and the `viewer` query
+- `apps/api/src/email/`: prints emails, or sends them with Resend
+- `apps/web/app/site/features/account/`: the forms, and the calls to the API
+- `apps/web/app/site/pages/`: one file for each step, such as `sign-up.tsx`
+
+## How it works
+1. A form posts to the site. The site's server passes it to `/auth/...` on the API, with the visitor's origin and session cookie.
+2. The API answers with a session cookie, and the site hands it to the browser. Page scripts cannot read it.
+3. Each request asks for the `viewer`. The role comes from the database every time, so a change or a suspension works at once.
+4. `paths.signIn(page)` brings the visitor back to that page. Addresses outside the site become the home page.
+
+## Rules
+- Only the routes listed in `auth-routes.ts` exist. Better Auth has many more.
+- Answers never show whether an email has an account. The owner gets an email instead.
+- Confirming an email does not sign anyone in. Otherwise, a stranger could prepare an account with your address.
+- A password has 12 to 128 characters. Argon2id protects it.
+- A new password ends every session. Sessions last 30 days, and email links last one hour.
+- Sign-in, sign-up, and reset requests are limited for each visitor. Set `VISITOR_ADDRESS_HEADER` to a header that only your host can set. Without it, all visitors share one limit.
+- Keep the API private. It believes the visitor address that the site sends.
+- Emails never contain the name that someone typed, because it could be an advertisement.
+- New members get the Member role. A migration creates Member, Curator, and Admin.
+- Without JavaScript, people can sign in but not sign out, because the menu needs it.
+
+## Make the first admin
+There is no default admin account. Sign up, confirm the email, and run `pnpm make-admin <email>`.
+
+## See the emails
+Locally, the API prints each email with its link in the `pnpm dev` output. Production refuses to start unless `EMAIL_DELIVERY=resend`.
+
+## Test
+`pnpm --filter @shelfspace/api test accounts`
+`pnpm --filter @shelfspace/web test account`

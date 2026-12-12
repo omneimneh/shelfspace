@@ -18,7 +18,10 @@ test('guests see a sign-in link and no admin link', () => {
 });
 
 test('members without access see no admin link', () => {
-  expect(render({ name: 'Mia', canOpenAdmin: false })).not.toContain('/admin');
+  const html = render({ name: 'Mia', canOpenAdmin: false });
+  expect(html).toContain('Mia');
+  expect(html).not.toContain('/admin');
+  expect(html).not.toContain('Sign in');
 });
 
 test('people with access see the admin link', () => {
