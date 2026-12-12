@@ -2,7 +2,7 @@ import { SearchField } from '@shelfspace/ui/search-field';
 import { Select } from '@shelfspace/ui/select';
 import { useEffect, useRef } from 'react';
 import { Form, useNavigate, useNavigation } from 'react-router';
-import { paths, toSlug } from '../../paths.ts';
+import { paths } from '../../paths.ts';
 import type { BrowseResult } from './browse.server.ts';
 
 /** Waiting this long means that someone has stopped typing. */
@@ -63,13 +63,13 @@ export function BrowseForm({ result }: { result: BrowseResult }) {
         label={label}
         name={name}
         variant="inline"
-        value={pending ? (pending.get(name) ?? ANY) : toSlug(picked ?? ANY)}
+        value={pending ? (pending.get(name) ?? ANY) : (picked?.slug ?? ANY)}
         onChange={(value) => apply({ name, value })}
         options={[
           { value: ANY, text: `any ${name}` },
           ...options.map((option) => ({
-            value: toSlug(option),
-            text: nameOf(option),
+            value: option.slug,
+            text: nameOf(option.name),
           })),
         ]}
       />

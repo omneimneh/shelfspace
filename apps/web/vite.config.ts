@@ -8,10 +8,10 @@ const root = new URL('../..', import.meta.url).pathname.replace(
 );
 
 export default defineConfig(({ command, mode }) => {
-  // Local settings live in the root .env. Only these two reach this server.
+  // Local settings live in the root .env. Only these reach this server.
   if (command === 'serve') {
-    const { SHOW_CRITIC_SCORES, SITE_URL } = loadEnv(mode, root, '');
-    if (SHOW_CRITIC_SCORES) process.env.SHOW_CRITIC_SCORES = SHOW_CRITIC_SCORES;
+    const { API_URL, SITE_URL } = loadEnv(mode, root, '');
+    if (API_URL) process.env.API_URL = API_URL;
     if (SITE_URL) process.env.SITE_URL = SITE_URL;
   }
   return { plugins: [tailwindcss(), reactRouter()] };

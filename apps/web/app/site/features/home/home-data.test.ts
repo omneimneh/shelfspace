@@ -1,15 +1,51 @@
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
+import { makeMovie } from '../../testing/make-movie.ts';
+import { stubApi } from '../../testing/stub-api.ts';
 import { getHomeData } from './home-data.server.ts';
 
-test('keeps critic scores on the server when the switch is off', () => {
-  const data = JSON.stringify(getHomeData(false));
-  expect(data).not.toMatch(/rottenTomatoes|metacritic/);
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
-test('includes critic scores when the switch is on', () => {
-  expect(JSON.stringify(getHomeData(true))).toContain('rottenTomatoes');
+test('loads every movie, even when the API needs several pages', async () => {
+  stubApi({
+    AllMovies: ({ offset }) => ({
+      movies: {
+        totalCount: 150,
+        movies: Array.from({ length: offset === 0 ? 100 : 50 }, (_, index) =>
+          makeMovie({ slug: `movie-${Number(offset) + index}` }),
+        ),
+      },
+    }),
+    FeaturedMovies: () => ({ featuredMovies: [] }),
+  });
+  const { movies } = await getHomeData();
+  expect(new Set(movies.map(({ slug }) => slug)).size).toBe(150);
 });
 
-test('finds the movie behind every featured frame', () => {
-  expect(getHomeData(false).featured).toHaveLength(5);
+test('features movies with a frame and their first three actors', async () => {
+  const feature = {
+    hook: 'He never stopped.',
+    thumbnailSrc: '/small.webp',
+    focus: '50% 50%',
+    focusSmall: '50% 0%',
+    scene: { src: '/large.webp' },
+  };
+  const cast = ['A', 'B', 'C', 'D'].map((name) => ({ name }));
+  stubApi({
+    AllMovies: () => ({ movies: { totalCount: 0, movies: [] } }),
+    FeaturedMovies: () => ({
+      featuredMovies: [
+        { ...makeMovie(), cast, feature },
+        { ...makeMovie(), cast, feature: null },
+      ],
+    }),
+  });
+  const { featured } = await getHomeData();
+  expect(featured).toHaveLength(1);
+  expect(featured[0]).toMatchObject({
+    cast: ['A', 'B', 'C'],
+    scene: { src: '/large.webp', thumbnail: '/small.webp' },
+  });
 });

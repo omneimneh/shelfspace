@@ -1,28 +1,58 @@
-import { getDetails, listMovies } from '../catalog/catalog.server.ts';
-import type { FeaturedMovie, Movie, MovieDetails } from '../catalog/movie.ts';
-import { sampleFeatured } from '../catalog/sample-movies.ts';
+import { graphql, type ResultOf } from '../../api/graphql.ts';
+import { request } from '../../api/request.server.ts';
+import { listAllMovies } from '../catalog/catalog.server.ts';
+import { movieFields } from '../catalog/movie.ts';
 
-export type HeroMovie = Movie &
-  FeaturedMovie &
-  Pick<MovieDetails, 'minutes' | 'trailerId'> & { cast: string[] };
+const FeaturedMoviesQuery = graphql(
+  `
+    query FeaturedMovies {
+      featuredMovies {
+        ...MovieFields
+        minutes
+        trailerId
+        cast {
+          name
+        }
+        feature {
+          hook
+          thumbnailSrc
+          focus
+          focusSmall
+          scene {
+            src
+          }
+        }
+      }
+    }
+  `,
+  [movieFields],
+);
 
-export function getHomeData(showScores?: boolean) {
-  const movies = listMovies(showScores);
+const HERO_CAST = 3;
 
-  const featured = sampleFeatured.flatMap((feature): HeroMovie[] => {
-    const movie = movies.find(({ slug }) => slug === feature.slug);
-    if (!movie) return [];
-    const { cast, ...details } = getDetails(feature.slug);
-    return [
-      {
-        ...movie,
-        ...feature,
-        ...(details.minutes ? { minutes: details.minutes } : {}),
-        ...(details.trailerId ? { trailerId: details.trailerId } : {}),
-        cast: cast.slice(0, 3).map(({ name }) => name),
-      },
-    ];
-  });
+type FeaturedMovie = ResultOf<
+  typeof FeaturedMoviesQuery
+>['featuredMovies'][number];
 
-  return { movies, featured };
+export async function getHomeData() {
+  const [movies, { featuredMovies }] = await Promise.all([
+    listAllMovies(),
+    request(FeaturedMoviesQuery),
+  ]);
+  return { movies, featured: featuredMovies.flatMap(toHeroMovie) };
 }
+
+function toHeroMovie({ feature, cast, ...movie }: FeaturedMovie) {
+  if (!feature) return [];
+  const { hook, thumbnailSrc, focus, focusSmall, scene } = feature;
+  return [
+    {
+      ...movie,
+      hook,
+      cast: cast.slice(0, HERO_CAST).map(({ name }) => name),
+      scene: { src: scene.src, thumbnail: thumbnailSrc, focus, focusSmall },
+    },
+  ];
+}
+
+export type HeroMovie = ReturnType<typeof toHeroMovie>[number];

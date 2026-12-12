@@ -6,7 +6,7 @@ Shows one movie at `/movies/<slug>`, so visitors can decide whether to watch it 
 - `apps/web/app/site/pages/movie.tsx`: the route, its loader, metadata, and the page for unknown movies
 - `apps/web/app/site/features/movie/`: one component per section, and the loader data
 - `apps/web/app/site/features/trailers/`: the trailer dialog
-- `apps/web/app/site/features/catalog/sample-details.ts`: cast, crew, and overviews until the API exists
+- `apps/api/src/features/movies/`: the movie's facts and related movies. See [api.md](api.md).
 
 ## How it works
 1. The top shows a film frame. Movies without one show their poster in its own light.
@@ -19,7 +19,7 @@ Shows one movie at `/movies/<slug>`, so visitors can decide whether to watch it 
 - The trailer button shows only when we know an official trailer.
 - We link to IMDb for its rating and parents guide, and never copy them.
 - Critic scores appear only when `SHOW_CRITIC_SCORES=true`.
-- Streaming availability is invented until the API exists. The page says so.
+- Streaming availability is invented until real data is imported. The page says so.
 - Watchlist and "Mark as watched" lead to sign in until accounts exist.
 
 ## Test

@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
 import { paths } from '../../paths.ts';
-import type { MovieDetails } from '../catalog/movie.ts';
+import type { MovieData } from './movie-data.server.ts';
 
-export function MovieCast({ cast }: { cast: MovieDetails['cast'] }) {
+export function MovieCast({ cast }: { cast: MovieData['movie']['cast'] }) {
   if (cast.length === 0) return null;
   return (
     <section className="gutter pt-14">

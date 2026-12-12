@@ -38,7 +38,7 @@ export function FeaturedMovies({ movies }: { movies: HeroMovie[] }) {
             </p>
             <p className="mt-1 condensed text-lg md:text-[21px]">
               <span className="mr-2 text-[15px]">directed by</span>
-              {movie.director}
+              {movie.directors.join(', ')}
             </p>
             <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
               <span>{movie.year}</span>

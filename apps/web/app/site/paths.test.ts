@@ -1,5 +1,4 @@
 import { expect, test } from 'vitest';
-import { sampleMovies } from './features/catalog/sample-movies.ts';
 import { paths, toSlug } from './paths.ts';
 
 test('turns names into lowercase words with hyphens', () => {
@@ -17,10 +16,4 @@ test('escapes the return address', () => {
   expect(paths.signIn('/lists?sort=new')).toBe(
     '/sign-in?next=%2Flists%3Fsort%3Dnew',
   );
-});
-
-test('every movie has a unique address with safe characters', () => {
-  const slugs = sampleMovies.map((movie) => movie.slug);
-  expect(new Set(slugs).size).toBe(slugs.length);
-  for (const slug of slugs) expect(slug).toBe(toSlug(slug));
 });

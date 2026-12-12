@@ -5,11 +5,11 @@ Lists the whole catalog at `/movies`. Visitors narrow it down with a sentence, s
 ## Code map
 - `apps/web/app/site/pages/browse.tsx`: the route, its loader, and its metadata
 - `apps/web/app/site/features/browse/`: the form, the filter logic, and the heading text
-- `apps/web/app/site/features/catalog/catalog.server.ts`: the only way to read movies
+- `apps/api/src/features/movies/`: the filters, search, and sorting. See [api.md](api.md).
 
 ## How it works
 1. The address holds every choice: `genre`, `decade`, `service`, `q`, `sort`, and `page`. Any result can be shared.
-2. The server filters and sorts, and sends 24 movies per page. "Show more movies" adds the next page to the list.
+2. The API filters and sorts, and sends 24 movies per page. "Show more movies" adds the next page to the list.
 3. The search covers titles, directors, and cast. It ignores accents and case, and every word must match.
 4. Without JavaScript, the search still works with the Enter key.
 

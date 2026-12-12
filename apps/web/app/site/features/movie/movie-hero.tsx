@@ -12,7 +12,7 @@ import type { MovieData } from './movie-data.server.ts';
 /** Shows a film frame, or the poster when we have no frame. */
 export function MovieHero({ data }: { data: MovieData }) {
   const { movie, scene } = data;
-  const { credit, ...poster } = movie.poster;
+  const { src, width, height, author, license } = movie.poster;
   return (
     <div className="-mt-16">
       {scene ? (
@@ -24,15 +24,15 @@ export function MovieHero({ data }: { data: MovieData }) {
       ) : (
         <Spotlight
           label={movie.title}
-          image={poster}
+          image={{ src, width, height }}
           glow={movie.glow}
           note={
-            credit.license ? (
+            license ? (
               <Link
                 to={paths.credit(movie.slug)}
                 className="underline decoration-edge underline-offset-3 hover:text-accent"
               >
-                Poster: {credit.author}, {credit.license.name}
+                Poster: {author}, {license.name}
               </Link>
             ) : undefined
           }
@@ -44,9 +44,9 @@ export function MovieHero({ data }: { data: MovieData }) {
   );
 }
 
-function HeroText({ data: { movie, details, hook } }: { data: MovieData }) {
+function HeroText({ data: { movie, hook } }: { data: MovieData }) {
   const [playing, setPlaying] = useState(false);
-  const { trailerId, minutes } = details;
+  const { trailerId, minutes } = movie;
   return (
     <div className="max-w-5xl">
       {hook ? (

@@ -15,6 +15,7 @@ Shelfspace ships these works. Each license allows commercial use.
 | [GraphQL Yoga](https://the-guild.dev/graphql/yoga-server) | MIT | Graphcool, Prisma, The Guild |
 | [Pothos](https://pothos-graphql.dev) | ISC | Michael Hayes |
 | [Prisma](https://www.prisma.io) | Apache-2.0 | Prisma Data, Inc. |
+| [gql.tada](https://gql-tada.0no.co) | MIT | 0no.co |
 
 Movie facts come from [Wikidata](https://www.wikidata.org) under CC0.
 Posters and film frames come from Wikimedia Commons. The site's image credits page lists each one.

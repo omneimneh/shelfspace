@@ -12,8 +12,8 @@ import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/movie';
 
-export function loader({ params }: Route.LoaderArgs) {
-  const movieData = getMovieData(params.slug);
+export async function loader({ params }: Route.LoaderArgs) {
+  const movieData = await getMovieData(params.slug);
   if (!movieData) throw data(null, { status: 404 });
   return { movieData, siteUrl: process.env.SITE_URL };
 }
@@ -26,11 +26,11 @@ export const meta = ({ loaderData }: Route.MetaArgs) => {
     ];
   }
   const { movieData, siteUrl } = loaderData;
-  const { movie, details, scene } = movieData;
+  const { movie, scene } = movieData;
   return [
     ...pageMeta({
       title: `${movie.title} (${movie.year}) | Shelfspace`,
-      description: details.overview,
+      description: movie.overview,
       path: paths.movie(movie.slug),
       image: scene?.src ?? movie.poster.src,
       siteUrl,
@@ -41,7 +41,7 @@ export const meta = ({ loaderData }: Route.MetaArgs) => {
 
 export default function MoviePage({ loaderData }: Route.ComponentProps) {
   const { movieData } = loaderData;
-  const { movie, details, related, availability } = movieData;
+  const { movie, related, availability } = movieData;
   return (
     // A new movie starts fresh, with no choices left from the last one.
     <article key={movie.slug}>
@@ -51,7 +51,7 @@ export default function MoviePage({ loaderData }: Route.ComponentProps) {
         <MovieRatings data={movieData} />
         <WhereToWatch availability={availability} />
       </div>
-      <MovieCast cast={details.cast} />
+      <MovieCast cast={movie.cast} />
       <WatchNext groups={related} />
     </article>
   );

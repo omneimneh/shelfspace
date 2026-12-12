@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { makeMovie } from '../../testing/make-movie.ts';
 import {
   busiestYears,
   decadeOf,
@@ -6,7 +7,9 @@ import {
   moviesBetween,
   yearsAgo,
 } from './groups.ts';
-import { sampleMovies } from './sample-movies.ts';
+
+const fromYears = (...years: number[]) =>
+  years.map((year) => makeMovie({ year }));
 
 test('finds the decade of a year', () => {
   expect(decadeOf(1959)).toBe('1950s');
@@ -14,12 +17,9 @@ test('finds the decade of a year', () => {
 });
 
 test('sorts groups and leaves out the ones that are too small', () => {
-  const names = groupMovies(sampleMovies, (movie) => decadeOf(movie.year)).map(
-    (group) => group.name,
-  );
-  expect(names).toEqual([...names].sort());
-  // MASH is the only sample from the 1970s.
-  expect(names).not.toContain('1970s');
+  const movies = fromYears(1959, 1958, 1931, 1933, 1970);
+  const groups = groupMovies(movies, (movie) => decadeOf(movie.year));
+  expect(groups.map(({ name }) => name)).toEqual(['1930s', '1950s']);
 });
 
 test.each([
@@ -33,18 +33,17 @@ test.each([
 });
 
 test('finds movies from a range of years, oldest first', () => {
-  const years = moviesBetween(sampleMovies, [1955, 1959]).map(
-    ({ year }) => year,
-  );
-  expect(years).toEqual([1955, 1956, 1957, 1958, 1959, 1959, 1959, 1959]);
+  const movies = fromYears(1960, 1959, 1955, 1954);
+  const years = moviesBetween(movies, [1955, 1959]).map(({ year }) => year);
+  expect(years).toEqual([1955, 1959]);
 });
 
 test('finds the years with the most movies', () => {
-  expect(busiestYears(sampleMovies, 10, 2026)).toEqual([1955, 1964]);
+  const movies = fromYears(1931, 1955, 1959, 1964, 1990);
+  expect(busiestYears(movies, 10, 2026)).toEqual([1955, 1964]);
 });
 
 test('keeps the busiest years out of the future', () => {
-  const newest = sampleMovies.filter(({ year }) => year === 2024);
-  expect(busiestYears(newest, 10, 2026)).toEqual([2017, 2026]);
+  expect(busiestYears(fromYears(2024), 10, 2026)).toEqual([2017, 2026]);
   expect(busiestYears([], 10, 2026)).toEqual([2017, 2026]);
 });

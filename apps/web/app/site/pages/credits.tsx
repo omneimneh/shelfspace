@@ -1,8 +1,6 @@
-import type { ImageCredit } from '../features/catalog/movie.ts';
-import {
-  sampleFeatured,
-  sampleMovies,
-} from '../features/catalog/sample-movies.ts';
+import { listAllMovies } from '../features/catalog/catalog.server.ts';
+import type { SourcedImage } from '../features/catalog/movie.ts';
+import { listFrames } from '../features/credits/frames.server.ts';
 import type { Route } from './+types/credits';
 
 export const meta = () => [
@@ -13,25 +11,17 @@ export const meta = () => [
   },
 ];
 
-export function loader() {
-  const titles = new Map(sampleMovies.map(({ slug, title }) => [slug, title]));
+export async function loader() {
+  const [movies, frames] = await Promise.all([listAllMovies(), listFrames()]);
   return {
-    posters: sampleMovies
-      .map(({ slug, title, poster }) => ({
-        id: slug,
-        title,
-        credit: poster.credit,
-      }))
+    posters: movies
+      .map(({ slug, title, poster }) => ({ id: slug, title, credit: poster }))
       .sort((a, b) => a.title.localeCompare(b.title)),
-    frames: sampleFeatured.map(({ slug, scene }) => ({
-      id: `${slug}-frame`,
-      title: titles.get(slug) ?? slug,
-      credit: scene.credit,
-    })),
+    frames,
   };
 }
 
-type Entry = { id: string; title: string; credit: ImageCredit };
+type Entry = { id: string; title: string; credit: SourcedImage };
 
 const link = 'underline underline-offset-3 hover:text-accent';
 

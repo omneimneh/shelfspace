@@ -4,7 +4,14 @@
     "jsx": "react-jsx",
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "types": ["node", "vite/client"],
-    "rootDirs": [".", "./.react-router/types"]
+    "rootDirs": [".", "./.react-router/types"],
+    "plugins": [
+      {
+        "name": "gql.tada/ts-plugin",
+        "schema": "../api/schema.graphql",
+        "tadaOutputLocation": "./app/site/api/schema-types.d.ts"
+      }
+    ]
   },
   "include": ["**/*.ts", "**/*.tsx", ".react-router/types/**/*"],
   "exclude": ["build"]

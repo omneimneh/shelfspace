@@ -5,7 +5,7 @@ The first page visitors see. It helps them pick a movie fast, by service, genre,
 ## Code map
 - `apps/web/app/site/pages/home.tsx`: the route, its loader, and its metadata
 - `apps/web/app/site/features/home/`: one component per section, and the loader data
-- `apps/web/app/site/features/catalog/`: the movie type, sample movies, grouping, and server access
+- `apps/web/app/site/features/catalog/`: the movie type, grouping, and loading from the API
 - `apps/web/app/site/features/shell/`: the top bar, footer, and message pages
 - `apps/web/app/site/features/cookies/`: cookie choices and the consent dialog
 - `apps/web/app/site/features/trailers/`: the trailer dialog
@@ -18,7 +18,8 @@ The first page visitors see. It helps them pick a movie fast, by service, genre,
 5. Critic scores appear only when `SHOW_CRITIC_SCORES=true`.
 
 ## Rules
-- Movies, services, and images are sample data until the API exists. The page says so under the services shelf.
+- Streaming services are invented until real data is imported. The page says so under the services shelf.
+- The page loads every movie at once. This suits a few hundred movies, and not thousands.
 - A trailer loads from YouTube only after the visitor agrees. The answer is kept for six months.
 - The admin link shows only for users who can open admin. The API still checks every request.
 - Service buttons show names without logos. See [DECISIONS.md](../../DECISIONS.md).

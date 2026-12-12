@@ -7,29 +7,20 @@ import {
   browseMovies,
 } from '../features/browse/browse.server.ts';
 import { describeSelection } from '../features/browse/describe.ts';
-import {
-  listMovies,
-  showsCriticScores,
-} from '../features/catalog/catalog.server.ts';
 import { MovieItem } from '../features/catalog/movie-item.tsx';
 import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/browse';
 
-export function loader({ request }: Route.LoaderArgs) {
-  const showScores = showsCriticScores();
-  const result = browseMovies(
-    listMovies(showScores),
-    new URL(request.url).searchParams,
-    showScores,
-  );
+export async function loader({ request }: Route.LoaderArgs) {
+  const result = await browseMovies(new URL(request.url).searchParams);
   return { result, siteUrl: process.env.SITE_URL };
 }
 
 const filtersOf = ({ genre, decade, service }: BrowseResult) => ({
-  genre: genre.picked,
-  decade: decade.picked,
-  service: service.picked,
+  genre: genre.picked?.name,
+  decade: decade.picked?.name,
+  service: service.picked?.name,
 });
 
 export const meta = ({ loaderData }: Route.MetaArgs) => {

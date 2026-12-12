@@ -1,21 +1,61 @@
-import type { Movie, MovieDetails } from './movie.ts';
-import { sampleDetails } from './sample-details.ts';
-import { sampleMovies } from './sample-movies.ts';
+import { graphql } from '../../api/graphql.ts';
+import { request } from '../../api/request.server.ts';
+import { type Movie, movieFields } from './movie.ts';
 
-/** Critic scores need permission from their owners before they go public. */
-export function showsCriticScores() {
-  return process.env.SHOW_CRITIC_SCORES === 'true';
+/** The most movies that the API sends at once. */
+const LARGEST_PAGE = 100;
+
+const AllMoviesQuery = graphql(
+  `
+    query AllMovies($limit: Int!, $offset: Int!) {
+      movies(sort: OLDEST, limit: $limit, offset: $offset) {
+        totalCount
+        movies {
+          ...MovieFields
+        }
+      }
+    }
+  `,
+  [movieFields],
+);
+
+/** Every movie, oldest first. The home page sorts them onto its shelves. */
+export async function listAllMovies(): Promise<Movie[]> {
+  const load = async (offset: number) =>
+    (await request(AllMoviesQuery, { limit: LARGEST_PAGE, offset })).movies;
+  const first = await load(0);
+  const offsets = [];
+  for (let next = LARGEST_PAGE; next < first.totalCount; next += LARGEST_PAGE)
+    offsets.push(next);
+  const rest = await Promise.all(offsets.map(load));
+  return [first, ...rest].flatMap(({ movies }) => movies);
 }
 
-/** When scores are off, they never leave the server. */
-export function listMovies(showScores = showsCriticScores()): Movie[] {
-  return showScores
-    ? sampleMovies
-    : sampleMovies.map(({ scores: _hidden, ...movie }) => movie);
+const MovieFiltersQuery = graphql(`
+  query MovieFilters {
+    movieFilters {
+      genres {
+        slug
+        name
+        movieCount
+      }
+      decades {
+        slug
+        name
+        movieCount
+      }
+      services {
+        slug
+        name
+        movieCount
+      }
+      sorts
+    }
+  }
+`);
+
+export async function getMovieFilters() {
+  return (await request(MovieFiltersQuery)).movieFilters;
 }
 
-export function getDetails(slug: string): MovieDetails {
-  const details = sampleDetails[slug];
-  if (!details) throw new Error(`No details for ${slug}`);
-  return details;
-}
+export type MovieFilters = Awaited<ReturnType<typeof getMovieFilters>>;

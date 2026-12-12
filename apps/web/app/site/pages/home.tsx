@@ -8,9 +8,9 @@ import { TimeMachine } from '../features/home/time-machine.tsx';
 import { pageMeta } from '../page-meta.ts';
 import type { Route } from './+types/home';
 
-export function loader() {
+export async function loader() {
   return {
-    ...getHomeData(),
+    ...(await getHomeData()),
     thisYear: new Date().getFullYear(),
     siteUrl: process.env.SITE_URL,
   };

@@ -4,7 +4,7 @@ import { paths } from '../../paths.ts';
 import type { Movie } from './movie.ts';
 
 export function MovieItem({ movie }: { movie: Movie }) {
-  const { src, width, height, credit } = movie.poster;
+  const { src, width, height, author, license } = movie.poster;
   return (
     <ShelfItem
       link={<Link to={paths.movie(movie.slug)}>{movie.title}</Link>}
@@ -19,12 +19,12 @@ export function MovieItem({ movie }: { movie: Movie }) {
         </>
       }
       note={
-        credit.license ? (
+        license ? (
           <Link
             to={paths.credit(movie.slug)}
             className="underline decoration-edge underline-offset-3 hover:text-accent"
           >
-            Poster: {credit.author}, {credit.license.name}
+            Poster: {author}, {license.name}
           </Link>
         ) : undefined
       }

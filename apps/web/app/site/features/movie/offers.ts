@@ -1,33 +1,26 @@
-import type { Movie } from '../catalog/movie.ts';
+type Access = 'SUBSCRIPTION' | 'RENT_OR_BUY';
+type ApiOffer = { countryCode: string; service: string; access: Access };
 
 export type Offer = { service: string; access: string };
 export type CountryOffers = { code: string; country: string; offers: Offer[] };
 
-const SUBSCRIPTION = 'With a subscription';
-const RENTAL = 'Rent or buy';
+const accessTexts: Record<Access, string> = {
+  SUBSCRIPTION: 'With a subscription',
+  RENT_OR_BUY: 'Rent or buy',
+};
 
-/** Invented for the preview, until the API has real availability. */
-export function sampleOffers({
-  services: [first = '', second = ''],
-}: Movie): CountryOffers[] {
-  return [
-    {
-      code: 'US',
-      country: 'United States',
-      offers: [
-        { service: first, access: SUBSCRIPTION },
-        { service: second, access: RENTAL },
-      ],
-    },
-    {
-      code: 'FR',
-      country: 'France',
-      offers: [{ service: second, access: SUBSCRIPTION }],
-    },
-    {
-      code: 'LB',
-      country: 'Lebanon',
-      offers: [{ service: first, access: RENTAL }],
-    },
-  ];
+const countryNames = new Intl.DisplayNames('en', { type: 'region' });
+
+/** Groups offers by country, in the order of the country names. */
+export function groupOffers(offers: ApiOffer[]): CountryOffers[] {
+  return Object.entries(Object.groupBy(offers, (offer) => offer.countryCode))
+    .map(([code, group = []]) => ({
+      code,
+      country: countryNames.of(code) ?? code,
+      offers: group.map(({ service, access }) => ({
+        service,
+        access: accessTexts[access],
+      })),
+    }))
+    .sort((a, b) => a.country.localeCompare(b.country, 'en'));
 }
