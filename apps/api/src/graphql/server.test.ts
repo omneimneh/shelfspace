@@ -48,6 +48,7 @@ test('never explains an internal error', async () => {
   const server = createGraphQLServer({
     database,
     auth: api.auth,
+    images: api.images,
     showCriticScores: false,
     isProduction: true,
     log: false,

@@ -5,9 +5,10 @@ import { decadeOf } from './decades.ts';
 
 const AccessEnum = builder.enumType(Access, { name: 'Access' });
 
-const CastMember = builder.objectRef<{ name: string; role: string | null }>(
-  'CastMember',
-);
+export const CastMember = builder.objectRef<{
+  name: string;
+  role: string | null;
+}>('CastMember');
 CastMember.implement({
   fields: (t) => ({
     name: t.exposeString('name'),
@@ -85,7 +86,11 @@ export const Movie = builder.prismaObject('CatalogItem', {
       select: { genre: { select: { name: true } } },
       resolve: ({ genre }) => genre.name,
     }),
-    poster: t.relation('cover'),
+    poster: t.relation('cover', {
+      // Only drafts can miss it, and drafts never get here.
+      nullable: false,
+      onNull: 'error',
+    }),
     directors: t.stringList({
       select: credits,
       resolve: (item) => namesWithJob(item.credits, 'DIRECTOR'),

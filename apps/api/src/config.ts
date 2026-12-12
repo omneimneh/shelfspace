@@ -1,3 +1,5 @@
+import type { BucketSettings } from './features/images/image-store.ts';
+
 export type Config = {
   databaseUrl: string;
   host: string;
@@ -8,6 +10,8 @@ export type Config = {
   /** Signs sessions and email links. */
   authSecret: string;
   siteUrl: string;
+  /** Where uploaded images are kept. */
+  imageBucket: BucketSettings;
   /** Without it, emails are printed instead of sent. */
   resend: { apiKey: string; from: string } | null;
 };
@@ -33,6 +37,7 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
     isProduction,
     authSecret,
     siteUrl: readSiteUrl(env.SITE_URL, isProduction),
+    imageBucket: readImageBucket(env, isProduction),
     resend: readResend(env, isProduction),
   };
 }
@@ -44,6 +49,16 @@ function readSiteUrl(value: string | undefined, isProduction: boolean) {
   if (isProduction && protocol !== 'https:')
     throw new Error('SITE_URL must use https in production.');
   return origin;
+}
+
+function readImageBucket(env: NodeJS.ProcessEnv, isProduction: boolean) {
+  const { IMAGE_BUCKET_URL: url = '', IMAGE_BUCKET_KEY_ID: keyId } = env;
+  const { IMAGE_BUCKET_KEY: key } = env;
+  if (!url || !keyId || !key)
+    throw new Error('Set the IMAGE_BUCKET settings. See .env.example.');
+  if (isProduction && !url.startsWith('https:'))
+    throw new Error('IMAGE_BUCKET_URL must use https in production.');
+  return { url: url.replace(/\/$/, ''), keyId, key };
 }
 
 function readResend(env: NodeJS.ProcessEnv, isProduction: boolean) {

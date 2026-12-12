@@ -46,9 +46,13 @@ function CreditList({ title, entries }: { title: string; entries: Entry[] }) {
               {credit.license ? (
                 <>
                   ,{' '}
-                  <a href={credit.license.url} className={link}>
-                    {credit.license.name}
-                  </a>
+                  {credit.license.url ? (
+                    <a href={credit.license.url} className={link}>
+                      {credit.license.name}
+                    </a>
+                  ) : (
+                    credit.license.name
+                  )}
                 </>
               ) : null}
             </p>
@@ -65,11 +69,12 @@ export default function Credits({ loaderData }: Route.ComponentProps) {
     <div className="max-w-6xl gutter pt-8">
       <h1 className="title text-[clamp(52px,8vw,112px)]">Image credits</h1>
       <p className="mt-5 max-w-2xl text-lg">
-        Every image comes from Wikimedia Commons. We made each one smaller and
-        saved it as WebP. Film frames can look cropped to fit your screen.
+        Each name links to the source of the image. We made every image smaller
+        and saved it in another format. Film frames can look cropped to fit your
+        screen.
       </p>
       <CreditList
-        title="Openly licensed posters"
+        title="Posters used under a license"
         entries={posters.filter(({ credit }) => credit.license)}
       />
       <CreditList

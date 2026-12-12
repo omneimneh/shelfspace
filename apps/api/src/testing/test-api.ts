@@ -5,6 +5,7 @@ import { seedMovies } from '../../prisma/seed/seed-movies.ts';
 import { connectDatabase } from '../database/database.ts';
 import type { Email } from '../email/send-email.ts';
 import { createAuth } from '../features/accounts/auth.ts';
+import { createMemoryStore } from './memory-store.ts';
 import { createGraphQLServer } from '../graphql/server.ts';
 
 const migrations = new URL('../../prisma/migrations/', import.meta.url);
@@ -52,10 +53,12 @@ export async function startTestApi() {
     secret: 'only-for-tests-and-not-a-secret-at-all',
     siteUrl: SITE,
   });
+  const images = createMemoryStore();
   function createServer(showCriticScores = false) {
     return createGraphQLServer({
       database,
       auth,
+      images,
       showCriticScores,
       isProduction: true,
       log: false,
@@ -92,10 +95,17 @@ export async function startTestApi() {
   return {
     database,
     auth,
+    images,
     emails,
     post,
     get: (path: string, headers: Record<string, string> = {}) =>
       createServer().fetch(`http://api.test${path}`, { headers }),
+    upload: (bytes: Uint8Array<ArrayBuffer>, cookie = '') =>
+      createServer().fetch('http://api.test/images', {
+        method: 'POST',
+        headers: { cookie, 'content-length': String(bytes.length) },
+        body: bytes,
+      }),
     request,
     async query(query: string, settings?: Settings): Promise<Result> {
       const response = await request({ query }, settings);

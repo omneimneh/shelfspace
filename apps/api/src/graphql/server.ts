@@ -4,14 +4,18 @@ import type { Auth } from '../features/accounts/auth.ts';
 import { authRoutes } from '../features/accounts/auth-routes.ts';
 import { findViewer, type Viewer } from '../features/accounts/viewer.ts';
 import type { Context } from './builder.ts';
+import { imageRoutes } from '../features/images/image-routes.ts';
+import type { ImageStore } from '../features/images/image-store.ts';
 import { limitBody } from './limit-body.ts';
 import { schema } from './schema.ts';
 
 const LARGEST_REQUEST = 32_768;
+const LARGEST_IMAGE = 2_000_000;
 
 export type ServerSettings = {
   database: Database;
   auth: Auth;
+  images: ImageStore;
   showCriticScores: boolean;
   isProduction: boolean;
   log?: boolean;
@@ -20,6 +24,7 @@ export type ServerSettings = {
 export function createGraphQLServer({
   database,
   auth,
+  images,
   showCriticScores,
   isProduction,
   log = true,
@@ -30,6 +35,7 @@ export function createGraphQLServer({
       let viewer: Promise<Viewer | null> | undefined;
       return {
         database,
+        images,
         showCriticScores,
         viewer: () => {
           viewer ??= findViewer(auth, database, request.headers);
@@ -43,6 +49,12 @@ export function createGraphQLServer({
     healthCheckEndpoint: '/health',
     landingPage: false,
     logging: log,
-    plugins: [limitBody(LARGEST_REQUEST), authRoutes(auth)],
+    plugins: [
+      limitBody((path) =>
+        path === '/images' ? LARGEST_IMAGE : LARGEST_REQUEST,
+      ),
+      authRoutes(auth),
+      imageRoutes(auth, database, images),
+    ],
   });
 }

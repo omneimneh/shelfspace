@@ -32,8 +32,9 @@ model CatalogItem {
   searchText String
   genreId    String        @db.Uuid
   genre      Genre         @relation(fields: [genreId], references: [id])
-  coverId    String        @unique @db.Uuid
-  cover      Image         @relation("cover", fields: [coverId], references: [id])
+  /// A draft can wait for its cover.
+  coverId    String?       @unique @db.Uuid
+  cover      Image?        @relation("cover", fields: [coverId], references: [id])
   credits    Credit[]
   movie      Movie?
   createdAt  DateTime      @default(now()) @db.Timestamptz
@@ -109,7 +110,7 @@ model Movie {
   itemId         String      @id @db.Uuid
   item           CatalogItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
   minutes        Int?
-  imdbId         String      @unique
+  imdbId         String?     @unique
   /// A YouTube video from an official channel.
   trailerId      String?
   countries      String[]

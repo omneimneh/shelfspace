@@ -1,4 +1,4 @@
-# The database for local work. Production uses a managed Postgres.
+# The database and the image store for local work. Production uses managed ones.
 name: shelfspace
 
 services:
@@ -17,5 +17,29 @@ services:
       timeout: 3s
       retries: 20
 
+  images:
+    image: versity/versitygw:v1.12.0
+    environment:
+      ROOT_ACCESS_KEY_ID: ${IMAGE_BUCKET_KEY_ID:?Set it in .env. See .env.example.}
+      ROOT_SECRET_ACCESS_KEY: ${IMAGE_BUCKET_KEY:?Set it in .env. See .env.example.}
+      VGW_HEALTH: /health
+    # Each folder in /data is a bucket.
+    entrypoint:
+      [
+        'sh',
+        '-c',
+        'mkdir -p /data/shelfspace-images && exec versitygw posix /data',
+      ]
+    # Only this computer can connect.
+    ports: ['127.0.0.1:7070:7070']
+    volumes: ['images:/data']
+    healthcheck:
+      test:
+        ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:7070/health']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
 volumes:
+  images:
   database:

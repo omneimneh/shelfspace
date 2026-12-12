@@ -24,7 +24,8 @@ export function MovieItem({ movie }: { movie: Movie }) {
             to={paths.credit(movie.slug)}
             className="underline decoration-edge underline-offset-3 hover:text-accent"
           >
-            Poster: {author}, {license.name}
+            Poster: {author ? `${author}, ` : ''}
+            {license.name}
           </Link>
         ) : undefined
       }

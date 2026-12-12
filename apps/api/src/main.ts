@@ -3,6 +3,7 @@ import { readConfig } from './config.ts';
 import { connectDatabase } from './database/database.ts';
 import { printEmail, sendWithResend } from './email/send-email.ts';
 import { createAuth } from './features/accounts/auth.ts';
+import { createBucketStore } from './features/images/image-store.ts';
 import { createGraphQLServer } from './graphql/server.ts';
 
 const config = readConfig(process.env);
@@ -18,6 +19,7 @@ const server = createServer(
   createGraphQLServer({
     database,
     auth,
+    images: createBucketStore(config.imageBucket),
     showCriticScores: config.showCriticScores,
     isProduction: config.isProduction,
   }),

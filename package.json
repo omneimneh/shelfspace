@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @shelfspace/api --filter @shelfspace/web dev",
-    "db:start": "docker compose up -d --wait database",
+    "db:start": "docker compose up -d --wait",
     "db:migrate": "pnpm --filter @shelfspace/api db:migrate",
     "db:seed": "pnpm --filter @shelfspace/api db:seed",
     "make-admin": "pnpm --filter @shelfspace/api make-admin",

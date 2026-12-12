@@ -4,6 +4,9 @@ import { readConfig } from './config.ts';
 const local = {
   DATABASE_URL: 'postgresql://localhost/test',
   AUTH_SECRET: 'x'.repeat(32),
+  IMAGE_BUCKET_URL: 'https://s3.example.com/images/',
+  IMAGE_BUCKET_KEY_ID: 'id',
+  IMAGE_BUCKET_KEY: 'key',
 };
 const production = {
   ...local,
@@ -38,6 +41,11 @@ test.each([
   ['AUTH_SECRET', { ...local, AUTH_SECRET: 'short' }],
   ['SITE_URL', { ...production, SITE_URL: '' }],
   ['https', { ...production, SITE_URL: 'http://example.com' }],
+  ['IMAGE_BUCKET', { ...production, IMAGE_BUCKET_KEY: '' }],
+  [
+    'IMAGE_BUCKET_URL',
+    { ...production, IMAGE_BUCKET_URL: 'http://s3.example.com/images' },
+  ],
   ['EMAIL_DELIVERY', { ...production, EMAIL_DELIVERY: 'print' }],
   ['RESEND_API_KEY', { ...production, RESEND_API_KEY: '' }],
 ])('refuses to start with a wrong %s', (message, env) => {

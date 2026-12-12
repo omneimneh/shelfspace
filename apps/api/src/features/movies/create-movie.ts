@@ -115,11 +115,11 @@ function toImage({ license, author, ...image }: ImageInput) {
   };
 }
 
-function toCredits(job: Job, names: string[]) {
+export function toCredits(job: Job, names: string[]) {
   return names.map((name, position) => toCredit(job, name, position));
 }
 
-function toCredit(job: Job, name: string, position: number) {
+export function toCredit(job: Job, name: string, position: number) {
   return {
     job,
     position,

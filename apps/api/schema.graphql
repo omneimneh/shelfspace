@@ -3,6 +3,55 @@ enum Access {
   SUBSCRIPTION
 }
 
+"""A movie as editors see it. It can be a draft with gaps."""
+type AdminMovie {
+  cast: [CastMember!]!
+  composers: [String!]!
+  countries: [String!]!
+  directors: [String!]!
+  gaps: [MovieGap!]!
+  genre: String!
+  glow: String!
+  id: ID!
+  imdbId: String
+  minutes: Int
+  overview: String!
+  poster: AdminPoster
+  slug: String!
+  status: PublishStatus!
+  title: String!
+  trailerId: String
+  writers: [String!]!
+  year: Int!
+}
+
+type AdminMoviePage {
+  movies: [AdminMovie!]!
+
+  """How many drafts could go live now, whatever the filter."""
+  readyCount: Int!
+  totalCount: Int!
+}
+
+type AdminPoster {
+  author: String
+  file: String!
+  height: Int!
+
+  """Empty when the license is not one that we offer."""
+  license: PosterLicense
+  source: String!
+  src: String!
+  width: Int!
+}
+
+input CastInput {
+  name: String!
+
+  """The character."""
+  role: String
+}
+
 type CastMember {
   name: String!
   role: String
@@ -39,7 +88,9 @@ type Image {
 
 type License {
   name: String!
-  url: String!
+
+  """Empty when the owner gave permission directly."""
+  url: String
 }
 
 type Member {
@@ -122,6 +173,36 @@ type MovieFilters {
   sorts: [MovieSort!]!
 }
 
+enum MovieGap {
+  POSTER
+  SYNOPSIS
+}
+
+input MovieInput {
+  cast: [CastInput!]!
+  composers: [String!]!
+  countries: [String!]!
+  directors: [String!]!
+
+  """One of `genres`."""
+  genre: String!
+
+  """A color from the poster, as `#rrggbb`."""
+  glow: String
+
+  """An id, or a link to IMDb."""
+  imdbId: String
+  minutes: Int
+  overview: String!
+  poster: PosterInput
+  title: String!
+
+  """An id, or a link to YouTube."""
+  trailerId: String
+  writers: [String!]!
+  year: Int!
+}
+
 type MoviePage {
   movies: [Movie!]!
   totalCount: Int!
@@ -135,15 +216,28 @@ enum MovieSort {
 }
 
 type Mutation {
+  """Adds a draft."""
+  createMovie(movie: MovieInput!): AdminMovie!
   createRole(role: RoleInput!): Role!
+
+  """Deletes the movie and its images for good."""
+  deleteMovie(id: ID!): ID!
 
   """Works only when no member has the role. Returns its id."""
   deleteRole(id: ID!): ID!
+  publishMovie(id: ID!): AdminMovie!
+
+  """Publishes every draft without gaps. Returns how many."""
+  publishReadyMovies: Int!
   restoreMember(memberId: ID!): Member!
   setMemberRole(memberId: ID!, roleId: ID!): Member!
 
   """Signs the member out everywhere, and blocks signing in."""
   suspendMember(memberId: ID!): Member!
+  unpublishMovie(id: ID!): AdminMovie!
+
+  """Changing a published movie also needs the permission to publish."""
+  updateMovie(id: ID!, movie: MovieInput!): AdminMovie!
   updateRole(id: ID!, role: RoleInput!): Role!
 }
 
@@ -163,9 +257,46 @@ enum Permission {
   SEE_MEMBERS
 }
 
+input PosterInput {
+  author: String
+
+  """The name of the work at its source."""
+  file: String!
+  license: PosterLicense!
+
+  """A link to the source."""
+  source: String!
+
+  """The name of a new image. Leave it out to keep the old one."""
+  upload: String
+}
+
+enum PosterLicense {
+  CC0
+  CC_BY_3
+  CC_BY_4
+  CC_BY_SA_3
+  CC_BY_SA_4
+  PERMISSION
+  PUBLIC_DOMAIN
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
 type Query {
+  adminMovie(id: ID!): AdminMovie
+
+  """Drafts and published movies. The last change comes first."""
+  adminMovies(limit: Int! = 50, offset: Int! = 0, search: String, status: PublishStatus): AdminMoviePage!
+
   """The movies that open the home page, in order."""
   featuredMovies: [Movie!]!
+
+  """Every genre, also those without a published movie."""
+  genres: [String!]!
 
   """The newest members come first."""
   members(
