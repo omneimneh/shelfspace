@@ -37,6 +37,7 @@ model CatalogItem {
   cover      Image?        @relation("cover", fields: [coverId], references: [id])
   credits    Credit[]
   movie      Movie?
+  listed     ListEntry[]
   createdAt  DateTime      @default(now()) @db.Timestamptz
   updatedAt  DateTime      @updatedAt @db.Timestamptz
 
@@ -175,8 +176,28 @@ model User {
   suspendedAt   DateTime? @db.Timestamptz
   sessions      Session[]
   accounts      Account[]
+  listed        ListEntry[]
 
   @@index([roleId])
+}
+
+/// One work on a member's own list. It is on one list at a time.
+model ListEntry {
+  userId  String      @db.Uuid
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemId  String      @db.Uuid
+  item    CatalogItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  list    List
+  addedAt DateTime    @default(now()) @db.Timestamptz
+
+  @@id([userId, itemId])
+  @@index([userId, list, addedAt])
+  @@index([itemId])
+}
+
+enum List {
+  WATCHLIST
+  WATCHED
 }
 
 model Role {

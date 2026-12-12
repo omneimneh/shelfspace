@@ -18,6 +18,7 @@ Nobody can grant a permission they do not have, and the last admin cannot be rem
 
 ### One shared catalog with personal lists
 Curators maintain one catalog, and each user keeps a Watchlist and a Watched list. Custom lists are optional.
+A movie is on one of the two lists at a time, because "watched" means it no longer waits. Rewatching loses its place, which we accept for a simple model.
 This avoids duplicate movie records and the extra risk of full multi-tenancy.
 
 ### Openly licensed seed data

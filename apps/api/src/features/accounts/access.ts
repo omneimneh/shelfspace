@@ -3,16 +3,22 @@ import type { Permission } from '../../database/generated/enums.ts';
 import type { Context } from '../../graphql/builder.ts';
 import type { Viewer } from './viewer.ts';
 
-/** Returns the member, or refuses when all of these permissions are missing. */
-export async function requireAny(
-  context: Context,
-  permissions: Permission[],
-): Promise<Viewer> {
+/** Returns the member, or refuses guests. */
+export async function requireViewer(context: Context): Promise<Viewer> {
   const viewer = await context.viewer();
   if (!viewer)
     throw new GraphQLError('Sign in first.', {
       extensions: { code: 'UNAUTHENTICATED' },
     });
+  return viewer;
+}
+
+/** Returns the member, or refuses when all of these permissions are missing. */
+export async function requireAny(
+  context: Context,
+  permissions: Permission[],
+): Promise<Viewer> {
+  const viewer = await requireViewer(context);
   if (!permissions.some((name) => viewer.permissions.includes(name)))
     throw denied('Your role does not allow this.');
   return viewer;

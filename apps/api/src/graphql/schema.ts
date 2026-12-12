@@ -4,6 +4,7 @@ import '../features/members/member-changes.ts';
 import '../features/members/member-queries.ts';
 import '../features/import/import-changes.ts';
 import '../features/import/import-queries.ts';
+import '../features/lists/lists.ts';
 import '../features/movies/admin-movies.ts';
 import '../features/movies/movie-changes.ts';
 import '../features/movies/movie-filters.ts';

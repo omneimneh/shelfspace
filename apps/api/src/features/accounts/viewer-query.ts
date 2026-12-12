@@ -6,7 +6,7 @@ export const PermissionType = builder.enumType(Permission, {
   name: 'Permission',
 });
 
-const ViewerType = builder.objectRef<Viewer>('Viewer').implement({
+export const ViewerType = builder.objectRef<Viewer>('Viewer').implement({
   description: 'The member who is signed in.',
   fields: (t) => ({
     name: t.exposeString('name'),

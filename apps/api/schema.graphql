@@ -116,6 +116,22 @@ type License {
   url: String
 }
 
+enum List {
+  WATCHED
+  WATCHLIST
+}
+
+type ListPage {
+  entries: [ListedMovie!]!
+  totalCount: Int!
+}
+
+"""A movie on the member's own list."""
+type ListedMovie {
+  list: List!
+  movie: Movie!
+}
+
 enum MatchKind {
   """Only the title matches."""
   OTHER_VERSION
@@ -284,6 +300,11 @@ type Mutation {
   """Publishes every draft without gaps. Returns how many."""
   publishReadyMovies: Int!
   restoreMember(memberId: ID!): Member!
+
+  """
+  Puts a movie on a list, and takes it off the other one. Leave out the list to remove the movie.
+  """
+  setList(list: List, slug: String!): List
   setMemberRole(memberId: ID!, roleId: ID!): Member!
 
   """Signs the member out everywhere, and blocks signing in."""
@@ -424,6 +445,11 @@ type Scores {
 
 """The member who is signed in."""
 type Viewer {
+  """The newest entry comes first."""
+  list(limit: Int! = 24, name: List!, offset: Int! = 0): ListPage!
+
+  """Which of these movies are on a list. It leaves out the rest."""
+  listed(slugs: [String!]!): [ListedMovie!]!
   name: String!
 
   """What the member may do. The API checks this again."""
