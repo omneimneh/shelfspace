@@ -2,7 +2,9 @@ import { Permission } from '../../database/generated/enums.ts';
 import { builder } from '../../graphql/builder.ts';
 import type { Viewer } from './viewer.ts';
 
-const PermissionType = builder.enumType(Permission, { name: 'Permission' });
+export const PermissionType = builder.enumType(Permission, {
+  name: 'Permission',
+});
 
 const ViewerType = builder.objectRef<Viewer>('Viewer').implement({
   description: 'The member who is signed in.',

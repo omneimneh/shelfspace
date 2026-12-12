@@ -42,6 +42,27 @@ type License {
   url: String!
 }
 
+type Member {
+  """Whether the viewer may change or suspend this member."""
+  canManage: Boolean!
+  email: String!
+  id: ID!
+
+  """Whether the member opened the link in our email."""
+  isConfirmed: Boolean!
+  isSuspended: Boolean!
+
+  """An ISO 8601 time."""
+  joinedAt: String!
+  name: String!
+  role: Role!
+}
+
+type MemberPage {
+  members: [Member!]!
+  totalCount: Int!
+}
+
 type Movie {
   """The leads come first."""
   cast: [CastMember!]!
@@ -113,6 +134,19 @@ enum MovieSort {
   TITLE
 }
 
+type Mutation {
+  createRole(role: RoleInput!): Role!
+
+  """Works only when no member has the role. Returns its id."""
+  deleteRole(id: ID!): ID!
+  restoreMember(memberId: ID!): Member!
+  setMemberRole(memberId: ID!, roleId: ID!): Member!
+
+  """Signs the member out everywhere, and blocks signing in."""
+  suspendMember(memberId: ID!): Member!
+  updateRole(id: ID!, role: RoleInput!): Role!
+}
+
 """A service that shows the movie in one country."""
 type Offer {
   access: Access!
@@ -132,9 +166,19 @@ enum Permission {
 type Query {
   """The movies that open the home page, in order."""
   featuredMovies: [Movie!]!
+
+  """The newest members come first."""
+  members(
+    limit: Int! = 50
+    offset: Int! = 0
+
+    """Part of a name or an email."""
+    search: String
+  ): MemberPage!
   movie(slug: String!): Movie
   movieFilters: MovieFilters!
   movies(filter: MovieFilter, limit: Int! = 24, offset: Int! = 0, sort: MovieSort): MoviePage!
+  roles: [Role!]!
   viewer: Viewer
 }
 
@@ -152,6 +196,23 @@ enum RelationReason {
   DECADE
   DIRECTOR
   GENRE
+}
+
+type Role {
+  """Whether the viewer has every permission of this role."""
+  canGrant: Boolean!
+  id: ID!
+
+  """Member and Admin can never change."""
+  isFixed: Boolean!
+  memberCount: Int!
+  name: String!
+  permissions: [Permission!]!
+}
+
+input RoleInput {
+  name: String!
+  permissions: [Permission!]!
 }
 
 type Scores {
