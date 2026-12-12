@@ -19,7 +19,8 @@ ENV NODE_ENV=production HOST=:: PORT=3000
 WORKDIR /repo/apps/web
 COPY --from=packages /repo /repo
 COPY --from=build /repo/apps/web/build build
+COPY apps/web/server.js ./
 # Root owns the files, so the app cannot change itself.
 USER node
 EXPOSE 3000
-CMD ["node", "node_modules/@react-router/serve/bin.cjs", "build/server/index.js"]
+CMD ["node", "node_modules/@react-router/serve/bin.cjs", "server.js"]
