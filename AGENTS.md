@@ -45,6 +45,7 @@ Before a task in this table, read the matching file in full. Do this even if you
 
 - Use strict TypeScript. Avoid `any`, and do not silence type or lint errors to make a check pass.
 - Give each file, component, and function one responsibility. Organize code by feature.
+- Follow the folders and boundaries in [docs/structure.md](docs/structure.md). The site and admin never import from each other.
 - Keep shared catalog code free of movie-only fields and rules. Do not build book features yet.
 - Avoid global mutable state, duplicated logic, and abstractions with no current need.
 - Keep features easy to run and test alone, without starting the whole system.

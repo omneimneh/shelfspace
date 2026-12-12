@@ -43,6 +43,28 @@ An environment variable turns real sending off in development and prints the ema
 We agree on draft designs, then build the UI, and then define the API and database from what the UI needs.
 This avoids unused fields and endpoints. Security rules are still designed on the server, not taken from the UI.
 
+### One repository, two apps
+A feature often changes the site and the API together. One repository lets one commit and one review cover both. See [docs/structure.md](docs/structure.md).
+pnpm workspaces are enough for this size. We can add Turborepo later if builds become slow.
+
+### Site and admin in one app, with a hard boundary
+One app costs less to run and deploy, which matters because we aim for low running costs. The trade-off is that a bad release affects both areas.
+The two areas cannot import from each other, and a lint rule enforces this. Moving admin to its own app later means moving one folder.
+
+### Design system in its own package
+The site and admin must look like one product. A shared package gives both the same colors, type, and components, so they cannot drift apart.
+It also keeps the split above cheap, because a separate admin app could use the same package unchanged.
+The trade-off is that a change to a shared component can affect both areas, so each one needs testing in both.
+
+### Tools
+| Need | Choice | Reason |
+| --- | --- | --- |
+| Packages | pnpm 12 | It delays new releases by one day and blocks unapproved install scripts. Both limit supply-chain attacks. |
+| Formatting | Prettier | It is the common standard and sorts Tailwind classes. |
+| Linting | Biome | typescript-eslint does not support TypeScript 7 yet, checked on 2026-12-12. |
+| Styling | Tailwind 4 | Design system colors become shared tokens. |
+| Tests | Vitest and Playwright | Fast unit tests, and real browser tests for full flows. |
+
 ### React Router in framework mode
 It gives server rendering, page metadata, and correct status codes, and it fits a separate API. Next.js was the main alternative, but it is heavier to self-host.
 
@@ -86,4 +108,5 @@ In production with real users, we would move to a costlier database plan with ba
 - **Rejected designs:** the author rejected the first three AI design drafts. They looked too classic, did not catch the eye, and left out the movie page and the admin screens.
 - **Rejected designs:** the author also rejected the second round. It was striking, but it looked like an art gallery and not like a movie site.
 - **Missed feature:** the AI left trailers out of the movie page. The author caught this and called it very important.
+- **Corrected structure:** the AI proposed UI components inside the web app. The author asked for a separate package and a clear boundary between the site and admin.
 - **Simplified suggestion:** the AI proposed writing our own parental guidance. The author asked for a link to existing guidance instead, which needs no upkeep.

@@ -15,6 +15,7 @@ Update docs in the same change as the code. Skip this for small fixes that make 
 | Steps for one type of task | `.agents/skills/<name>/SKILL.md` |
 | How a feature works | `docs/features/<feature>.md` |
 | Scope and requirements | `docs/requirements.md` |
+| Folders, boundaries, and where code goes | `docs/structure.md` |
 | Colors, type, shared UI parts, and motion rules | `docs/design-system.md` |
 | Setup and usage for people | `README.md` |
 | Lasting decisions and AI usage | `DECISIONS.md` |
