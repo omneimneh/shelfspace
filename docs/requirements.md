@@ -1,49 +1,62 @@
 # Requirements
 
-Build a movie library web app with a frontend and a backend, using modern tools.
-Records include titles, covers, directors, genres, and other useful fields.
+1. [Initial requirements](#initial-requirements): the task as we received it. Never edit this section.
+2. [Added requirements](#added-requirements): everything the user decided since. New requirements go there.
 
-The original brief allows books or movies. We chose movies.
+Before submitting, compare the app with every point of the initial requirements.
 
-The code must be production quality, readable, and something we would use in a real application.
-AI tools are allowed. The author owns all submitted code and must be able to explain and defend any part of it.
+## Initial requirements
 
-## Required
+<!-- Do not edit: this is the original text of the task, word for word. -->
 
-- [ ] React frontend
-- [ ] Modern API using Node
-- [ ] TypeScript
-- [ ] Dockerized setup
-- [ ] User authentication
-- [ ] User roles
-- [ ] Search
-- [ ] Filtering
-- [ ] Seeding with at least 200 records
-- [ ] Forms to create, update, and delete records
-- [ ] Responsive design
-- [ ] Tests
-- [ ] `README.md` with clear setup and run steps, and notes on how the app was built
-- [ ] `DECISIONS.md`, short, with two sections (reviewed as closely as the code):
-  - Architecture & trade-offs: key decisions, what production would do differently, and shortcuts with reasons
-  - AI usage: tools and purpose, and where AI was wrong or its output was rejected or rewritten, and why
+> ### The Task
+>
+> Showcase your skills by creating a book or movie library web application that’s composed of a front and back end built using modern tools. Include titles, covers, authors/directors, genres, and anything else you see fit.
+>
+> Go as deep with the front end and back end as you desire. In your submission email, please let us know whether you focused more on the frontend or backend, and explain why.
+>
+> At Aboard, we value code quality and readability along with functional code. The code submitted should be production quality and something you would use in a real application.
+>
+> You may use any AI tools you like. But you own everything you submit, so be ready to explain and defend any part of it.
+>
+> ### Required Features
+>
+> - A well-documented README file with clear instructions on how to set up and run your project, along with any notes on how you built the application.
+> - Use of React as a front end framework.
+> - Modern API using Node.
+> - TypeScript
+> - Dockerized setup.
+> - User authentication.
+> - Take user roles into consideration.
+> - Search.
+> - Filtering.
+> - Seeding (at least 200 records).
+> - Forms for creating, updating, and deleting records
+> - Responsive design.
+> - Tests.
+> - A short DECISIONS.md markdown file with two sections. We read this as closely as we read the code:
+>   - Architecture & trade-offs — the key decisions you made, what you'd do differently in production, and what shortcuts you took and why.
+>   - AI usage — which tools you used and for what, and where AI got something wrong or produced something you rejected or rewrote, and why.
+>
+> We don’t expect you to complete every suggested feature below.
+>
+> ### Suggested Features
+>
+> - Deployment (e.g. Vercel, AWS, Render).
+> - Animation & Creative UI polish.
+> - Accessibility.
+> - Infinite scroll.
+> - API documentation.
 
-## Suggested
+<!-- End of the original text. -->
 
-Not all of these are expected. The user chooses which to build.
+## Added requirements
 
-- [ ] Deployment, for example on Vercel, AWS, or Render
-- [ ] Animation and creative UI polish
-- [ ] Accessibility
-- [ ] Infinite scroll
-- [ ] API documentation
+The user decided these. They add to the initial requirements, and never replace them.
 
-## Submission
+### Confirmed scope
 
-The submission email must say whether the focus was the frontend or the backend, and explain why.
-The answer is both: the frontend is what users see, and the backend carries security and the core setup.
-
-## Confirmed scope
-
+- The submission email says the focus was both. The frontend is what users see, and the backend carries security and the core setup.
 - Movies come first. The shared catalog design must let us add books later as a separate feature.
 - All users share one catalog.
 - Every user has two default lists: Watchlist and Watched.
@@ -79,8 +92,9 @@ The answer is both: the frontend is what users see, and the backend carries secu
 - Streaming services show a logo only when the owner allows it. Today none do, so buttons show names.
 - Only users who can open admin see the admin link. Guests who open My lists go to sign in first.
 - The app must be useful while it has few users. Outside data fills gaps, and empty sections stay hidden or invite an action.
+- Emails have a designed layout in the look of the site, built with React Email, not only plain text. Build this after the core features.
 
-## Open questions
+### Open questions
 
 - Can members write public reviews, or only rate movies?
 - Privacy and terms pages need the legal owner, contact address, and governing law.
