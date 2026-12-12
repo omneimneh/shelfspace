@@ -78,6 +78,45 @@ test('makes a list, fills it, and deletes it', async ({ page }) => {
   await expect(page.getByText('Sunny Mondays')).toHaveCount(0);
 });
 
+test('opens a new list, and closes the dialog', async ({ page }) => {
+  await signIn(page, 'mia@example.com');
+  await page.goto('/lists');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', { name: 'New list' }).click();
+  const dialog = page.getByRole('dialog', { name: 'New list' });
+  const create = dialog.getByRole('button', { name: 'Create list' });
+  await create.click();
+  await expect(dialog.getByLabel('Name')).toHaveAttribute(
+    'aria-invalid',
+    'true',
+  );
+
+  await dialog.getByLabel('Name').fill('Night Trains');
+  await create.click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Night Trains',
+  );
+
+  await page.getByRole('button', { name: 'New list' }).click();
+  await expect(dialog.getByLabel('Name')).toHaveValue('');
+  await expect(dialog.getByLabel('Name')).not.toHaveAttribute(
+    'aria-invalid',
+    'true',
+  );
+  // Twice the same problem must keep it open.
+  await create.click();
+  await expect(dialog.getByText('Enter a name for the list.')).toBeVisible();
+  await create.click();
+  await expect(create).toBeEnabled();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+
+  await page.getByRole('button', { name: 'Delete list' }).click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Watchlist');
+});
+
 test('removes a movie from a long list that is open at page 2', async ({
   page,
 }) => {

@@ -14,43 +14,61 @@ export type ListNameDialogProps = {
 };
 
 export function ListNameDialog({ open, onClose, list }: ListNameDialogProps) {
-  const { Form, data, state } = useFetcher<typeof action>();
-  const close = useRef(onClose);
-  close.current = onClose;
-  useEffect(() => {
-    if (data?.problem === null) close.current();
-  }, [data]);
   return (
     <Dialog
       title={list ? 'Rename the list' : 'New list'}
       open={open}
       onClose={onClose}
     >
-      <Form
-        method="post"
-        action={paths.lists}
-        noValidate
-        className="grid gap-5"
-      >
-        <input type="hidden" name="intent" value={list ? 'rename' : 'create'} />
-        {list ? <input type="hidden" name="id" value={list.id} /> : null}
-        <TextField
-          label="Name"
-          name="name"
-          hint="Such as Rainy Sundays. Only you can see it."
-          defaultValue={list?.name}
-          error={data?.problem ?? undefined}
-          maxLength={60}
-          autoComplete="off"
-        />
-        <Button
-          type="submit"
-          disabled={state !== 'idle'}
-          className="justify-self-start"
-        >
-          {list ? 'Save' : 'Create list'}
-        </Button>
-      </Form>
+      {/* It leaves the page with the dialog, so old problems never return. */}
+      <ListNameForm onDone={onClose} list={list} />
     </Dialog>
+  );
+}
+
+type ListNameFormProps = {
+  onDone: () => void;
+  list: ListNameDialogProps['list'] | undefined;
+};
+
+function ListNameForm({ onDone, list }: ListNameFormProps) {
+  const { Form, data, state } = useFetcher<typeof action>();
+  const done = useRef(onDone);
+  done.current = onDone;
+  const isSaving = useRef(false);
+  const lastAnswer = useRef(data);
+  useEffect(() => {
+    if (state !== 'idle') {
+      isSaving.current = true;
+      return;
+    }
+    if (!isSaving.current) return;
+    isSaving.current = false;
+    // A new list answers with a redirect, which keeps the data from before.
+    const isNewAnswer = data !== lastAnswer.current;
+    lastAnswer.current = data;
+    if (!isNewAnswer || !data?.problem) done.current();
+  }, [state, data]);
+  return (
+    <Form method="post" action={paths.lists} noValidate className="grid gap-5">
+      <input type="hidden" name="intent" value={list ? 'rename' : 'create'} />
+      {list ? <input type="hidden" name="id" value={list.id} /> : null}
+      <TextField
+        label="Name"
+        name="name"
+        hint="Such as Rainy Sundays. Only you can see it."
+        defaultValue={list?.name}
+        error={data?.problem ?? undefined}
+        maxLength={60}
+        autoComplete="off"
+      />
+      <Button
+        type="submit"
+        disabled={state !== 'idle'}
+        className="justify-self-start"
+      >
+        {list ? 'Save' : 'Create list'}
+      </Button>
+    </Form>
   );
 }
