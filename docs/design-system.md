@@ -16,6 +16,7 @@ The code lives in `packages/ui`. Run `pnpm storybook` to see every component at 
 | `foreground` | `#f6efe2` | Text and selected options |
 | `muted` | `#b9ad9c` | Secondary text |
 | `accent` | `#ffb23e` | Main action, shelf edge, ratings, and links |
+| `danger` | `#ff9d7a` | What went wrong, always with words |
 
 Each movie also has one glow color. It appears only as light, never as a page background.
 
@@ -39,6 +40,8 @@ We use Lucide icons. Import them only from `@shelfspace/ui/icons`, so the set st
 - **Shelf grid:** shelves from wall to wall, for long lists.
 - **Film strip:** frames between two rows of sprocket holes.
 - **Reel:** a 3D wheel of posters that people can throw. It stops on one movie.
+- **Film backdrop:** long strips of film that drift behind the sign-in pages. Code draws every frame, so no photo needs a license.
+- **Ticket panel:** a form on a ticket with a torn edge, for pages with one task.
 - **Lights down:** the page goes dark while a trailer plays. Never cover the YouTube player.
 
 ## Building blocks

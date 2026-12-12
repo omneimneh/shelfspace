@@ -10,7 +10,9 @@
     "./button": "./src/controls/button/button.tsx",
     "./choice-group": "./src/controls/choice-group/choice-group.tsx",
     "./dialog": "./src/overlays/dialog/dialog.tsx",
+    "./dropdown-menu": "./src/overlays/dropdown-menu/dropdown-menu.tsx",
     "./fact-list": "./src/layout/fact-list/fact-list.tsx",
+    "./film-backdrop": "./src/cinema/film-backdrop/film-backdrop.tsx",
     "./film-strip": "./src/cinema/film-strip/film-strip.tsx",
     "./logo": "./src/layout/logo/logo.tsx",
     "./page-footer": "./src/layout/page-footer/page-footer.tsx",
@@ -23,6 +25,8 @@
     "./shelf-grid": "./src/cinema/shelf-grid/shelf-grid.tsx",
     "./spotlight": "./src/cinema/spotlight/spotlight.tsx",
     "./switch": "./src/controls/switch/switch.tsx",
+    "./text-field": "./src/controls/text-field/text-field.tsx",
+    "./ticket-panel": "./src/cinema/ticket-panel/ticket-panel.tsx",
     "./top-bar": "./src/layout/top-bar/top-bar.tsx"
   },
   "dependencies": {
