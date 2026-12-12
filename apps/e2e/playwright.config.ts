@@ -26,8 +26,7 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      command:
-        'node ../web/node_modules/@react-router/serve/bin.cjs ./server.js',
+      command: 'node server.js',
       cwd: '../web',
       url: SITE,
       env: {

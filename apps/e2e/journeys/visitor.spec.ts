@@ -23,11 +23,11 @@ test('loads more movies while scrolling', async ({ page }) => {
 test('turns the reel by keyboard and opens the movie', async ({ page }) => {
   await page.goto('/reel');
   const title = page.getByRole('heading', { level: 1 });
-  const first = await title.innerText();
+  const first = (await title.textContent()) ?? '';
   await page.getByRole('button', { name: 'Next' }).focus();
   await page.keyboard.press('Enter');
   await expect(title).not.toHaveText(first);
-  const picked = await title.innerText();
+  const picked = (await title.textContent()) ?? '';
   await page.getByRole('link', { name: 'Open movie' }).click();
   await expect(page).toHaveURL(/\/movies\//);
   await expect(title).toHaveText(picked, { ignoreCase: true });

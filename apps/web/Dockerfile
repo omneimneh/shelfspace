@@ -23,4 +23,4 @@ COPY apps/web/server.js ./
 # Root owns the files, so the app cannot change itself.
 USER node
 EXPOSE 3000
-CMD ["node", "node_modules/@react-router/serve/bin.cjs", "server.js"]
+CMD ["node", "server.js"]

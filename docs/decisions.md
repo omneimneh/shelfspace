@@ -122,6 +122,11 @@ A lawyer should confirm this before launch, and again if we add analytics.
 ### React Router in framework mode
 It gives server rendering, page metadata, and correct status codes, and it fits a separate API. Next.js was the main alternative, but it is heavier to self-host.
 
+### Own site server
+The stock React Router server logs full addresses, and those hold the secret tokens of email links. Our `server.js` is a few lines on the same Express parts.
+It also sends the security headers. Each page gets a content security policy that only runs our own scripts.
+Styles stay open in that policy, because components set positions and colors on elements.
+
 ### Cinema design
 The app looks like a dark movie theater with lit library shelves, so visitors understand at once that it is about movies. See [design-system.md](design-system.md).
 Film scenes, particles, and the 3D reel cost more to build and test than a plain grid. Strict motion rules keep them fast.

@@ -5,8 +5,8 @@ packages:
 # Shared versions, so every workspace package uses the same one.
 catalog:
   '@react-router/dev': 8.5.4
+  '@react-router/express': 8.5.4
   '@react-router/node': 8.5.4
-  '@react-router/serve': 8.5.4
   '@tailwindcss/vite': 4.3.5
   '@types/node': 26.6.12
   '@types/react': 19.3.3
