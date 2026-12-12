@@ -12,7 +12,7 @@ export const siteRoutes: RouteConfigEntry[] = [
     route('lists', './pages/lists.tsx'),
     route('sign-in', './pages/sign-in.tsx'),
     route('movies', './pages/browse.tsx'),
-    unfinished('movies/:slug'),
+    route('movies/:slug', './pages/movie.tsx'),
     unfinished('reel'),
     unfinished('privacy'),
     unfinished('terms'),

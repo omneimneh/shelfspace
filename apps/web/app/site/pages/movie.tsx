@@ -1,0 +1,69 @@
+import { data, isRouteErrorResponse } from 'react-router';
+import { MovieCast } from '../features/movie/movie-cast.tsx';
+import { getMovieData } from '../features/movie/movie-data.server.ts';
+import { MovieFacts } from '../features/movie/movie-facts.tsx';
+import { MovieHero } from '../features/movie/movie-hero.tsx';
+import { MovieRatings } from '../features/movie/movie-ratings.tsx';
+import { movieStructuredData } from '../features/movie/structured-data.ts';
+import { WatchNext } from '../features/movie/watch-next.tsx';
+import { WhereToWatch } from '../features/movie/where-to-watch.tsx';
+import { MessagePage } from '../features/shell/message-page.tsx';
+import { pageMeta } from '../page-meta.ts';
+import { paths } from '../paths.ts';
+import type { Route } from './+types/movie';
+
+export function loader({ params }: Route.LoaderArgs) {
+  const movieData = getMovieData(params.slug);
+  if (!movieData) throw data(null, { status: 404 });
+  return { movieData, siteUrl: process.env.SITE_URL };
+}
+
+export const meta = ({ loaderData }: Route.MetaArgs) => {
+  if (!loaderData) {
+    return [
+      { title: 'Movie not found | Shelfspace' },
+      { name: 'robots', content: 'noindex' },
+    ];
+  }
+  const { movieData, siteUrl } = loaderData;
+  const { movie, details, scene } = movieData;
+  return [
+    ...pageMeta({
+      title: `${movie.title} (${movie.year}) | Shelfspace`,
+      description: details.overview,
+      path: paths.movie(movie.slug),
+      image: scene?.src ?? movie.poster.src,
+      siteUrl,
+    }),
+    { 'script:ld+json': movieStructuredData(movieData, siteUrl) },
+  ];
+};
+
+export default function MoviePage({ loaderData }: Route.ComponentProps) {
+  const { movieData } = loaderData;
+  const { movie, details, related, availability } = movieData;
+  return (
+    // A new movie starts fresh, with no choices left from the last one.
+    <article key={movie.slug}>
+      <MovieHero data={movieData} />
+      <div className="grid items-start gap-x-[4vw] gap-y-11 gutter pt-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <MovieFacts data={movieData} />
+        <MovieRatings data={movieData} />
+        <WhereToWatch availability={availability} />
+      </div>
+      <MovieCast cast={details.cast} />
+      <WatchNext groups={related} />
+    </article>
+  );
+}
+
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return (
+      <MessagePage title="Lost reel">
+        We do not have this movie. Check the address, or browse the others.
+      </MessagePage>
+    );
+  }
+  throw error;
+}

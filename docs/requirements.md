@@ -60,8 +60,10 @@ The answer is both: the frontend is what users see, and the backend carries secu
 - Nobody can grant a permission they do not have. The last admin cannot be removed.
 - Pages are server-rendered to support SEO.
 - Keep hosting costs low. Prefer cheaper services that still meet the requirements.
-- Movie pages embed the trailer from YouTube. The player loads only after the visitor presses play.
+- Movie pages embed the trailer from YouTube. The player loads only after the visitor presses play. We only embed official trailers.
 - Movie pages link to the IMDb parents guide. We do not copy or write parental guidance ourselves.
+- Movie pages show cast, crew, an overview, and movies to watch next.
+- The browse page filters by genre, decade, and service, and searches titles, directors, and cast.
 - Movie pages show where to watch, by country, with data from the Streaming Availability API.
 - A 3D reel of posters helps people who cannot decide what to watch.
 - Admins can import movies, review possible duplicates, and publish or unpublish them. Imports start as drafts.
