@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and output
+node_modules/
+dist/
+build/
+.react-router/
+*.tsbuildinfo
+*.log
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Local editor, system, and agent settings
+.idea/
+.vscode/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.DS_Store
+Thumbs.db

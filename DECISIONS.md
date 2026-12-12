@@ -1,0 +1,89 @@
+# Decisions
+
+## Architecture & trade-offs
+
+### Movies first, with a shared catalog core
+The author knows movies better than books. Shared catalog code stays separate from movie-only fields and rules, so books can be added later.
+We do not build book features now, because unused code adds cost without value.
+
+### Equal focus on frontend and backend
+The frontend is what users see. The backend carries security and the core setup. Both must meet the same quality bar.
+
+### Server rendering in a separate container
+Search engines and link previews need complete HTML. The web app and the API run as two containers, which costs more memory than a static site.
+
+### Dynamic roles
+Admins can create roles and choose permissions in the UI. Member, Curator, and Admin are the defaults.
+Nobody can grant a permission they do not have, and the last admin cannot be removed. This needs more work and more tests than fixed roles, because a wrong permission change can expose data.
+
+### One shared catalog with personal lists
+Curators maintain one catalog, and each user keeps a Watchlist and a Watched list. Custom lists are optional.
+This avoids duplicate movie records and the extra risk of full multi-tenancy.
+
+### Openly licensed seed data
+Seed movies use Wikidata facts (CC0) and real posters from Wikimedia Commons. Generated posters would hurt the look of a catalog app.
+The seed mixes three groups, so the catalog has classics, well-known titles, and newer films:
+
+| Group | Poster rights | Evidence |
+| --- | --- | --- |
+| 1930 or earlier | US copyright expired | Strong, based on age |
+| 1931 to 1999, US films only | No copyright notice, or not renewed | Weaker, based on volunteer research |
+| 2000 or later | Creative Commons license | Permission confirmed or license reviewed by Commons volunteers |
+
+Each seeded poster stores its source link, license, author, and the reason it is free to use.
+The trade-off is that recent blockbusters are missing, because studios rarely license their posters freely.
+US public domain status may not apply in every country, so this needs legal review before a worldwide launch.
+
+### Resend for email
+Railway blocks SMTP on its cheaper plans, so the app sends email through an HTTP API. The Resend free plan allows 3,000 emails per month and 100 per day, checked on 2026-12-12.
+Email requests need rate limits to protect that quota.
+An environment variable turns real sending off in development and prints the email locally instead. Production must refuse to start in that mode, because emails contain sign-in links.
+
+### Frontend first
+We agree on draft designs, then build the UI, and then define the API and database from what the UI needs.
+This avoids unused fields and endpoints. Security rules are still designed on the server, not taken from the UI.
+
+### React Router in framework mode
+It gives server rendering, page metadata, and correct status codes, and it fits a separate API. Next.js was the main alternative, but it is heavier to self-host.
+
+### Cinema design
+The app looks like a dark movie theater with lit library shelves, so visitors understand at once that it is about movies. See [docs/design-system.md](docs/design-system.md).
+Film scenes, particles, and the 3D reel cost more to build and test than a plain grid. Strict motion rules keep them fast.
+
+### Outside data for a new catalog
+A new app has few ratings and reviews, so outside data makes it useful from the first day. We never scrape other sites.
+
+| Data | Source | Terms, checked on 2026-12-12 |
+| --- | --- | --- |
+| Where to watch | Streaming Availability API, free plan | Commercial use and storage are allowed. It needs a credit link. 1,000 requests per month. |
+| Trailers | YouTube embeds | The player must stay uncovered and at least 200 by 200 px. |
+| Parental guidance and IMDb rating | Links to IMDb | IMDb sells its rating data, so we only link to it. |
+
+The streaming terms do not license posters or descriptions, so we do not use them. We store results to stay within the request limit.
+
+### Prisma 7
+Prisma 7 is the newest stable major version, and its GraphQL plugin supports it. The Drizzle plugin depends on a Drizzle release candidate.
+The npm `latest` tag for `prisma` points to a version 8 release candidate, so we must pin version 7 for every Prisma package.
+
+### Low-cost hosting
+We chose cheaper services that still meet the requirements. Limits were checked on 2026-12-12.
+
+| Need | Choice | Known limits |
+| --- | --- | --- |
+| Containers | Railway | Usage above the plan's allowance costs extra. Cheaper plans block SMTP. |
+| Database | Supabase Postgres, free plan | 500 MB. Pauses after one week without activity. No automatic backups. |
+| Files | Backblaze B2 | Storage and downloads above the included amount cost extra. |
+
+In production with real users, we would move to a costlier database plan with backups and no pausing.
+
+## AI usage
+
+- **Claude Code:** drafted the agent rules and skills from the author's written guidelines, and researched hosting limits and data licenses.
+- **Rejected suggestion:** the AI recommended books because it expected easier data licensing. The author chose movies because of better domain knowledge.
+- **Wrong answer:** the AI said an agreement with TMDB would allow official posters. The author questioned it. TMDB does not claim to own the images, so its permission may not cover the studio's rights.
+- **Rejected suggestion:** the AI proposed posters drawn by code. The author rejected this because real posters matter in a catalog app.
+- **Changed suggestion:** the AI first recommended Drizzle. It switched to Prisma after the author asked about GraphQL support.
+- **Rejected designs:** the author rejected the first three AI design drafts. They looked too classic, did not catch the eye, and left out the movie page and the admin screens.
+- **Rejected designs:** the author also rejected the second round. It was striking, but it looked like an art gallery and not like a movie site.
+- **Missed feature:** the AI left trailers out of the movie page. The author caught this and called it very important.
+- **Simplified suggestion:** the AI proposed writing our own parental guidance. The author asked for a link to existing guidance instead, which needs no upkeep.
