@@ -2,8 +2,11 @@ import { AwsClient } from 'aws4fetch';
 
 /** Where uploaded images live. Names never repeat, and images never change. */
 export type ImageStore = {
+  /** Stores a new image for a day or two, until something keeps it. */
   save: (name: string, bytes: Buffer<ArrayBuffer>) => Promise<void>;
-  /** Returns null when no image has this name. */
+  /** Stores the image for good. It must be there already. */
+  keep: (name: string) => Promise<void>;
+  /** Finds kept and new images. Returns null when no image has this name. */
   read: (name: string) => Promise<Buffer | null>;
   remove: (name: string) => Promise<void>;
 };
@@ -16,6 +19,10 @@ export const isImageName = (name: string) => NAME.test(name);
 export const typeOfImage = (name: string) => `image/${name.split('.')[1]}`;
 
 export type BucketSettings = { url: string; keyId: string; key: string };
+
+/** A rule of the bucket empties this folder, so forgotten uploads go away. */
+const NEW = 'pending';
+const KEPT = 'saved';
 
 const LONGEST_WAIT = 10_000;
 
@@ -40,17 +47,27 @@ export function createBucketStore({
       throw new Error(`The image store answered ${response.status}.`);
     return response;
   };
+  const bucket = url.split('/').at(-1);
   return {
     async save(name, bytes) {
       const headers = { 'content-type': typeOfImage(name) };
-      await call(name, { method: 'PUT', headers, body: bytes }, []);
+      await call(`${NEW}/${name}`, { method: 'PUT', headers, body: bytes }, []);
+    },
+    async keep(name) {
+      const headers = { 'x-amz-copy-source': `/${bucket}/${NEW}/${name}` };
+      await call(`${KEPT}/${name}`, { method: 'PUT', headers }, []);
     },
     async read(name) {
-      const response = await call(name, {}, [404]);
-      return response.ok ? Buffer.from(await response.arrayBuffer()) : null;
+      for (const folder of [KEPT, NEW]) {
+        const response = await call(`${folder}/${name}`, {}, [404]);
+        if (response.ok) return Buffer.from(await response.arrayBuffer());
+        await response.body?.cancel();
+      }
+      return null;
     },
     async remove(name) {
-      await call(name, { method: 'DELETE' }, [404]);
+      for (const folder of [KEPT, NEW])
+        await call(`${folder}/${name}`, { method: 'DELETE' }, [404]);
     },
   };
 }

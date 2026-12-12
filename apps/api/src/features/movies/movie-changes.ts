@@ -7,6 +7,7 @@ import { requirePermission } from '../accounts/access.ts';
 import { licenses } from '../catalog/licenses.ts';
 import { IMAGE_PATH } from '../images/image-routes.ts';
 import { isImageName } from '../images/image-store.ts';
+import { removeUpload, withKeptImage } from '../images/keep-image.ts';
 import { readImage } from '../images/read-size.ts';
 import { AdminMovie, findGaps, readyDrafts } from './admin-movie-type.ts';
 import { toDraft, toFacts, toMovieFacts, toPeople } from './movie-facts.ts';
@@ -23,10 +24,10 @@ builder.mutationFields((t) => ({
       await requirePermission(context, 'EDIT_MOVIES');
       const movie = readMovie(args.movie);
       const cover = await toCover(context, movie, null);
-      return context.database.catalogItem.create({
-        ...query,
-        data: await toDraft(context, movie, cover),
-      });
+      const data = await toDraft(context, movie, cover);
+      return withKeptImage(context, cover?.src, (database) =>
+        database.catalogItem.create({ ...query, data }),
+      );
     },
   }),
   updateMovie: t.prismaField({
@@ -47,20 +48,27 @@ builder.mutationFields((t) => ({
         refuseGaps({ overview: movie.overview, coverId: old.coverId });
       const facts = await toFacts(context, movie, id);
       const cover = await toCover(context, movie, old.cover);
-      const saved = await context.database.catalogItem.update({
-        ...query,
-        where: { id },
-        data: {
-          ...facts,
-          ...(movie.glow ? { glow: movie.glow } : {}),
-          credits: { deleteMany: {}, create: toPeople(movie) },
-          movie: { update: toMovieFacts(movie) },
-          ...(cover
-            ? { cover: { upsert: { create: cover, update: cover } } }
-            : {}),
-        },
-      });
-      if (cover && old.cover && cover.src !== old.cover.src)
+      const isNew = cover?.src !== old.cover?.src;
+      const save = (database: Prisma.TransactionClient) =>
+        database.catalogItem.update({
+          ...query,
+          where: { id },
+          data: {
+            ...facts,
+            ...(movie.glow ? { glow: movie.glow } : {}),
+            credits: { deleteMany: {}, create: toPeople(movie) },
+            movie: { update: toMovieFacts(movie) },
+            ...(cover
+              ? { cover: { upsert: { create: cover, update: cover } } }
+              : {}),
+          },
+        });
+      const saved = await withKeptImage(
+        context,
+        isNew ? cover?.src : undefined,
+        save,
+      );
+      if (cover && old.cover && isNew)
         await removeUpload(context, old.cover.src);
       return saved;
     },
@@ -161,8 +169,9 @@ async function toCover(
   const size = facts
     ? { src: IMAGE_PATH + upload, width: facts.width, height: facts.height }
     : old && { src: old.src, width: old.width, height: old.height };
-  if (!size || (upload && !facts))
-    throw badInput('Choose a poster image first.');
+  // The store deletes a new image when nobody saves it for a day or two.
+  if (upload && !facts) throw badInput('Choose the poster again.');
+  if (!size) throw badInput('Choose a poster image first.');
   // Two movies with one file would lose it together.
   const isShared =
     upload && (await database.image.findFirst({ where: { src: size.src } }));
@@ -175,11 +184,4 @@ async function toCover(
     licenseName: licenses[license]?.name ?? null,
     licenseUrl: licenses[license]?.url ?? null,
   };
-}
-
-/** Images that came with the app stay, because the app may still need them. */
-async function removeUpload({ images }: Context, src: string) {
-  const name = src.slice(IMAGE_PATH.length);
-  if (src.startsWith(IMAGE_PATH) && isImageName(name))
-    await images.remove(name);
 }

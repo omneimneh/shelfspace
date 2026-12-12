@@ -25,11 +25,11 @@ Editors add, change, publish, and delete movies. A draft can wait for its poster
 - The address of a movie never changes, so links to it keep working.
 - Two movies cannot have one IMDb page.
 - Deleting a movie or replacing its poster also deletes the uploaded file.
-- An image stays in the bucket when someone uploads it and then leaves the form. Nothing cleans these up yet.
+- A new image waits in `pending/`. Saving the movie copies it to `saved/`, and a rule of the bucket deletes the rest after a day or two.
 
 ## Storage
 `pnpm db:start` runs a local image store. Production uses a private Backblaze B2 bucket with the same code.
-The bucket needs no CORS rules, because only the API talks to it. Its key works for this bucket only.
+The local store has no such rule, so old uploads stay there. The bucket needs no CORS rules, because only the API talks to it. Its key works for this bucket only.
 
 ## Test
 `pnpm --filter @shelfspace/api test movies images`

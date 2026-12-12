@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto';
+import type { Prisma } from '../../database/generated/client.ts';
 import { badInput } from '../../graphql/bad-input.ts';
 import { builder, type Context } from '../../graphql/builder.ts';
 import { requirePermission } from '../accounts/access.ts';
 import { licenses } from '../catalog/licenses.ts';
 import { toSlug } from '../catalog/slug.ts';
 import { IMAGE_PATH } from '../images/image-routes.ts';
+import { withKeptImage } from '../images/keep-image.ts';
 import { readImage } from '../images/read-size.ts';
 import { AdminMovie } from '../movies/admin-movie-type.ts';
 import { findMovie } from '../movies/movie-changes.ts';
@@ -61,27 +63,31 @@ builder.mutationFields((t) => ({
       const cover = old.coverId
         ? null
         : await storePoster(context, found.poster);
-      return database.catalogItem.update({
-        ...query,
-        where: { id },
-        data: {
-          credits: {
-            create: toPeople(toMovie(found)).filter(
-              ({ job }) => !jobs.has(job),
-            ),
-          },
-          movie: {
-            update: {
-              minutes: old.movie?.minutes ?? found.minutes,
-              ...(old.movie?.imdbId || isTaken ? {} : { imdbId: found.imdbId }),
-              ...(old.movie?.countries.length
-                ? {}
-                : { countries: found.countries }),
+      const save = (transaction: Prisma.TransactionClient) =>
+        transaction.catalogItem.update({
+          ...query,
+          where: { id },
+          data: {
+            credits: {
+              create: toPeople(toMovie(found)).filter(
+                ({ job }) => !jobs.has(job),
+              ),
             },
+            movie: {
+              update: {
+                minutes: old.movie?.minutes ?? found.minutes,
+                ...(old.movie?.imdbId || isTaken
+                  ? {}
+                  : { imdbId: found.imdbId }),
+                ...(old.movie?.countries.length
+                  ? {}
+                  : { countries: found.countries }),
+              },
+            },
+            ...(cover ? { cover: { create: cover } } : {}),
           },
-          ...(cover ? { cover: { create: cover } } : {}),
-        },
-      });
+        });
+      return withKeptImage(context, cover?.src, save);
     },
   }),
 }));
@@ -104,9 +110,11 @@ async function importMovie(context: Context, found: OpenMovie) {
   // This refuses a movie that we have, before the download.
   const draft = await toDraft(context, toMovie(found), null);
   const cover = await storePoster(context, found.poster);
-  const { id } = await database.catalogItem.create({
-    data: { ...draft, ...(cover ? { cover: { create: cover } } : {}) },
-  });
+  const { id } = await withKeptImage(context, cover?.src, (transaction) =>
+    transaction.catalogItem.create({
+      data: { ...draft, ...(cover ? { cover: { create: cover } } : {}) },
+    }),
+  );
   return id;
 }
 

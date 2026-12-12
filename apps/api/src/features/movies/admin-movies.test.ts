@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
+import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 import { addMember, type TestMember } from '../../testing/add-member.ts';
 import { makeImage } from '../../testing/make-image.ts';
 import { startTestApi, type TestApi } from '../../testing/test-api.ts';
@@ -177,6 +177,24 @@ test('a new poster replaces the file of the old one', async () => {
   expect((await api.get(changed.result.poster.src)).status).toBe(200);
   await act(admin, 'deleteMovie', result.id);
   expect((await api.get(changed.result.poster.src)).status).toBe(404);
+});
+
+test('the store cleans up uploads that no movie uses', async () => {
+  const [used, forgotten] = [await poster(), await poster()];
+  const { result } = await create(editor, { poster: used });
+  api.images.cleanUp();
+  expect((await api.get(result.poster.src)).status).toBe(200);
+  const { message } = await create(editor, { poster: forgotten });
+  expect(message).toBe('Choose the poster again.');
+});
+
+test('a movie is not saved when its poster cannot be kept', async () => {
+  const keep = vi.spyOn(api.images, 'keep').mockRejectedValue(new Error('No'));
+  const { message } = await create(editor, { poster: await poster() });
+  keep.mockRestore();
+  expect(message).toBe('Unexpected error.');
+  const title = 'Test Movie';
+  expect(await api.database.catalogItem.count({ where: { title } })).toBe(0);
 });
 
 test('two movies cannot share one uploaded file', async () => {
