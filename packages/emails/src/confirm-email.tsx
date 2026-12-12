@@ -5,7 +5,7 @@ export function ConfirmEmail({ link }: { link: string }) {
     <EmailLayout
       title="Your seat is waiting"
       preview="Confirm your email to finish your account."
-      reason="The link works for one hour. If you did not sign up, ignore this email."
+      reason="The link works for one hour. Too late? Sign in to get a new one. If you did not sign up, ignore this email."
     >
       <Paragraph>
         Confirm that this address is yours. Then sign in, and start your

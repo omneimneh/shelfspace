@@ -7,13 +7,17 @@ import {
   seedMovies,
 } from '../../prisma/seed/seed-movies.ts';
 import { connectDatabase } from '../database/database.ts';
-import type { Email } from '../email/send-email.ts';
+import { limitEmails } from '../email/limit-emails.ts';
+import { type Email, inBackground } from '../email/send-email.ts';
 import { createAuth } from '../features/accounts/auth.ts';
 import { createTestOpenData } from './open-data.ts';
 import { createMemoryStore } from './memory-store.ts';
 import { createGraphQLServer } from '../graphql/server.ts';
 
 const migrations = new URL('../../prisma/migrations/', import.meta.url);
+
+/** The daily limit of the whole site in tests. */
+export const EMAILS_PER_DAY = 30;
 
 /** The address of the site in tests. */
 export const SITE = 'http://site.test';
@@ -52,10 +56,23 @@ export async function startTestApi(siteUrl = SITE) {
   await seedMovies(database, await readSeed(FEATURED_MOVIES));
 
   const emails: Email[] = [];
+  const secret = 'only-for-tests-and-not-a-secret-at-all';
+  const deliver = limitEmails({
+    database,
+    secret,
+    sitePerDay: EMAILS_PER_DAY,
+    deliver: async (email) => {
+      emails.push(email);
+    },
+  });
+  let mail = Promise.resolve();
   const auth = createAuth({
     database,
-    sendEmail: (email) => emails.push(email),
-    secret: 'only-for-tests-and-not-a-secret-at-all',
+    sendEmail: inBackground((email) => {
+      mail = mail.then(() => deliver(email));
+      return mail;
+    }),
+    secret,
     siteUrl,
   });
   const images = createMemoryStore();
@@ -71,14 +88,15 @@ export async function startTestApi(siteUrl = SITE) {
     });
   }
 
-  function post(
+  /** Waits for the emails too, which the real server does not. */
+  async function post(
     path: string,
     body: object,
     headers: Record<string, string> = {},
     server = createServer(),
   ) {
     const text = JSON.stringify(body);
-    return server.fetch(`http://api.test${path}`, {
+    const response = await server.fetch(`http://api.test${path}`, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
@@ -87,6 +105,8 @@ export async function startTestApi(siteUrl = SITE) {
       },
       body: text,
     });
+    await mail;
+    return response;
   }
 
   function request(body: object, { showCriticScores, cookie }: Settings = {}) {

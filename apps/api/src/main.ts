@@ -1,7 +1,12 @@
 import { createServer } from 'node:http';
 import { readConfig } from './config.ts';
 import { connectDatabase } from './database/database.ts';
-import { printEmail, sendWithResend } from './email/send-email.ts';
+import { limitEmails } from './email/limit-emails.ts';
+import {
+  inBackground,
+  printEmail,
+  sendWithResend,
+} from './email/send-email.ts';
 import { createAuth } from './features/accounts/auth.ts';
 import { createBucketStore } from './features/images/image-store.ts';
 import { createWikidata } from './features/import/wikidata-movies.ts';
@@ -14,7 +19,14 @@ const auth = createAuth({
   database,
   secret: config.authSecret,
   siteUrl: config.siteUrl,
-  sendEmail: resend ? sendWithResend(resend.apiKey, resend.from) : printEmail,
+  sendEmail: inBackground(
+    limitEmails({
+      database,
+      secret: config.authSecret,
+      sitePerDay: config.emailsPerDay,
+      deliver: resend ? sendWithResend(resend.apiKey, resend.from) : printEmail,
+    }),
+  ),
 });
 const server = createServer(
   createGraphQLServer({

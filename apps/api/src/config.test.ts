@@ -47,6 +47,8 @@ test.each([
     { ...production, IMAGE_BUCKET_URL: 'http://s3.example.com/images' },
   ],
   ['EMAIL_DELIVERY', { ...production, EMAIL_DELIVERY: 'print' }],
+  ['EMAILS_PER_DAY', { ...local, EMAILS_PER_DAY: 'many' }],
+  ['EMAILS_PER_DAY', { ...local, EMAILS_PER_DAY: '-1' }],
   ['RESEND_API_KEY', { ...production, RESEND_API_KEY: '' }],
 ])('refuses to start with a wrong %s', (message, env) => {
   expect(() => readConfig(env)).toThrow(message);

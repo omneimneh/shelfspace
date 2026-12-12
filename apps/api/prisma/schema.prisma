@@ -271,3 +271,13 @@ model RateLimit {
   count       Int
   lastRequest BigInt
 }
+
+/// How many emails went out lately. See limit-emails.ts.
+model EmailCount {
+  /// A keyed hash stands in for the address.
+  key    String   @id
+  count  Int
+  endsAt DateTime @db.Timestamptz
+
+  @@index([endsAt])
+}

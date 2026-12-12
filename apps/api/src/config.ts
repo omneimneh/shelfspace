@@ -16,9 +16,13 @@ export type Config = {
   imageBucket: BucketSettings;
   /** Without it, emails are printed instead of sent. */
   resend: { apiKey: string; from: string } | null;
+  /** The most emails that the whole site sends in a day. */
+  emailsPerDay: number;
 };
 
 const SHORTEST_SECRET = 32;
+/** Below the daily limit of a free Resend account. */
+const EMAILS_PER_DAY = 90;
 
 /** Stops the API at startup when a setting is missing or wrong. */
 export function readConfig(env: NodeJS.ProcessEnv): Config {
@@ -31,6 +35,9 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
   const authSecret = env.AUTH_SECRET ?? '';
   if (authSecret.length < SHORTEST_SECRET)
     throw new Error('AUTH_SECRET needs 32 characters. See .env.example.');
+  const emailsPerDay = Number(env.EMAILS_PER_DAY || EMAILS_PER_DAY);
+  if (!Number.isInteger(emailsPerDay) || emailsPerDay < 1)
+    throw new Error('EMAILS_PER_DAY must be a whole number above 0.');
   return {
     databaseUrl,
     host: env.HOST ?? 'localhost',
@@ -42,6 +49,7 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
     contactUrl: env.CONTACT_URL || readSiteUrl(env.SITE_URL, isProduction),
     imageBucket: readImageBucket(env, isProduction),
     resend: readResend(env, isProduction),
+    emailsPerDay,
   };
 }
 

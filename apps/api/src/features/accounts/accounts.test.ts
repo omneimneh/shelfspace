@@ -15,6 +15,7 @@ beforeEach(async () => {
   await api.database.user.deleteMany();
   await api.database.verification.deleteMany();
   await api.database.rateLimit.deleteMany();
+  await api.database.emailCount.deleteMany();
   api.emails.length = 0;
 });
 
@@ -233,4 +234,22 @@ test('emails never repeat the name that someone typed', async () => {
   await signUp({ name: 'Buy now at evil.example' });
   expect(api.emails).toHaveLength(1);
   expect(JSON.stringify(api.emails)).not.toContain('evil.example');
+});
+
+test('nobody can flood a stranger by signing in again and again', async () => {
+  await signUp();
+  const answers = [];
+  for (let count = 0; count < 6; count++) answers.push(await signIn());
+  expect(api.emails).toHaveLength(3);
+
+  // An answer without an email looks like one with an email.
+  const [first, ...others] = await Promise.all(
+    answers.map(async (answer) => [answer.status, await answer.json()]),
+  );
+  for (const other of others) expect(other).toEqual(first);
+
+  await send('/request-password-reset', { email: EMAIL });
+  expect(api.emails).toHaveLength(3);
+  await signUp({ email: 'mia@example.com' });
+  expect(api.emails.at(-1)?.to).toBe('mia@example.com');
 });

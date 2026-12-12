@@ -14,6 +14,7 @@ import {
   AccountLinks,
   AccountPage,
 } from '../features/account/account-page.tsx';
+import { NoEmail } from '../features/account/no-email.tsx';
 import { postAuth } from '../features/account/auth.server.ts';
 import { readNextPage } from '../features/account/next-page.ts';
 import { getViewer } from '../features/account/viewer.server.ts';
@@ -73,8 +74,13 @@ export default function SignIn({ actionData }: Route.ComponentProps) {
     return (
       <AccountPage
         title="Check your email"
-        lead={`Confirm your email first. We sent a new link to ${actionData.email}.`}
-      />
+        lead={`Confirm your email first. Look for a new link at ${actionData.email}.`}
+      >
+        <NoEmail />
+        <AccountLinks>
+          <Link to={paths.signIn()}>Sign in again</Link>
+        </AccountLinks>
+      </AccountPage>
     );
   return (
     <AccountPage title="Sign in" lead={describeVisit(query)}>

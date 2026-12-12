@@ -15,6 +15,7 @@ import {
   AccountLinks,
   AccountPage,
 } from '../features/account/account-page.tsx';
+import { NoEmail } from '../features/account/no-email.tsx';
 import { postAuth } from '../features/account/auth.server.ts';
 import { getViewer } from '../features/account/viewer.server.ts';
 import { paths } from '../paths.ts';
@@ -58,8 +59,13 @@ export default function SignUp({ actionData }: Route.ComponentProps) {
     return (
       <AccountPage
         title="Check your email"
-        lead={`We sent a link to ${actionData.email}. Open it to finish your account. It works for one hour.`}
-      />
+        lead={`Look for our link at ${actionData.email}. Open it to finish your account. It works for one hour.`}
+      >
+        <NoEmail />
+        <AccountLinks>
+          <Link to={paths.signIn()}>Sign in to get a new link</Link>
+        </AccountLinks>
+      </AccountPage>
     );
   return (
     <AccountPage

@@ -11,6 +11,7 @@ import {
   AccountLinks,
   AccountPage,
 } from '../features/account/account-page.tsx';
+import { NoEmail } from '../features/account/no-email.tsx';
 import { postAuth } from '../features/account/auth.server.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/forgot-password';
@@ -43,11 +44,13 @@ export default function ForgotPassword({ actionData }: Route.ComponentProps) {
       title={actionData?.isSent ? 'Check your email' : 'New password'}
       lead={
         actionData?.isSent
-          ? `If ${actionData.email} has an account, a link is on its way. It works for one hour.`
+          ? `If ${actionData.email} has an account, look for our link there. It works for one hour.`
           : 'Enter your email, and we will send you a link.'
       }
     >
-      {actionData?.isSent ? null : (
+      {actionData?.isSent ? (
+        <NoEmail />
+      ) : (
         <AccountForm submit="Send the link" problem={actionData?.problem}>
           <EmailField
             value={actionData?.email}
