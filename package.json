@@ -7,6 +7,7 @@
     "node": ">=26"
   },
   "scripts": {
+    "dev": "pnpm --filter @shelfspace/web dev",
     "build": "pnpm -r build",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

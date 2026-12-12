@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+/* Tailwind skips node_modules, so it must be told to scan this package. */
+@source '.';

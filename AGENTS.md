@@ -72,4 +72,15 @@ Before a task in this table, read the matching file in full. Do this even if you
 
 ## Commands
 
-None yet. Add install, run, test, lint, and scan commands here when the project is scaffolded.
+Run these from the repository root. They need Node 26 and pnpm 12.
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm install` | Install packages |
+| `pnpm dev` | Run the web app with live reload |
+| `pnpm build` | Build for production |
+| `pnpm check` | Run format, lint, type, and test checks |
+| `pnpm format` | Format all files |
+| `pnpm scan` | Scan packages for known vulnerabilities |
+
+Put versions used by more than one package in the `catalog` in `pnpm-workspace.yaml`.

@@ -1,0 +1,12 @@
+{
+  "name": "@shelfspace/ui",
+  "description": "The design system and shared components",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "tailwindcss": "catalog:"
+  }
+}

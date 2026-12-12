@@ -1,0 +1,6 @@
+{
+  "name": "@shelfspace/api",
+  "description": "The Node API",
+  "private": true,
+  "type": "module"
+}
