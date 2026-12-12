@@ -1,7 +1,9 @@
 import { Switch as ArkSwitch } from '@ark-ui/react/switch';
+import type { ReactNode } from 'react';
 
 export type SwitchProps = {
-  label: string;
+  /** Text, or text with a part for screen readers only. */
+  label: ReactNode;
   description?: string;
   checked?: boolean;
   /** Lets a form keep the state. */
