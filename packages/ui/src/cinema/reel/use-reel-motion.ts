@@ -6,8 +6,10 @@ import { prefersReducedMotion } from '../../gestures/scroll-behavior.ts';
 import { modulo, wheelDistance } from './place-card.ts';
 
 /** A heavy wheel turns for a while. These are milliseconds. */
-const THROW_FADE = 650;
-const SPIN_FADE = 1100;
+const THROW_FADE = 500;
+const SPIN_FADE = 750;
+/** The last part of a turn, in cards. There, the wheel rolls into its place. */
+const LAST_PART = 0.5;
 /** Cards per second. Anything slower just settles. */
 const SLOWEST_THROW = 2;
 const FASTEST_THROW = 30;
@@ -49,23 +51,25 @@ export function useReelMotion({
   const play = (
     motion: ReturnType<typeof spring | typeof inertia>,
     onEnd: () => void,
+    isOver = (_value: number) => false,
   ) => {
     let last = 0;
     stop.current?.();
     stop.current = playFrames({
       draw: (milliseconds) => {
-        const { value, done } = motion.next(milliseconds);
+        const { value, done: hasSettled } = motion.next(milliseconds);
+        const done = hasSettled || isOver(value);
         const seconds = Math.max(milliseconds - last, 1) / 1000;
         last = milliseconds;
-        show(value, done ? 0 : (value - position.current) / seconds);
+        show(value, hasSettled ? 0 : (value - position.current) / seconds);
         return done;
       },
       onEnd,
     });
   };
 
-  /** Goes to a card by the shortest way. */
-  const goTo = (index: number) => {
+  /** Goes to a card by the shortest way. `velocity` is in cards per second. */
+  const goTo = (index: number, velocity?: number) => {
     const from = Math.round(position.current);
     const target = from + wheelDistance(index, from, count);
     setSpinning(false);
@@ -75,8 +79,10 @@ export function useReelMotion({
     play(
       spring({
         keyframes: [position.current, target],
-        stiffness: 90,
-        damping: 16,
+        // A moving wheel rolls on softly. A resting one answers at once.
+        ...(velocity === undefined
+          ? { stiffness: 90, damping: 16 }
+          : { stiffness: 36, damping: 12, velocity }),
         restDelta: 0.002,
         restSpeed: 0.01,
       }),
@@ -95,8 +101,9 @@ export function useReelMotion({
         restDelta: 0.01,
         modifyTarget: () => target,
       }),
-      // Any input stops the wheel early, so it rests on the closest card.
-      () => goTo(closest()),
+      // The winner is in front by now, so its title can show while it settles.
+      () => goTo(closest(), ((target - position.current) / fade) * 1000),
+      (value) => Math.abs(target - value) < LAST_PART,
     );
   };
 
