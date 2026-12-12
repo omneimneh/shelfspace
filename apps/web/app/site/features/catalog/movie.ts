@@ -1,4 +1,4 @@
-import { graphql, type ResultOf } from '../../api/graphql.ts';
+import { graphql, type ResultOf } from '@shelfspace/api-client/graphql';
 
 export const imageFields = graphql(`
   fragment ImageFields on Image {

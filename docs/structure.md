@@ -10,12 +10,13 @@ One repository with pnpm workspaces. The reasons are in [DECISIONS.md](../DECISI
 | `apps/web/app/admin/` | Pages and features for catalog and user management |
 | `apps/web/app/root.tsx`, `routes.ts` | The thin shell that joins both areas |
 | `apps/api/` | The GraphQL API, the database schema, and the seed. See [features/api.md](features/api.md). |
+| `packages/api-client/` | How the site and admin servers call the API, with typed queries |
 | `packages/ui/` | The design system and shared components, with its own Storybook and tests |
 
 ## Boundaries
 
 - `site` and `admin` never import from each other.
-- Both may import from `@shelfspace/ui`. That package knows nothing about the apps, data fetching, or routes.
+- Both may import from `@shelfspace/api-client` and `@shelfspace/ui`. The `ui` package knows nothing about the apps, data fetching, or routes.
 - Code needed by both areas goes into a package. Do not add a shared folder inside `apps/web`.
 - Admin URLs start with `/admin`. Hiding an admin page is not security, so the API checks every permission.
 
@@ -37,7 +38,7 @@ Components live in `packages/ui/src/<group>/<component>/`, with their story and 
 | `foundations` | Colors, type, fonts, and the icon list |
 | `controls` | Buttons, choice groups, search, and switches |
 | `overlays` | Dialogs and menus |
-| `layout` | Top bar, footer, and logo |
+| `layout` | Top bar, footer, logo, tables, and message pages |
 | `cinema` | Shelves, scenes, film strips, the range dial, and other movie parts |
 | `gestures` | Shared hooks for dragging and swiping, not components |
 
@@ -49,4 +50,4 @@ Each component has its own entry in `package.json`, such as `@shelfspace/ui/butt
 2. Move the `apps/web/app/admin/` folder to `apps/admin/app/admin/`.
 3. Export `adminRoutes` from `apps/admin/app/routes.ts`, and remove it from `apps/web/app/routes.ts`.
 
-No file inside the admin folder should need to change. If it does, the boundary has been broken.
+Only the site links in `admin/paths.ts` should need to change. If more does, the boundary has been broken.

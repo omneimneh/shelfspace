@@ -1,5 +1,5 @@
-import { graphql } from '../../api/graphql.ts';
-import { request } from '../../api/request.server.ts';
+import { graphql } from '@shelfspace/api-client/graphql';
+import { request } from '@shelfspace/api-client/request.server';
 import { type Movie, movieFields } from './movie.ts';
 
 /** The most movies that the API sends at once. */
@@ -55,7 +55,7 @@ const MovieFiltersQuery = graphql(`
 `);
 
 export async function getMovieFilters() {
-  return (await request(MovieFiltersQuery)).movieFilters;
+  return (await request(MovieFiltersQuery, {})).movieFilters;
 }
 
 export type MovieFilters = Awaited<ReturnType<typeof getMovieFilters>>;

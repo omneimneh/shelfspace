@@ -4,6 +4,9 @@ import { data } from 'react-router';
 
 const LONGEST_WAIT = 10_000;
 
+/** A refusal that the visitor can fix. Its message is safe to show. */
+export class FixableError extends Error {}
+
 function apiUrl() {
   const url = process.env.API_URL;
   if (!url) throw new Error('Set API_URL. See .env.example.');
@@ -25,12 +28,21 @@ async function call<Answer>(
   }
 }
 
-/** Asks the API a typed question. Pass the session cookie to ask as a member. */
-export function request<Result, Variables>(
+type Answer<Result> = {
+  data?: Result;
+  errors?: { message: string; extensions?: { code?: string } }[];
+};
+
+/**
+ * Asks the API a typed question. Pass the session cookie to ask as a member.
+ *
+ * Without the right permission, it throws a response with status 401 or 403.
+ * For wrong input, it throws a {@link FixableError}.
+ */
+export async function request<Result, Variables>(
   query: TadaDocumentNode<Result, Variables>,
-  ...[variables, cookie]: Variables extends Record<string, never>
-    ? [variables?: undefined, cookie?: string]
-    : [variables: Variables, cookie?: string]
+  variables: Variables,
+  cookie?: string,
 ): Promise<Result> {
   const init = {
     method: 'POST',
@@ -40,14 +52,29 @@ export function request<Result, Variables>(
     },
     body: JSON.stringify({ query: print(query), variables }),
   };
-  return call(apiUrl(), init, async (response) => {
-    const answer: { data?: Result; errors?: { message: string }[] } =
-      await response.json();
-    if (answer.errors?.length || !answer.data)
-      throw new Error(answer.errors?.[0]?.message ?? 'The answer is empty.');
-    return answer.data;
+  const answer = await call(apiUrl(), init, async (response) => {
+    const answer: Answer<Result> = await response.json();
+    const [error] = answer.errors ?? [];
+    if (!error && !answer.data) throw new Error('The answer is empty.');
+    if (error && !refusals.has(error.extensions?.code ?? ''))
+      throw new Error(error.message);
+    return answer;
   });
+  const [error] = answer.errors ?? [];
+  if (error) {
+    const status = refusals.get(error.extensions?.code ?? '');
+    if (status === 400) throw new FixableError(error.message);
+    throw data(error.message, { status: status ?? 503 });
+  }
+  return answer.data as Result;
 }
+
+/** The refusals that the API explains, and their HTTP status. */
+const refusals = new Map([
+  ['BAD_USER_INPUT', 400],
+  ['UNAUTHENTICATED', 401],
+  ['FORBIDDEN', 403],
+]);
 
 /** Calls a sign-in route of the API, next to its GraphQL endpoint. */
 export function requestAuth(path: string, init: RequestInit) {

@@ -1,5 +1,5 @@
-import { graphql, type ResultOf } from '../../api/graphql.ts';
-import { request } from '../../api/request.server.ts';
+import { graphql, type ResultOf } from '@shelfspace/api-client/graphql';
+import { request } from '@shelfspace/api-client/request.server';
 import { listAllMovies } from '../catalog/catalog.server.ts';
 import { movieFields } from '../catalog/movie.ts';
 
@@ -37,7 +37,7 @@ type FeaturedMovie = ResultOf<
 export async function getHomeData() {
   const [movies, { featuredMovies }] = await Promise.all([
     listAllMovies(),
-    request(FeaturedMoviesQuery),
+    request(FeaturedMoviesQuery, {}),
   ]);
   return { movies, featured: featuredMovies.flatMap(toHeroMovie) };
 }

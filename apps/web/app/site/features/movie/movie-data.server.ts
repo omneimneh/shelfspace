@@ -1,5 +1,5 @@
-import { graphql } from '../../api/graphql.ts';
-import { request } from '../../api/request.server.ts';
+import { graphql } from '@shelfspace/api-client/graphql';
+import { request } from '@shelfspace/api-client/request.server';
 import { movieFields } from '../catalog/movie.ts';
 import { groupOffers } from './offers.ts';
 import { describeReason } from './related.ts';

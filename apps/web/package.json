@@ -7,15 +7,14 @@
     "dev": "react-router dev",
     "build": "react-router build",
     "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "gql-tada generate output && react-router typegen && tsc",
+    "typecheck": "react-router typegen && tsc",
     "test": "vitest run"
   },
   "dependencies": {
     "@react-router/node": "catalog:",
     "@react-router/serve": "catalog:",
+    "@shelfspace/api-client": "workspace:*",
     "@shelfspace/ui": "workspace:*",
-    "gql.tada": "1.11.6",
-    "graphql": "17.1.0",
     "isbot": "5.2.5",
     "react": "catalog:",
     "react-dom": "catalog:",

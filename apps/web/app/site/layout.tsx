@@ -1,3 +1,4 @@
+import { SkipLink } from '@shelfspace/ui/skip-link';
 import { Outlet } from 'react-router';
 import type { Route } from './+types/layout';
 import { getViewer } from './features/account/viewer.server.ts';
@@ -36,12 +37,7 @@ export default function SiteLayout({ loaderData }: Route.ComponentProps) {
   const { viewer, cookieChoices, genres, decades } = loaderData;
   return (
     <CookieProvider initial={cookieChoices}>
-      <a
-        href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-accent focus:px-4 focus:py-3 focus:font-bold focus:text-background"
-      >
-        Skip to content
-      </a>
+      <SkipLink target="content" />
       <SiteHeader viewer={viewer} />
       <main id="content" tabIndex={-1} className="outline-none">
         <Outlet />

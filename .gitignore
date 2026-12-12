@@ -12,7 +12,7 @@ build/
 .react-router/
 apps/api/src/database/generated/
 apps/api/src/database/pothos-types.ts
-apps/web/app/site/api/schema-types.d.ts
+packages/api-client/src/schema-types.d.ts
 *.tsbuildinfo
 *.log
 

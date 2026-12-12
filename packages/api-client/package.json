@@ -1,0 +1,28 @@
+{
+  "name": "@shelfspace/api-client",
+  "description": "How the site and admin servers call the API",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./graphql": "./src/graphql.ts",
+    "./request.server": "./src/request.server.ts",
+    "./session-cookie": "./src/session-cookie.ts"
+  },
+  "scripts": {
+    "typecheck": "gql-tada generate output && tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "gql.tada": "1.11.6",
+    "graphql": "17.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "react-router": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react-router": "catalog:"
+  }
+}

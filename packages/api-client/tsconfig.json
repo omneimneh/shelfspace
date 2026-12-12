@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "plugins": [
+      {
+        "name": "gql.tada/ts-plugin",
+        "schema": "../../apps/api/schema.graphql",
+        "tadaOutputLocation": "./src/schema-types.d.ts"
+      }
+    ]
+  },
+  "include": ["src"]
+}

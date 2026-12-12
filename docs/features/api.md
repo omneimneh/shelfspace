@@ -10,7 +10,7 @@ The GraphQL API owns all data. Today it serves the public movie catalog and hand
 - `apps/api/src/features/catalog/`: code that every kind of work shares, such as search
 - `apps/api/src/features/movies/`: movie types and queries
 - `apps/api/schema.graphql`: the schema as text. The site checks its queries against it.
-- `apps/web/app/site/api/`: how the site calls the API
+- `packages/api-client/`: how the site and admin call the API
 
 ## How it works
 1. `CatalogItem` holds what books and movies have in common. `Movie` holds movie-only facts.

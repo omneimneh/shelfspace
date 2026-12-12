@@ -1,4 +1,5 @@
 import { DropdownMenu } from '@shelfspace/ui/dropdown-menu';
+import { User } from '@shelfspace/ui/icons';
 import { Logo } from '@shelfspace/ui/logo';
 import { SearchField } from '@shelfspace/ui/search-field';
 import { TopBar } from '@shelfspace/ui/top-bar';
@@ -35,6 +36,7 @@ export function SiteHeader({ viewer }: { viewer: Viewer | null }) {
         viewer ? (
           <DropdownMenu
             label={viewer.name}
+            icon={<User aria-hidden="true" />}
             items={[
               {
                 text: 'My lists',

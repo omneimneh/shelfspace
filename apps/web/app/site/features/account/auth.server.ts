@@ -1,5 +1,5 @@
-import { requestAuth } from '../../api/request.server.ts';
-import { readSessionCookie } from './session-cookie.server.ts';
+import { requestAuth } from '@shelfspace/api-client/request.server';
+import { readSessionCookie } from '@shelfspace/api-client/session-cookie';
 
 export type AuthResult = {
   ok: boolean;

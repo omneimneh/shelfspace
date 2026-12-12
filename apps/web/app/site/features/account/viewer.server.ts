@@ -1,8 +1,8 @@
 import { redirect } from 'react-router';
-import { graphql } from '../../api/graphql.ts';
-import { request as ask } from '../../api/request.server.ts';
+import { graphql } from '@shelfspace/api-client/graphql';
+import { request as ask } from '@shelfspace/api-client/request.server';
 import { paths } from '../../paths.ts';
-import { readSessionCookie } from './session-cookie.server.ts';
+import { readSessionCookie } from '@shelfspace/api-client/session-cookie';
 import type { Viewer } from './viewer.ts';
 
 const ViewerQuery = graphql(`
@@ -18,7 +18,7 @@ const ViewerQuery = graphql(`
 export async function getViewer(request: Request): Promise<Viewer | null> {
   const cookie = readSessionCookie(request);
   if (!cookie) return null;
-  const { viewer } = await ask(ViewerQuery, undefined, cookie);
+  const { viewer } = await ask(ViewerQuery, {}, cookie);
   return (
     viewer && {
       name: viewer.name,
