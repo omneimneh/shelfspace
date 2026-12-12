@@ -78,7 +78,7 @@ Run these from the repository root. They need Node 26 and pnpm 12.
 | --- | --- |
 | `pnpm install` | Install packages |
 | `pnpm dev` | Run the site and the API with live reload |
-| `pnpm db:start` | Start the local database in Docker |
+| `pnpm db:start` | Start the local database and image store in Docker |
 | `pnpm db:migrate` | Apply table changes, or create them with `--name` |
 | `pnpm db:seed` | Add missing movies |
 | `pnpm make-admin <email>` | Make a confirmed member an admin |

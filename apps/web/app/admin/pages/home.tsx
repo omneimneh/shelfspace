@@ -19,7 +19,7 @@ export default function AdminHome() {
   return (
     <AdminPage
       title="Admin"
-      note="The pages that your role can use are not ready yet."
+      note="Your role cannot open any page yet. Ask an admin for access."
     />
   );
 }

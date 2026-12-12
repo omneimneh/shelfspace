@@ -84,3 +84,42 @@ export function requestAuth(path: string, init: RequestInit) {
     return response;
   });
 }
+
+/** Gets an uploaded image, with its type and how long browsers may keep it. */
+export async function requestImage(name: string) {
+  const url = new URL(`/images/${encodeURIComponent(name)}`, apiUrl());
+  const { status, headers, body } = await call(url, {}, async (response) => ({
+    status: response.status,
+    headers: response.headers,
+    body: await response.arrayBuffer(),
+  }));
+  if (status === 404) return new Response(null, { status });
+  if (status !== 200) throw data(null, { status: 503 });
+  const kept = ['content-type', 'cache-control', 'x-content-type-options'];
+  return new Response(body, {
+    headers: kept.map((key): [string, string] => [key, headers.get(key) ?? '']),
+  });
+}
+
+const uploadProblems = new Map([
+  [413, 'This image is too large. Use a file of up to 2 MB.'],
+  [415, 'Use a WebP or JPEG image of up to 4096 pixels.'],
+]);
+
+/**
+ * Stores an image as a member, and returns its name.
+ * For a file that the API refuses, it throws a {@link FixableError}.
+ */
+export async function uploadImage(file: File, cookie: string) {
+  const body = await file.arrayBuffer();
+  const init = { method: 'POST', headers: { cookie }, body };
+  const url = new URL('/images', apiUrl());
+  const { status, name } = await call(url, init, async (response) => {
+    const answer: { name?: string } = response.ok ? await response.json() : {};
+    return { status: response.status, name: answer.name };
+  });
+  if (name) return name;
+  const problem = uploadProblems.get(status);
+  if (problem) throw new FixableError(problem);
+  throw data(null, { status: status === 401 || status === 403 ? status : 503 });
+}

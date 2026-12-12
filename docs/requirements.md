@@ -68,6 +68,8 @@ The answer is both: the frontend is what users see, and the backend carries secu
 - Movie pages show where to watch, by country, with data from the Streaming Availability API.
 - A 3D reel of posters helps people who cannot decide what to watch.
 - Admins can import movies, review possible duplicates, and publish or unpublish them. Imports start as drafts.
+- Admins can add a movie by hand, with a poster. It is a draft until someone publishes it.
+- The site runs at shelfspace.omneimneh.com, on the author's Cloudflare domain. Its email comes from the same subdomain.
 - Rotten Tomatoes and Metacritic scores stay hidden behind an off switch until their owners give permission.
 - The API uses GraphQL, with Yoga as its server and Pothos for its types.
 - Posters with a Creative Commons license show a short credit next to the poster. It links to the image credits page, which lists every image with its author, source, license, and changes.
@@ -82,4 +84,3 @@ The answer is both: the frontend is what users see, and the backend carries secu
 
 - Can members write public reviews, or only rate movies?
 - Privacy and terms pages need the legal owner, contact address, and governing law.
-- Which address on the Cloudflare domain sends email?

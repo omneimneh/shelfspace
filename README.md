@@ -6,9 +6,9 @@ A movie library for people who cannot pick what to watch.
 
 You need Node 26, pnpm 12, and Docker.
 
-1. Copy `.env.example` to `.env`. Pick a database password, and write it in both lines that need it. Set `AUTH_SECRET` as the file explains.
+1. Copy `.env.example` to `.env`. Pick a database password, and write it in both lines that need it. Set `AUTH_SECRET` and `IMAGE_BUCKET_KEY` as the file explains.
 2. Run `pnpm install`.
-3. Run `pnpm db:start` to start Postgres in Docker.
+3. Run `pnpm db:start` to start Postgres and an image store in Docker.
 4. Run `pnpm db:migrate`, and then `pnpm db:seed` to add the movies.
 5. Run `pnpm dev`, and open http://localhost:5173.
 

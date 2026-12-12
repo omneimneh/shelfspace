@@ -1,8 +1,8 @@
 import { graphql, type ResultOf } from '@shelfspace/api-client/graphql';
-import { FixableError } from '@shelfspace/api-client/request.server';
 import { redirect } from 'react-router';
 import { paths } from '../../paths.ts';
 import { ask } from '../viewer/ask.server.ts';
+import { explainProblems } from '../viewer/outcome.server.ts';
 import { readPermissions } from '../viewer/permissions.ts';
 
 const RolesQuery = graphql(`
@@ -48,9 +48,6 @@ const DeleteRole = graphql(`
   }
 `);
 
-/** What happened. A problem needs a change before it can be saved. */
-export type Outcome = { note?: string; problem?: string };
-
 export function createRole(request: Request) {
   return explainProblems(async () => {
     const role = readRole(await request.formData());
@@ -77,15 +74,4 @@ function readRole(form: FormData) {
     name: String(form.get('name') ?? ''),
     permissions: readPermissions(form.getAll('permission')),
   };
-}
-
-async function explainProblems(
-  run: () => Promise<Response | Outcome>,
-): Promise<Response | Outcome> {
-  try {
-    return await run();
-  } catch (error) {
-    if (error instanceof FixableError) return { problem: error.message };
-    throw error;
-  }
 }

@@ -1,6 +1,6 @@
 # API and database
 
-The GraphQL API owns all data. Today it serves the public movie catalog and handles [accounts](accounts.md).
+The GraphQL API owns all data. It serves the public movie catalog, and handles [accounts](accounts.md) and [admin](admin-movies.md).
 
 ## Code map
 - `apps/api/prisma/schema.prisma`: the tables
@@ -22,7 +22,7 @@ The GraphQL API owns all data. Today it serves the public movie catalog and hand
 ## Rules
 - New items are drafts. Public queries start from `publishedMovies`, so drafts stay hidden.
 - Critic scores are empty, and cannot be sorted by, unless `SHOW_CRITIC_SCORES=true`.
-- Limits: 100 movies per page, 32 KB per request, and a maximum query depth and complexity.
+- Limits: 100 movies per page, 32 KB per request, 2 MB per image, and a maximum query depth and complexity.
 - Only errors made with `badInput` explain themselves. All others say "Unexpected error."
 - Supabase can serve tables over its own web API. Turn on row security for each new table. A test checks it.
 - The seed adds missing movies, and never changes one that exists.
@@ -33,4 +33,4 @@ The GraphQL API owns all data. Today it serves the public movie catalog and hand
 
 ## Test
 `pnpm --filter @shelfspace/api test`
-The tests run on PGlite, a Postgres inside Node, so they need no Docker.
+The tests run on PGlite, a Postgres inside Node, so they need no Docker. Images stay in memory.

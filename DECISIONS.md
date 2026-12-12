@@ -103,6 +103,14 @@ Supabase Auth needs its own local setup, and its docs advise against cookies tha
 Roles live in our own tables, because Better Auth defines its admin roles in code.
 Passwords use Argon2id from Node instead of the library's scrypt settings, which are weaker than OWASP advises. This needs no extra package.
 
+### Images in a private bucket
+Uploaded posters live in a private Backblaze B2 bucket, because a container loses its files with each release. Only the API has a key, and the key works for this bucket only.
+Images pass through the API and the site. This costs one more step, but the bucket stays closed, and browsers can keep each image forever.
+Any store with the S3 API works. aws4fetch signs the requests, has no dependencies, and is far smaller than the AWS SDK.
+The browser makes each poster smaller before the upload, so the server needs no image library.
+
+For local work, the author proposed MinIO. Its code is under AGPL and no longer maintained, checked on 2026-12-12. Versity Gateway has an Apache 2.0 license and does the same job.
+
 ### Credits and cookies without banners
 Creative Commons licenses allow credit in any reasonable way for the medium. A short credit next to each poster links to a full credits page.
 We set only needed cookies, so EU rules do not require a banner. YouTube can track visitors, so trailers ask first and remember the answer.

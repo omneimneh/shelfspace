@@ -4,7 +4,8 @@ import { TextField } from '@shelfspace/ui/text-field';
 import type { ReactNode } from 'react';
 import { Form, useNavigation } from 'react-router';
 import { type Permission, permissionGroups } from '../viewer/permissions.ts';
-import type { Outcome, Role } from './roles.server.ts';
+import type { Outcome } from '../viewer/outcome.server.ts';
+import type { Role } from './roles.server.ts';
 
 export type RoleFormProps = {
   /** Leave it out for a new role. */

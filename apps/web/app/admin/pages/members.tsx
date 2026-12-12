@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
-import { MemberSearch } from '../features/members/member-search.tsx';
 import { MemberTable } from '../features/members/member-table.tsx';
 import {
   changeMember,
@@ -9,6 +8,7 @@ import {
 import { RoleDialog } from '../features/members/role-dialog.tsx';
 import { adminMeta } from '../features/shell/admin-meta.ts';
 import { AdminPage } from '../features/shell/admin-page.tsx';
+import { ListSearch } from '../features/shell/list-search.tsx';
 import { PageLinks } from '../features/shell/page-links.tsx';
 import type { Route } from './+types/members';
 
@@ -36,7 +36,9 @@ export default function Members({ loaderData }: Route.ComponentProps) {
       title="Members"
       note={note ?? 'A role decides what a member can do.'}
     >
-      <MemberSearch words={search} />
+      <div className="mt-7">
+        <ListSearch label="Search by name or email" words={search} />
+      </div>
       {members.length ? (
         <div className="mt-5">
           <MemberTable
