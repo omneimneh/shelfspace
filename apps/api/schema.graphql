@@ -402,6 +402,9 @@ type Query {
   movieFilters: MovieFilters!
   movies(filter: MovieFilter, limit: Int! = 24, offset: Int! = 0, sort: MovieSort): MoviePage!
   roles: [Role!]!
+
+  """Movies in a random order. The same seed always deals the same ones."""
+  shuffledMovies(limit: Int! = 24, seed: String!): [Movie!]!
   viewer: Viewer
 }
 
