@@ -105,4 +105,4 @@ The user decided these. They add to the initial requirements, and never replace 
 ### Open questions
 
 - Can members write public reviews, or only rate movies?
-- Privacy and terms pages need the legal owner, contact address, and governing law.
+- The privacy and terms texts are ready, but need the legal owner, contact details, and governing law.

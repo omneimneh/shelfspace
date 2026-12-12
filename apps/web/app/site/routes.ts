@@ -2,9 +2,6 @@ import { type RouteConfigEntry, relative } from '@react-router/dev/routes';
 
 const { index, layout, route } = relative(import.meta.dirname);
 
-const unfinished = (path: string) =>
-  route(path, './pages/unfinished.tsx', { id: `unfinished-${path}` });
-
 export const siteRoutes: RouteConfigEntry[] = [
   route('robots.txt', './pages/robots.ts'),
   route('sitemap.xml', './pages/sitemap.ts'),
@@ -24,8 +21,8 @@ export const siteRoutes: RouteConfigEntry[] = [
     route('movies', './pages/browse.tsx'),
     route('movies/:slug', './pages/movie.tsx'),
     route('reel', './pages/reel.tsx'),
-    unfinished('privacy'),
-    unfinished('terms'),
+    route('privacy', './pages/privacy.tsx'),
+    route('terms', './pages/terms.tsx'),
     route('*', './pages/not-found.tsx'),
   ]),
 ];

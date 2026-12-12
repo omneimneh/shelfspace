@@ -15,7 +15,7 @@ A 3D wheel of 24 posters at `/reel`, for people who cannot decide. They throw it
 
 ## Rules
 - The wheel is hidden from screen readers. The strip, "Previous", and "Next" do the same by keyboard.
-- The title changes when the wheel stops, so screen readers hear only the result.
+- The title changes as soon as the wheel can only stop at one movie, before the last bit of motion. So screen readers hear only the result.
 - With reduced motion, the wheel jumps to the movie, and there is no dust.
 - Phones get no blur.
 

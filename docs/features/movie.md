@@ -9,7 +9,7 @@ Shows one movie at `/movies/<slug>`, so visitors can decide whether to watch it 
 - `apps/api/src/features/movies/`: the movie's facts and related movies. See [api.md](api.md).
 
 ## How it works
-1. The top shows a film frame. Movies without one show their poster in its own light.
+1. The top shows a film frame. Movies without one show their poster in its own light, with a quiet strip of film behind it.
 2. Directors, cast, genres, and decades link to the browse page.
 3. "What to watch next" groups other movies by a reason, such as the same director or actor.
 4. Search engines get structured data for a schema.org `Movie`.

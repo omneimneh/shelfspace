@@ -8,6 +8,7 @@ import {
   sendWithResend,
 } from './email/send-email.ts';
 import { createAuth } from './features/accounts/auth.ts';
+import { keepForgettingVisitors } from './features/accounts/forget-visitors.ts';
 import { createBucketStore } from './features/images/image-store.ts';
 import { createWikidata } from './features/import/wikidata-movies.ts';
 import { createGraphQLServer } from './graphql/server.ts';
@@ -43,8 +44,11 @@ server.listen(config.port, config.host, () => {
   console.log(`API ready at http://${config.host}:${config.port}/graphql`);
 });
 
+const stopForgetting = keepForgettingVisitors(database);
+
 for (const signal of ['SIGINT', 'SIGTERM'])
   process.once(signal, () => {
+    stopForgetting();
     server.close(() => database.$disconnect());
     server.closeIdleConnections();
   });
