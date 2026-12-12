@@ -1,11 +1,14 @@
 import { type ReactNode, useEffect, useRef } from 'react';
-import { playFilm } from './play-film.ts';
+import { type Film, playFilm } from './play-film.ts';
+import { strips } from './ribbon.ts';
+
+const film: Film = { strips, hasBeam: true };
 
 /** Strips of film that drift through a projector beam, behind a page. */
 export function FilmBackdrop({ children }: { children: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    if (canvas.current) return playFilm(canvas.current);
+    if (canvas.current) return playFilm(canvas.current, film);
   }, []);
   return (
     <div className="relative isolate overflow-hidden">

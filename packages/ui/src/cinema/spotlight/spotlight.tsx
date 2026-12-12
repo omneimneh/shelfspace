@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { QuietFilm } from '../film-backdrop/quiet-film.tsx';
 
 export type SpotlightProps = {
   label: string;
@@ -28,6 +29,12 @@ export function Spotlight({
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-radial-[70%_90%_at_50%_30%] from-(--glow)/45 to-transparent mask-[linear-gradient(#000_55%,transparent)] md:bg-radial-[55%_95%_at_76%_45%]"
       />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 mask-[linear-gradient(transparent_4%,#000_26%,#000_60%,transparent_96%)]"
+      >
+        <QuietFilm />
+      </div>
       <div className="grid items-end gap-x-[6vw] gap-y-8 gutter pt-24 pb-8 md:min-h-[clamp(560px,78svh,820px)] md:grid-cols-[1fr_auto]">
         <figure className="w-fit md:order-last">
           <div className="border-b-4 border-accent px-4">

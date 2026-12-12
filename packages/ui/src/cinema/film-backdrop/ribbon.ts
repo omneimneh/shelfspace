@@ -46,6 +46,18 @@ export const strips: Strip[] = [
   },
 ];
 
+/** One long strip that sways slowly, for a page that has its own picture. */
+export const quietStrip: Strip = {
+  width: 1.9,
+  speed: 0.035,
+  at: (a, t) => [
+    18 * a - 9,
+    0.75 + 1.25 * sin(4.8 * a + 0.9 + 0.03 * t) + 0.5 * a,
+    1.1 * sin(4.6 * a - 0.9 + 0.025 * t) - 0.7,
+  ],
+  roll: (a, t) => 0.1 + 0.55 * sin(5.4 * a + 1.2 + 0.03 * t),
+};
+
 const STEPS = 260;
 /** Position, normal, and place on the film, for two edges per step. */
 export const FLOATS_PER_VERTEX = 8;

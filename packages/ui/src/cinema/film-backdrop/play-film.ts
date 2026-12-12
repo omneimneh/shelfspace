@@ -1,4 +1,9 @@
-import { drawRibbon, FLOATS_PER_VERTEX, strips, VERTICES } from './ribbon.ts';
+import {
+  drawRibbon,
+  FLOATS_PER_VERTEX,
+  type Strip,
+  VERTICES,
+} from './ribbon.ts';
 import {
   filmFragment,
   filmVertex,
@@ -13,6 +18,12 @@ const WIDEST_WITHOUT_STRETCH = 1.42;
 /** The first picture, and the only one when motion is off. */
 const OPENING = 6;
 const FLOAT_BYTES = 4;
+
+export type Film = {
+  strips: Strip[];
+  /** Draws the projector beam too. Without it, the film hangs in the dark. */
+  hasBeam: boolean;
+};
 
 type Attribute = { name: string; size: number; offset: number };
 
@@ -77,9 +88,9 @@ function prepare(
 }
 
 /** Returns a function that draws one moment, or null when the browser cannot. */
-function createFilm(canvas: HTMLCanvasElement) {
+function createFilm(canvas: HTMLCanvasElement, { strips, hasBeam }: Film) {
   const gl = canvas.getContext('webgl', {
-    alpha: false,
+    alpha: !hasBeam,
     powerPreference: 'low-power',
   });
   if (!gl?.getExtension('OES_standard_derivatives')) return null;
@@ -106,13 +117,15 @@ function createFilm(canvas: HTMLCanvasElement) {
     const isTall = shape < 1;
 
     gl.viewport(0, 0, width, height);
-    gl.clear(gl.DEPTH_BUFFER_BIT);
-    gl.disable(gl.DEPTH_TEST);
-    room.select();
-    gl.bufferData(gl.ARRAY_BUFFER, wholeScreen, gl.STATIC_DRAW);
-    room.set('ar', shape);
-    room.set('t', time);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
+    if (hasBeam) {
+      gl.disable(gl.DEPTH_TEST);
+      room.select();
+      gl.bufferData(gl.ARRAY_BUFFER, wholeScreen, gl.STATIC_DRAW);
+      room.set('ar', shape);
+      room.set('t', time);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
 
     gl.enable(gl.DEPTH_TEST);
     film.select();
@@ -129,8 +142,8 @@ function createFilm(canvas: HTMLCanvasElement) {
 }
 
 /** Runs the film until the returned function is called. */
-export function playFilm(canvas: HTMLCanvasElement) {
-  const draw = createFilm(canvas);
+export function playFilm(canvas: HTMLCanvasElement, film: Film) {
+  const draw = createFilm(canvas, film);
   if (!draw) return () => {};
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const start = performance.now();
