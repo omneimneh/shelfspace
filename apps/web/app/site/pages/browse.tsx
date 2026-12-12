@@ -1,5 +1,5 @@
 import { ShelfGrid } from '@shelfspace/ui/shelf-grid';
-import { Link, useNavigation, useSearchParams } from 'react-router';
+import { Link, useNavigation } from 'react-router';
 import { BrowseForm } from '../features/browse/browse-form.tsx';
 import {
   type BrowseResult,
@@ -8,12 +8,14 @@ import {
 import { describeSelection } from '../features/browse/describe.ts';
 import { MoreMovies } from '../features/catalog/more-movies.tsx';
 import { MovieItem } from '../features/catalog/movie-item.tsx';
+import { PreviousMovies } from '../features/catalog/previous-movies.tsx';
+import { useMoviePages } from '../features/catalog/use-movie-pages.ts';
 import { pageMeta } from '../page-meta.ts';
 import { paths } from '../paths.ts';
 import type { Route } from './+types/browse';
 
-export async function loader({ request }: Route.LoaderArgs) {
-  const result = await browseMovies(new URL(request.url).searchParams);
+export async function loader({ url }: Route.LoaderArgs) {
+  const result = await browseMovies(url);
   return { result, siteUrl: process.env.SITE_URL };
 }
 
@@ -54,10 +56,10 @@ export const meta = ({ loaderData }: Route.MetaArgs) => {
 
 export default function Browse({ loaderData }: Route.ComponentProps) {
   const { result } = loaderData;
-  const { movies, count, nextPage, words } = result;
-  const [query] = useSearchParams();
+  const { count, lastPage, words } = result;
+  const shown = useMoviePages(result);
   const next = useNavigation().location;
-  // More movies join the end, so only a new selection dims the shelf.
+  // More movies join the shelf, so only a new selection dims the shelf.
   const busy =
     next?.pathname === paths.movies &&
     !new URLSearchParams(next.search).has('page');
@@ -65,9 +67,6 @@ export default function Browse({ loaderData }: Route.ComponentProps) {
   const country = result.country.picked?.name;
   const heading = describeSelection({ ...filters, country, words });
   const isFiltered = isNarrowed(result) || Object.values(filters).some(Boolean);
-
-  const more = new URLSearchParams(query);
-  if (nextPage) more.set('page', String(nextPage));
 
   return (
     <>
@@ -88,24 +87,19 @@ export default function Browse({ loaderData }: Route.ComponentProps) {
         ) : null}
       </div>
       {count > 0 ? (
-        <ShelfGrid label={heading} busy={busy}>
-          {movies.map((movie) => (
-            <MovieItem key={movie.slug} movie={movie} />
-          ))}
-        </ShelfGrid>
+        <PreviousMovies shown={shown}>
+          <ShelfGrid label={heading} busy={busy}>
+            {shown.movies.map((movie) => (
+              <MovieItem key={movie.slug} movie={movie} />
+            ))}
+          </ShelfGrid>
+        </PreviousMovies>
       ) : (
         <p className="gutter py-20 text-xl">
           This shelf is empty. Try fewer filters or other words.
         </p>
       )}
-      {nextPage ? (
-        <MoreMovies
-          to={`?${more}`}
-          nextPage={nextPage}
-          shown={movies.length}
-          count={count}
-        />
-      ) : null}
+      <MoreMovies shown={shown} lastPage={lastPage} count={count} />
       <p className="gutter pt-8 text-[15px] text-muted">
         Sample data. Real streaming services will follow.
       </p>

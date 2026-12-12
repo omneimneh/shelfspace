@@ -27,10 +27,12 @@ export async function getViewer(request: Request): Promise<Viewer | null> {
   );
 }
 
-/** Sends guests to sign in, and back here afterwards. */
-export async function requireViewer(request: Request) {
+/** Sends guests to sign in, and back to this address afterwards. */
+export async function requireViewer(
+  request: Request,
+  { pathname, search }: URL,
+) {
   const viewer = await getViewer(request);
   if (viewer) return viewer;
-  const { pathname, search } = new URL(request.url);
   throw redirect(paths.signIn(pathname + search));
 }

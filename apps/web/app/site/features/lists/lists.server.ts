@@ -5,7 +5,7 @@ import {
 } from '@shelfspace/api-client/request.server';
 import { readSessionCookie } from '@shelfspace/api-client/session-cookie';
 import { data } from 'react-router';
-import { offsetsUpTo, readPage } from '../catalog/pages.ts';
+import { loadPage } from '../catalog/pages.ts';
 import { movieFields } from '../catalog/movie.ts';
 import { type ListedMovies, type ListName, toListName } from './list-name.ts';
 
@@ -58,21 +58,14 @@ const ListQuery = graphql(
   [movieFields],
 );
 
-export async function getList(request: Request, name: ListName) {
+export async function getList(request: Request, url: URL, name: ListName) {
   const cookie = readSessionCookie(request);
-  const page = readPage(new URL(request.url).searchParams);
-  const parts = await Promise.all(
-    offsetsUpTo(page).map(async (part) => {
-      const { viewer } = await ask(ListQuery, { name, ...part }, cookie);
-      if (!viewer) throw data(null, { status: 401 });
-      return viewer.list;
-    }),
-  );
-  const movies = parts.flatMap(({ entries }) =>
-    entries.map(({ movie }) => movie),
-  );
-  const count = parts[0]?.totalCount ?? 0;
-  return { movies, count, nextPage: movies.length < count ? page + 1 : null };
+  return loadPage(url, async (part) => {
+    const { viewer } = await ask(ListQuery, { name, ...part }, cookie);
+    if (!viewer) throw data(null, { status: 401 });
+    const { entries, totalCount } = viewer.list;
+    return { movies: entries.map(({ movie }) => movie), count: totalCount };
+  });
 }
 
 const SetListMutation = graphql(`
@@ -82,8 +75,10 @@ const SetListMutation = graphql(`
 `);
 
 /** Returns what went wrong, or null. */
-export async function setList(request: Request): Promise<string | null> {
-  const form = await request.formData();
+export async function setList(
+  request: Request,
+  form: FormData,
+): Promise<string | null> {
   const slug = form.get('slug');
   if (typeof slug !== 'string' || !slug || slug.length > LONGEST_SLUG)
     throw data(null, { status: 400 });

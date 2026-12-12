@@ -1,8 +1,8 @@
 import { graphql } from '@shelfspace/api-client/graphql';
-import { request } from '@shelfspace/api-client/request.server';
+import { request as ask } from '@shelfspace/api-client/request.server';
 import { getMovieFilters } from '../catalog/catalog.server.ts';
 import { movieFields } from '../catalog/movie.ts';
-import { offsetsUpTo } from '../catalog/pages.ts';
+import { loadPage } from '../catalog/pages.ts';
 import { readSelection } from './selection.ts';
 
 const BrowseQuery = graphql(
@@ -24,8 +24,8 @@ const BrowseQuery = graphql(
   [movieFields],
 );
 
-export async function browseMovies(query: URLSearchParams) {
-  const { page, ...selection } = readSelection(query, await getMovieFilters());
+export async function browseMovies(url: URL) {
+  const selection = readSelection(url.searchParams, await getMovieFilters());
   const { genre, decade, service, words, sort } = selection;
   const { country, length, access, hasTrailer } = selection;
   const filter = {
@@ -39,20 +39,14 @@ export async function browseMovies(query: URLSearchParams) {
     hasTrailer: hasTrailer || null,
     search: words || null,
   };
-  const pages = await Promise.all(
-    offsetsUpTo(page).map(async (part) => {
-      const { movies } = await request(BrowseQuery, { filter, sort, ...part });
-      return movies;
-    }),
-  );
-  const movies = pages.flatMap((part) => part.movies);
-  const count = pages[0]?.totalCount ?? 0;
+  const page = await loadPage(url, async (part) => {
+    const { movies } = await ask(BrowseQuery, { filter, sort, ...part });
+    return { movies: movies.movies, count: movies.totalCount };
+  });
   return {
     ...selection,
     sort: sort.toLowerCase(),
-    movies,
-    count,
-    nextPage: movies.length < count ? page + 1 : null,
+    ...page,
   };
 }
 

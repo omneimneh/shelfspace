@@ -34,6 +34,7 @@
     "./table": "./src/layout/table/table.tsx",
     "./text-area": "./src/controls/text-area/text-area.tsx",
     "./text-field": "./src/controls/text-field/text-field.tsx",
+    "./ticket-card": "./src/cinema/ticket-card/ticket-card.tsx",
     "./ticket-panel": "./src/cinema/ticket-panel/ticket-panel.tsx",
     "./top-bar": "./src/layout/top-bar/top-bar.tsx"
   },

@@ -24,9 +24,14 @@ export async function ask<Result, Variables>(
 }
 
 export function toSignIn(request: Request) {
-  const { pathname, search } = new URL(request.url);
+  const { pathname, searchParams } = new URL(request.url);
+  // React Router adds these when it loads a page without leaving the last one.
+  const page = pathname.replace(/\.data$/, '');
+  searchParams.delete('_routes');
   // A form sends its own address, which is the page that shows it.
-  return redirect(paths.signIn(pathname + search));
+  return redirect(
+    paths.signIn(`${page}${searchParams.size ? '?' : ''}${searchParams}`),
+  );
 }
 
 /** Reads the status of an error that `data()` made. */

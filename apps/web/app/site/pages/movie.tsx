@@ -1,4 +1,5 @@
 import { data, isRouteErrorResponse } from 'react-router';
+import { getListChoices } from '../features/lists/custom-lists.server.ts';
 import { getListedMovies } from '../features/lists/lists.server.ts';
 import { MovieCast } from '../features/movie/movie-cast.tsx';
 import { getMovieData } from '../features/movie/movie-data.server.ts';
@@ -14,12 +15,13 @@ import { paths } from '../paths.ts';
 import type { Route } from './+types/movie';
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  const [movieData, listed] = await Promise.all([
+  const [movieData, listed, choices] = await Promise.all([
     getMovieData(params.slug),
     getListedMovies(request, [params.slug]),
+    getListChoices(request, params.slug),
   ]);
   if (!movieData) throw data(null, { status: 404 });
-  return { movieData, listed, siteUrl: process.env.SITE_URL };
+  return { movieData, listed, choices, siteUrl: process.env.SITE_URL };
 }
 
 export const meta = ({ loaderData }: Route.MetaArgs) => {
@@ -44,12 +46,12 @@ export const meta = ({ loaderData }: Route.MetaArgs) => {
 };
 
 export default function MoviePage({ loaderData }: Route.ComponentProps) {
-  const { movieData, listed } = loaderData;
+  const { movieData, listed, choices } = loaderData;
   const { movie, related, availability } = movieData;
   return (
     // A new movie starts fresh, with no choices left from the last one.
     <article key={movie.slug}>
-      <MovieHero data={movieData} listed={listed} />
+      <MovieHero data={movieData} listed={listed} choices={choices} />
       <div className="grid items-start gap-x-[4vw] gap-y-11 gutter pt-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <MovieFacts data={movieData} />
         <MovieRatings data={movieData} />

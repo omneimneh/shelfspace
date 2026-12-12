@@ -40,8 +40,8 @@ test('sends the fine filters to the API', async () => {
   vi.resetModules();
   const { browseMovies: browse } = await import('./browse.server.ts');
   await browse(
-    new URLSearchParams(
-      'country=south-korea&length=short&access=rent-or-buy&trailer=yes',
+    new URL(
+      'https://example.com/movies?country=south-korea&length=short&access=rent-or-buy&trailer=yes',
     ),
   );
   expect(calls.at(-1)?.variables.filter).toMatchObject({
@@ -54,20 +54,18 @@ test('sends the fine filters to the API', async () => {
 });
 
 test('ignores empty and unknown choices', () => {
-  const selection = read('genre=nope&decade=&sort=critics&page=-3');
+  const selection = read('genre=nope&decade=&sort=critics');
   expect(selection.genre.picked).toBeUndefined();
   expect(selection.decade.picked).toBeUndefined();
   expect(selection.sort).toBe('NEWEST');
-  expect(selection.page).toBe(1);
 });
 
-test('limits long searches and large page numbers', () => {
-  const { words, page } = read(`q=${'a'.repeat(500)}&page=999999`);
+test('limits long searches', () => {
+  const { words } = read(`q=${'a'.repeat(500)}`);
   expect(words).toHaveLength(100);
-  expect(page).toBe(40);
 });
 
-test('loads every page up to the current one', async () => {
+test('loads only the page that was asked for', async () => {
   const calls = stubApi({
     MovieFilters: () => ({ movieFilters: filters }),
     Browse: ({ offset, limit }) => ({
@@ -80,15 +78,15 @@ test('loads every page up to the current one', async () => {
     }),
   });
   const result = await browseMovies(
-    new URLSearchParams('genre=film-noir&page=2'),
+    new URL('https://example.com/movies?genre=film-noir&page=2'),
   );
-  expect(new Set(result.movies.map(({ slug }) => slug)).size).toBe(48);
-  expect(result.nextPage).toBe(3);
+  expect(new Set(result.movies.map(({ slug }) => slug)).size).toBe(24);
+  expect(result.lastPage).toBe(3);
   expect(calls.filter(({ name }) => name === 'Browse')).toMatchObject([
     {
       variables: {
-        offset: 0,
-        limit: 48,
+        offset: 24,
+        limit: 24,
         filter: { genre: 'film-noir', decade: null },
       },
     },
@@ -98,7 +96,9 @@ test('loads every page up to the current one', async () => {
 test('answers with status 503 when the API is down', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   stubApi({});
-  await expect(browseMovies(new URLSearchParams())).rejects.toMatchObject({
+  await expect(
+    browseMovies(new URL('https://example.com/movies')),
+  ).rejects.toMatchObject({
     init: { status: 503 },
   });
 });

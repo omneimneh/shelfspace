@@ -39,6 +39,73 @@ test('joins, confirms the email, and keeps a watchlist', async ({
   await expect(page.getByRole('link', { name: 'Charade' })).toBeVisible();
 });
 
+test('makes a list, fills it, and deletes it', async ({ page }) => {
+  await signIn(page, 'mia@example.com');
+  await page.goto('/movies/charade');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', { name: 'Add to a list' }).click();
+  await page.getByLabel('New list').fill('Rainy Sundays');
+  await page.getByRole('button', { name: 'Create' }).click();
+  await expect(page.getByLabel('Rainy Sundays')).toBeChecked();
+  await page.getByRole('button', { name: 'Close' }).click();
+
+  await page.goto('/lists');
+  await page.getByRole('link', { name: /Rainy Sundays/ }).click();
+  await expect(page.getByRole('link', { name: 'Charade' })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await page
+    .getByRole('button', { name: 'Remove Charade from Rainy Sundays' })
+    .click();
+  await expect(page.getByText('This list is empty.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Rename' }).click();
+  await page.getByRole('textbox', { name: 'Name' }).fill('Sunny Mondays');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Sunny Mondays',
+  );
+  await page.getByRole('button', { name: 'Delete list' }).click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Watchlist');
+  await expect(page.getByText('Sunny Mondays')).toHaveCount(0);
+});
+
+test('removes a movie from a long list that is open at page 2', async ({
+  page,
+}) => {
+  await signIn(page, 'mia@example.com');
+  await page.goto('/movies');
+  const links = page
+    .getByRole('list', { name: 'All movies' })
+    .locator('a[href^="/movies/"]');
+  await page.getByRole('link', { name: 'Show more movies' }).click();
+  await expect(links).toHaveCount(36);
+  const addresses = await links.evaluateAll((all) =>
+    all.map((link) => link.getAttribute('href') ?? ''),
+  );
+  for (const address of addresses.slice(0, 30))
+    await page.request.post('/lists', {
+      form: { slug: address.replace('/movies/', ''), list: 'WATCHED' },
+      headers: { origin: new URL(page.url()).origin },
+    });
+
+  await page.goto('/lists?show=watched&page=2');
+  const tickets = page
+    .getByRole('list', { name: 'Watched' })
+    .locator(':scope > li');
+  await expect(tickets).toHaveCount(6);
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('link', { name: 'Show previous movies' }).click();
+  await expect(tickets).toHaveCount(30);
+  await tickets
+    .nth(2)
+    .getByRole('button', { name: /^Remove/ })
+    .click();
+  await expect(tickets).toHaveCount(29);
+  const summary = page.getByText('29 movies', { exact: true });
+  await expect(summary).toBeFocused();
+});
+
 test('cannot open admin', async ({ page }) => {
   await signIn(page, 'mia@example.com');
   await expect(page.getByRole('link', { name: 'Admin' })).toHaveCount(0);

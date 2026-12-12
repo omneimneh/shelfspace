@@ -19,27 +19,28 @@ datasource db {
 
 /// What every kind of work has in common. Movie-only facts live in Movie.
 model CatalogItem {
-  id         String        @id @default(uuid(7)) @db.Uuid
-  kind       ItemKind
-  slug       String
-  title      String
-  year       Int
-  overview   String
-  status     PublishStatus @default(DRAFT)
+  id           String            @id @default(uuid(7)) @db.Uuid
+  kind         ItemKind
+  slug         String
+  title        String
+  year         Int
+  overview     String
+  status       PublishStatus     @default(DRAFT)
   /// A color from the cover. It only appears as light.
-  glow       String
+  glow         String
   /// The title, makers, and cast in plain lowercase words. See search-text.ts.
-  searchText String
-  genreId    String        @db.Uuid
-  genre      Genre         @relation(fields: [genreId], references: [id])
+  searchText   String
+  genreId      String            @db.Uuid
+  genre        Genre             @relation(fields: [genreId], references: [id])
   /// A draft can wait for its cover.
-  coverId    String?       @unique @db.Uuid
-  cover      Image?        @relation("cover", fields: [coverId], references: [id])
-  credits    Credit[]
-  movie      Movie?
-  listed     ListEntry[]
-  createdAt  DateTime      @default(now()) @db.Timestamptz
-  updatedAt  DateTime      @updatedAt @db.Timestamptz
+  coverId      String?           @unique @db.Uuid
+  cover        Image?            @relation("cover", fields: [coverId], references: [id])
+  credits      Credit[]
+  movie        Movie?
+  listed       ListEntry[]
+  customListed CustomListEntry[]
+  createdAt    DateTime          @default(now()) @db.Timestamptz
+  updatedAt    DateTime          @updatedAt @db.Timestamptz
 
   @@unique([kind, slug])
   @@index([kind, status, year])
@@ -163,20 +164,21 @@ model Feature {
 
 /// A member. Better Auth owns the first fields, and we own the role and the suspension.
 model User {
-  id            String    @id @default(uuid(7)) @db.Uuid
+  id            String       @id @default(uuid(7)) @db.Uuid
   name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
+  email         String       @unique
+  emailVerified Boolean      @default(false)
   image         String?
-  createdAt     DateTime  @default(now()) @db.Timestamptz
-  updatedAt     DateTime  @updatedAt @db.Timestamptz
+  createdAt     DateTime     @default(now()) @db.Timestamptz
+  updatedAt     DateTime     @updatedAt @db.Timestamptz
   /// New users get the Member role. See default-roles.ts.
-  roleId        String    @default(dbgenerated("'00000000-0000-7000-8000-000000000001'::uuid")) @db.Uuid
-  role          Role      @relation(fields: [roleId], references: [id])
-  suspendedAt   DateTime? @db.Timestamptz
+  roleId        String       @default(dbgenerated("'00000000-0000-7000-8000-000000000001'::uuid")) @db.Uuid
+  role          Role         @relation(fields: [roleId], references: [id])
+  suspendedAt   DateTime?    @db.Timestamptz
   sessions      Session[]
   accounts      Account[]
   listed        ListEntry[]
+  customLists   CustomList[]
 
   @@index([roleId])
 }
@@ -192,6 +194,30 @@ model ListEntry {
 
   @@id([userId, itemId])
   @@index([userId, list, addedAt])
+  @@index([itemId])
+}
+
+/// A list that a member made, next to the Watchlist and Watched.
+model CustomList {
+  id        String            @id @default(uuid(7)) @db.Uuid
+  userId    String            @db.Uuid
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  createdAt DateTime          @default(now()) @db.Timestamptz
+  entries   CustomListEntry[]
+
+  @@unique([userId, name])
+}
+
+model CustomListEntry {
+  listId  String      @db.Uuid
+  list    CustomList  @relation(fields: [listId], references: [id], onDelete: Cascade)
+  itemId  String      @db.Uuid
+  item    CatalogItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  addedAt DateTime    @default(now()) @db.Timestamptz
+
+  @@id([listId, itemId])
+  @@index([listId, addedAt])
   @@index([itemId])
 }
 

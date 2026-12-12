@@ -71,6 +71,16 @@ type CastMember {
   role: String
 }
 
+"""A list that the member made. Only they can see it."""
+type CustomList {
+  id: ID!
+  movieCount: Int!
+
+  """The newest entry comes first."""
+  movies(limit: Int! = 24, offset: Int! = 0): [Movie!]!
+  name: String!
+}
+
 """How the movie looks when it opens the home page."""
 type Feature {
   focus: String!
@@ -308,10 +318,19 @@ type Mutation {
   Fills in what a movie misses with facts from Wikidata. It never changes a fact.
   """
   completeMovie(id: ID!, wikidataId: String!): AdminMovie!
+  createCustomList(
+    name: String!
+
+    """The first movie on the list."""
+    slug: String
+  ): CustomList!
 
   """Adds a draft."""
   createMovie(movie: MovieInput!): AdminMovie!
   createRole(role: RoleInput!): Role!
+
+  """The movies on it stay on other lists. Returns its id."""
+  deleteCustomList(id: ID!): ID!
 
   """Deletes the movie and its images for good."""
   deleteMovie(id: ID!): ID!
@@ -325,6 +344,10 @@ type Mutation {
 
   """Publishes every draft without gaps. Returns how many."""
   publishReadyMovies: Int!
+
+  """Adds a movie, or takes it off. Returns whether it is on now."""
+  putOnCustomList(id: ID!, isOn: Boolean!, slug: String!): Boolean!
+  renameCustomList(id: ID!, name: String!): CustomList!
   restoreMember(memberId: ID!): Member!
 
   """
@@ -489,6 +512,14 @@ type Scores {
 
 """The member who is signed in."""
 type Viewer {
+  customList(id: ID!): CustomList
+
+  """In the order of their names."""
+  customLists: [CustomList!]!
+
+  """The ids of the lists that hold this movie."""
+  customListsWith(slug: String!): [ID!]!
+
   """The newest entry comes first."""
   list(limit: Int! = 24, name: List!, offset: Int! = 0): ListPage!
 

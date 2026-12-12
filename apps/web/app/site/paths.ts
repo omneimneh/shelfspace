@@ -37,11 +37,7 @@ export const paths = {
   signUp: '/sign-up',
   signOut: '/sign-out',
   forgotPassword: '/forgot-password',
-  list: (isWatched: boolean, page: number) =>
-    `/lists?${new URLSearchParams({
-      ...(isWatched ? { show: 'watched' } : {}),
-      page: String(page),
-    })}`,
+  customList: (id: string) => `/lists?${new URLSearchParams({ show: id })}`,
   credit: (slug: string) => `/credits#${slug}`,
 };
 

@@ -6,9 +6,9 @@ import { requireViewer } from '../accounts/access.ts';
 import { ViewerType } from '../accounts/viewer-query.ts';
 import { publishedMovies } from '../catalog/published.ts';
 import { Movie } from '../movies/movie-type.ts';
+import { toPage } from './list-page.ts';
 
-const LARGEST_PAGE = 100;
-const LAST_OFFSET = 10_000;
+const MOST_SLUGS = 100;
 
 const ListType = builder.enumType(List, { name: 'List' });
 
@@ -59,22 +59,18 @@ builder.objectFields(ViewerType, (t) => ({
       offset: t.arg.int({ required: true, defaultValue: 0 }),
     },
     complexity: ({ limit }) => ({ field: 1, multiplier: Math.max(1, limit) }),
-    resolve: ({ id }, { name, limit, offset }) => {
-      if (limit < 1 || limit > LARGEST_PAGE)
-        throw badInput(`limit must be from 1 to ${LARGEST_PAGE}.`);
-      if (offset < 0 || offset > LAST_OFFSET)
-        throw badInput(`offset must be from 0 to ${LAST_OFFSET}.`);
-      const where = { userId: id, list: name, item: publishedMovies };
-      return { where, skip: offset, take: limit };
-    },
+    resolve: ({ id }, { name, ...page }) => ({
+      where: { userId: id, list: name, item: publishedMovies },
+      ...toPage(page),
+    }),
   }),
   listed: t.prismaField({
     type: [ListedMovie],
     description: 'Which of these movies are on a list. It leaves out the rest.',
     args: { slugs: t.arg.stringList({ required: true }) },
     resolve: (query, { id }, { slugs }, { database }) => {
-      if (slugs.length > LARGEST_PAGE)
-        throw badInput(`slugs can have up to ${LARGEST_PAGE} movies.`);
+      if (slugs.length > MOST_SLUGS)
+        throw badInput(`slugs can have up to ${MOST_SLUGS} movies.`);
       return database.listEntry.findMany({
         ...query,
         where: {

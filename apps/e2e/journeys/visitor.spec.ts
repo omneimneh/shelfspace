@@ -18,6 +18,60 @@ test('loads more movies while scrolling', async ({ page }) => {
     page.getByRole('list', { name: 'All movies' }).locator('li'),
   ).toHaveCount(36);
   await expect(page).toHaveURL(/page=2/);
+  await expect(page.getByText('Showing 36 of 36 movies')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /^Show more/ })).toHaveCount(0);
+});
+
+test('opens a later page alone, and adds the page before it in place', async ({
+  page,
+}) => {
+  await page.goto('/movies?sort=title&page=2');
+  const movies = page
+    .getByRole('list', { name: 'All movies' })
+    .locator(':scope > li');
+  await expect(movies).toHaveCount(12);
+  await expect(page.getByText('Showing movies 25 to 36 of 36')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+
+  const first = movies.first();
+  const title = await first.getByRole('link').first().textContent();
+  const kept = movies.filter({ hasText: title ?? '' });
+  const before = await kept.boundingBox();
+  await page.getByRole('link', { name: 'Show previous movies' }).click();
+  await expect(movies).toHaveCount(36);
+  const after = await kept.boundingBox();
+  expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThan(3);
+  expect(Math.abs((after?.x ?? 0) - (before?.x ?? 0))).toBeLessThan(3);
+  await expect(page).toHaveURL(/page=1/);
+
+  // A new list leaves nothing from the old one.
+  await page
+    .getByRole('link', { name: 'Thriller', exact: true })
+    .last()
+    .click();
+  await expect(page).toHaveURL('/movies?genre=thriller');
+  const list = page.getByRole('list', { name: /Thriller/ });
+  await expect(list).toBeVisible();
+  expect(await list.locator(':scope > li').count()).toBeLessThan(24);
+});
+
+test('a page that is too high opens the last one', async ({ page }) => {
+  await page.goto('/movies?page=999');
+  await expect(page).toHaveURL(/page=2/);
+  await expect(page.getByText('Showing movies 25 to 36 of 36')).toBeVisible();
+});
+
+test('the next and previous pages open without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/movies');
+  await page.getByRole('link', { name: 'Show more movies' }).click();
+  await expect(page).toHaveURL(/page=2/);
+  await page.getByRole('link', { name: 'Show previous movies' }).click();
+  await expect(page).toHaveURL(/page=1/);
+  await context.close();
 });
 
 test('turns the reel by keyboard and opens the movie', async ({ page }) => {

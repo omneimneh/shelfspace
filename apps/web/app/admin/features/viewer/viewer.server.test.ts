@@ -12,8 +12,10 @@ const answer = (body: object) =>
     'fetch',
     vi.fn(async () => Response.json(body)),
   );
-const visit = (cookie = 'better-auth.session_token=abc') =>
-  new Request('http://site.test/admin/members?q=ada', { headers: { cookie } });
+const visit = (
+  cookie = 'better-auth.session_token=abc',
+  address = '/admin/members?q=ada',
+) => new Request(`http://site.test${address}`, { headers: { cookie } });
 
 async function expectSignIn(promise: Promise<unknown>) {
   const response = await promise.catch((error: unknown) => error);
@@ -28,6 +30,11 @@ test('guests go to sign in, without a call to the API', async () => {
   answer({});
   await expectSignIn(requireViewer(visit('theme=dark')));
   expect(fetch).not.toHaveBeenCalled();
+});
+
+test('a link inside the app also leads back to the page', async () => {
+  const address = '/admin/members.data?q=ada&_routes=admin%2Flayout';
+  await expectSignIn(requireViewer(visit('theme=dark', address)));
 });
 
 test('people with an old session go to sign in', async () => {

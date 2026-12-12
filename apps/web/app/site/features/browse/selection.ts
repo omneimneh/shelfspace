@@ -1,5 +1,4 @@
 import type { MovieFilters } from '../catalog/catalog.server.ts';
-import { readPage } from '../catalog/pages.ts';
 import { accesses, lengths } from './extra-filters.ts';
 
 const LONGEST_SEARCH = 100;
@@ -40,7 +39,6 @@ export function readSelection(query: URLSearchParams, filters: MovieFilters) {
       value: name.toLowerCase(),
       text: sortNames[name],
     })),
-    page: readPage(query),
   };
 }
 

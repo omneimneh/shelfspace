@@ -6,12 +6,19 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { paths } from '../../paths.ts';
 import { formatRuntime } from '../catalog/runtime.ts';
+import { AddToLists } from '../lists/add-to-lists.tsx';
+import type { ListChoice } from '../lists/custom-lists.server.ts';
 import { ListButtons } from '../lists/list-buttons.tsx';
 import type { ListedMovies } from '../lists/list-name.ts';
 import { TrailerDialog } from '../trailers/trailer-dialog.tsx';
 import type { MovieData } from './movie-data.server.ts';
 
-type MovieHeroProps = { data: MovieData; listed: ListedMovies };
+type MovieHeroProps = {
+  data: MovieData;
+  listed: ListedMovies;
+  /** The lists that the member made. */
+  choices: ListChoice[];
+};
 
 /** Shows a film frame, or the poster when we have no frame. */
 export function MovieHero(props: MovieHeroProps) {
@@ -50,7 +57,7 @@ export function MovieHero(props: MovieHeroProps) {
   );
 }
 
-function HeroText({ data: { movie, hook }, listed }: MovieHeroProps) {
+function HeroText({ data: { movie, hook }, listed, choices }: MovieHeroProps) {
   const [playing, setPlaying] = useState(false);
   const { trailerId, minutes } = movie;
   return (
@@ -76,6 +83,7 @@ function HeroText({ data: { movie, hook }, listed }: MovieHeroProps) {
           </Button>
         ) : null}
         <ListButtons slug={movie.slug} listed={listed} />
+        <AddToLists slug={movie.slug} lists={choices} isGuest={!listed} />
       </div>
       {trailerId ? (
         <TrailerDialog

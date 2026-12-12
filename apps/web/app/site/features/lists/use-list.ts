@@ -10,6 +10,7 @@ export function useList(saved: ListName | null) {
     Form,
     form: { method: 'post', action: paths.lists } as const,
     list: formData ? toListName(formData.get('list')) : saved,
+    isSaved: data?.problem === null,
     problem: formData ? null : data?.problem,
   };
 }
