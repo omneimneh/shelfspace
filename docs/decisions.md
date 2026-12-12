@@ -66,7 +66,7 @@ The trade-off is that a change to a shared component can affect both areas, so e
 | Formatting | Prettier | It is the common standard and sorts Tailwind classes. |
 | Linting | Biome | typescript-eslint does not support TypeScript 7 yet, checked on 2026-12-12. |
 | Styling | Tailwind 4 | Design system colors become shared tokens. |
-| Tests | Vitest and Playwright | Fast unit tests, and real browser tests for full flows. |
+| Tests | Vitest and Playwright | Fast unit tests, and real browser tests for full flows. The flows run on an in-memory API, so they need no Docker. |
 | Component preview | Storybook | It shows and tests each component without running the app. |
 | Icons | Lucide | ISC license, a consistent line style, and one file per icon keeps bundles small. |
 

@@ -31,12 +31,13 @@ This needs only Docker and the `.env` file from step 1. It builds the app as pro
 
 ## Check it
 
-The tests do not need Docker.
+The tests do not need Docker. Before the first one, run `pnpm --filter @shelfspace/ui exec playwright install chromium`.
 
 | Command | What it checks |
 | --- | --- |
 | `pnpm check` | Format, lint, types, and all tests |
 | `pnpm test` | Unit, API, and component tests |
+| `pnpm journeys` | Visits the built site as a visitor, member, and admin |
 | `pnpm scan` | Known vulnerabilities in packages |
 | `pnpm storybook` | Shows each UI component at port 6006 |
 

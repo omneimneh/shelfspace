@@ -86,6 +86,7 @@ Run these from the repository root. They need Node 26 and pnpm 12.
 | `pnpm storybook` | Show the design system at port 6006 |
 | `pnpm build` | Build for production |
 | `pnpm check` | Run format, lint, type, and test checks |
+| `pnpm journeys` | Build the site, and test full journeys in a browser |
 | `pnpm format` | Format all files |
 | `pnpm scan` | Scan packages for known vulnerabilities |
 

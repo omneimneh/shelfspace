@@ -27,7 +27,7 @@ type Result = {
 };
 
 /** Runs the whole API on a real Postgres inside this process, without Docker. */
-export async function startTestApi() {
+export async function startTestApi(siteUrl = SITE) {
   const postgres = await PGlite.create();
   const folders = (await readdir(migrations, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory())
@@ -56,7 +56,7 @@ export async function startTestApi() {
     database,
     sendEmail: (email) => emails.push(email),
     secret: 'only-for-tests-and-not-a-secret-at-all',
-    siteUrl: SITE,
+    siteUrl,
   });
   const images = createMemoryStore();
   function createServer(showCriticScores = false) {
@@ -99,6 +99,8 @@ export async function startTestApi() {
   }
 
   return {
+    siteUrl,
+    server: createServer(),
     database,
     auth,
     images,

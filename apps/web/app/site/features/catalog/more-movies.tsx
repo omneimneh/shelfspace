@@ -27,7 +27,8 @@ export function MoreMovies({ to, nextPage, shown, count }: MoreMoviesProps) {
         if (entry?.isIntersecting)
           navigate(to, { replace: true, preventScrollReset: true });
       },
-      { rootMargin: '0px 0px 600px' },
+      // The large top margin also catches a jump straight to the footer.
+      { rootMargin: '100000px 0px 600px' },
     );
     observer.observe(area.current);
     return () => observer.disconnect();
