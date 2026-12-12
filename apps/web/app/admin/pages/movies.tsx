@@ -3,6 +3,7 @@ import { ChoiceGroup } from '@shelfspace/ui/choice-group';
 import { Plus } from '@shelfspace/ui/icons';
 import { Link, useFetcher, useSearchParams } from 'react-router';
 import { DraftShelf } from '../features/movies/draft-shelf.tsx';
+import { FilterRow } from '../features/movies/filter-row.tsx';
 import { MovieTable } from '../features/movies/movie-table.tsx';
 import { changeMovies, loadMovies } from '../features/movies/movies.server.ts';
 import { statuses } from '../features/movies/statuses.ts';
@@ -24,7 +25,7 @@ const HELP =
 
 export default function Movies({ loaderData }: Route.ComponentProps) {
   const { search, statusName, page, pageCount, readyCount } = loaderData;
-  const { movies, drafts, permissions } = loaderData;
+  const { movies, drafts, permissions, filters, count } = loaderData;
   const change = useFetcher<typeof action>();
   const [, setQuery] = useSearchParams();
   const canPublish = permissions.includes('PUBLISH_MOVIES');
@@ -83,12 +84,14 @@ export default function Movies({ loaderData }: Route.ComponentProps) {
             value={[statusName]}
             onChange={([name = 'All']) => pickStatus(name)}
           />
-          <ListSearch
-            label="Search titles and people"
-            words={search}
-            keep={{ status: statusName }}
-          />
+          <ListSearch label="Search titles and people" words={search} />
         </div>
+        <div className="mt-3">
+          <FilterRow {...filters} />
+        </div>
+        <p aria-live="polite" className="mt-3 text-muted">
+          {count === 1 ? '1 movie' : `${count} movies`}
+        </p>
         {movies.length ? (
           <div className="mt-5">
             <MovieTable
@@ -101,7 +104,7 @@ export default function Movies({ loaderData }: Route.ComponentProps) {
           </div>
         ) : (
           <p className="mt-8 text-lg">
-            No movies match. Try another word or status.
+            No movies match. Try fewer filters or other words.
           </p>
         )}
         <PageLinks page={page} pageCount={pageCount} />

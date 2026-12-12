@@ -11,11 +11,18 @@ export type TopBarProps = {
   search?: ReactElement;
   /** One link that stays visible at every width. */
   action: ReactElement;
+  /** The address of the page. The menu closes when it changes. */
+  page?: string;
 };
 
 /** Stays at the top. It is clear at the top of the page, and solid after scrolling. */
-export function TopBar({ home, links, search, action }: TopBarProps) {
+export function TopBar({ home, links, search, action, page }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lastPage, setLastPage] = useState(page);
+  if (page !== lastPage) {
+    setLastPage(page);
+    setMenuOpen(false);
+  }
   const [scrolled, setScrolled] = useState(false);
   const marker = useRef<HTMLDivElement>(null);
 

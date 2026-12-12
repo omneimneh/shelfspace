@@ -3,7 +3,7 @@ import { builder } from '../../graphql/builder.ts';
 import '../catalog/image-type.ts';
 import { decadeOf } from './decades.ts';
 
-const AccessEnum = builder.enumType(Access, { name: 'Access' });
+export const AccessEnum = builder.enumType(Access, { name: 'Access' });
 
 export const CastMember = builder.objectRef<{
   name: string;

@@ -1,6 +1,7 @@
 import { graphql, type ResultOf } from '@shelfspace/api-client/graphql';
 import { FixableError } from '@shelfspace/api-client/request.server';
 import { ask } from '../viewer/ask.server.ts';
+import { readFilters } from './filters.ts';
 import { readStatus } from './statuses.ts';
 
 const PAGE_SIZE = 50;
@@ -35,6 +36,10 @@ const MoviesQuery = graphql(
     query AdminMovies(
       $status: PublishStatus
       $search: String!
+      $genre: String
+      $decade: String
+      $missing: MissingFact
+      $sort: AdminMovieSort!
       $limit: Int!
       $offset: Int!
       $shelfSize: Int!
@@ -42,9 +47,14 @@ const MoviesQuery = graphql(
       viewer {
         permissions
       }
+      genres
       adminMovies(
         status: $status
         search: $search
+        genre: $genre
+        decade: $decade
+        missing: $missing
+        sort: $sort
         limit: $limit
         offset: $offset
       ) {
@@ -71,19 +81,34 @@ export async function loadMovies(request: Request) {
   const query = new URL(request.url).searchParams;
   const search = (query.get('q') ?? '').trim().slice(0, LONGEST_SEARCH);
   const status = readStatus(query.get('status'));
+  const { genre, decade, missing, sort } = readFilters(query);
   const asked = Number(query.get('page') ?? 1);
   const page = Number.isInteger(asked) && asked > 0 && asked < 1000 ? asked : 1;
-  const { viewer, adminMovies, drafts } = await ask(request, MoviesQuery, {
+  const answer = await ask(request, MoviesQuery, {
     status: status.status,
     search,
+    genre,
+    decade,
+    missing: missing.fact,
+    sort: sort.sort,
     limit: PAGE_SIZE,
     offset: (page - 1) * PAGE_SIZE,
     shelfSize: SHELF_SIZE,
   });
-  const isWholeList = !search && !status.status && page === 1;
+  const { viewer, adminMovies, drafts, genres } = answer;
+  const isFiltered = Boolean(search || status.status || genre || decade);
+  const isWholeList = !isFiltered && !missing.fact && page === 1;
   return {
     search,
     statusName: status.name,
+    filters: {
+      genres,
+      genre,
+      decade,
+      missing: missing.value,
+      sort: sort.value,
+    },
+    count: adminMovies.totalCount,
     page,
     pageCount: Math.max(1, Math.ceil(adminMovies.totalCount / PAGE_SIZE)),
     readyCount: adminMovies.readyCount,

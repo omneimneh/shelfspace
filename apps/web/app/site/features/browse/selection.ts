@@ -1,5 +1,6 @@
 import type { MovieFilters } from '../catalog/catalog.server.ts';
 import { readPage } from '../catalog/pages.ts';
+import { accesses, lengths } from './extra-filters.ts';
 
 const LONGEST_SEARCH = 100;
 
@@ -14,7 +15,10 @@ const sortNames = {
 
 /** Reads the address, and ignores choices that the catalog does not know. */
 export function readSelection(query: URLSearchParams, filters: MovieFilters) {
-  const pick = (name: 'genre' | 'decade' | 'service', options: Choice[]) => ({
+  const pick = <Option extends Choice>(
+    name: string,
+    options: readonly Option[],
+  ) => ({
     options,
     picked: options.find(({ slug }) => slug === query.get(name)),
   });
@@ -26,6 +30,10 @@ export function readSelection(query: URLSearchParams, filters: MovieFilters) {
     genre: pick('genre', filters.genres),
     decade: pick('decade', filters.decades),
     service: pick('service', filters.services),
+    country: pick('country', filters.countries),
+    length: pick('length', lengths),
+    access: pick('access', accesses),
+    hasTrailer: query.get('trailer') === 'yes',
     words: (query.get('q') ?? '').trim().slice(0, LONGEST_SEARCH),
     sort,
     sorts: filters.sorts.map((name) => ({

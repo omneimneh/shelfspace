@@ -1,5 +1,6 @@
 import { builder } from '../../graphql/builder.ts';
 import { publishedMovies } from '../catalog/published.ts';
+import { toSlug } from '../catalog/slug.ts';
 import { decadeOf } from './decades.ts';
 import { MovieSort, sortsFor } from './movie-sort.ts';
 
@@ -76,6 +77,25 @@ MovieFilters.implement({
             movieCount: offers.length,
           }))
           .filter(({ movieCount }) => movieCount > 0);
+      },
+    }),
+    countries: t.field({
+      type: [FilterChoice],
+      resolve: async (_parent, _args, { database }): Promise<Choice[]> => {
+        const movies = await database.movie.findMany({
+          where: { item: publishedMovies },
+          select: { countries: true },
+        });
+        const counts = new Map<string, number>();
+        for (const country of movies.flatMap(({ countries }) => countries))
+          counts.set(country, (counts.get(country) ?? 0) + 1);
+        return [...counts]
+          .map(([name, movieCount]) => ({
+            slug: toSlug(name),
+            name,
+            movieCount,
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name, 'en'));
       },
     }),
     sorts: t.field({

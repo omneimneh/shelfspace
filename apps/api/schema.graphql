@@ -39,6 +39,14 @@ type AdminMoviePage {
   totalCount: Int!
 }
 
+enum AdminMovieSort {
+  ADDED
+  CHANGED
+  NEWEST
+  OLDEST
+  TITLE
+}
+
 type AdminPoster {
   author: String
   file: String!
@@ -164,6 +172,14 @@ type MemberPage {
   totalCount: Int!
 }
 
+enum MissingFact {
+  IMDB_LINK
+  LENGTH
+  POSTER
+  SYNOPSIS
+  TRAILER
+}
+
 type Movie {
   """The leads come first."""
   cast: [CastMember!]!
@@ -206,11 +222,20 @@ input MovieFactsInput {
 }
 
 input MovieFilter {
+  """How to watch it. With `service`, it is about that service."""
+  access: Access
+
+  """A name from `movieFilters.countries`."""
+  country: String
+
   """Such as `1950s`."""
   decade: String
 
   """A slug from `movieFilters.genres`."""
   genre: String
+  hasTrailer: Boolean
+  maxMinutes: Int
+  minMinutes: Int
 
   """Every word must be in the title, a director, or the cast."""
   search: String
@@ -221,6 +246,7 @@ input MovieFilter {
 
 """Every choice that finds at least one movie."""
 type MovieFilters {
+  countries: [FilterChoice!]!
   decades: [FilterChoice!]!
   genres: [FilterChoice!]!
   services: [FilterChoice!]!
@@ -371,8 +397,20 @@ enum PublishStatus {
 type Query {
   adminMovie(id: ID!): AdminMovie
 
-  """Drafts and published movies. The last change comes first."""
-  adminMovies(limit: Int! = 50, offset: Int! = 0, search: String, status: PublishStatus): AdminMoviePage!
+  """Drafts and published movies."""
+  adminMovies(
+    """Such as `1950s`."""
+    decade: String
+
+    """The name of a genre."""
+    genre: String
+    limit: Int! = 50
+    missing: MissingFact
+    offset: Int! = 0
+    search: String
+    sort: AdminMovieSort! = CHANGED
+    status: PublishStatus
+  ): AdminMoviePage!
 
   """The movies that open the home page, in order."""
   featuredMovies: [Movie!]!
@@ -405,6 +443,9 @@ type Query {
 
   """Movies in a random order. The same seed always deals the same ones."""
   shuffledMovies(limit: Int! = 24, seed: String!): [Movie!]!
+
+  """A few matches while someone types. Titles come first, and then people."""
+  suggestedMovies(limit: Int! = 6, search: String!): [Movie!]!
   viewer: Viewer
 }
 

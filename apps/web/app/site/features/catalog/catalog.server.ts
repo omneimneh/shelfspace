@@ -55,6 +55,11 @@ const MovieFiltersQuery = graphql(`
         name
         movieCount
       }
+      countries {
+        slug
+        name
+        movieCount
+      }
       sorts
     }
   }

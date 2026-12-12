@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { listDecades, readFilters } from './filters.ts';
 import { readCast, readLines, writeCast } from './lines.ts';
 import { describeGaps, readStatus } from './statuses.ts';
 
@@ -28,4 +29,25 @@ test('says what a draft needs', () => {
 test('shows every movie for an unknown status', () => {
   expect(readStatus('Drafts').status).toBe('DRAFT');
   expect(readStatus('Secret').status).toBeNull();
+});
+
+test('reads the filters, and ignores unknown ones', () => {
+  const read = (text: string) => readFilters(new URLSearchParams(text));
+  expect(read('decade=1950s&missing=trailer&sort=title')).toMatchObject({
+    genre: null,
+    decade: '1950s',
+    missing: { fact: 'TRAILER' },
+    sort: { sort: 'TITLE' },
+  });
+  expect(read('decade=1955&missing=x&sort=x')).toMatchObject({
+    decade: null,
+    missing: { fact: null },
+    sort: { sort: 'CHANGED' },
+  });
+});
+
+test('lists decades from the newest to the first films', () => {
+  const decades = listDecades(new Date('2026-12-12'));
+  expect(decades[0]).toBe('2020s');
+  expect(decades.at(-1)).toBe('1880s');
 });

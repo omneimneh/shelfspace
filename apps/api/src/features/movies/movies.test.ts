@@ -39,6 +39,59 @@ test('searches titles, directors, and cast, without accents or case', async () =
   ]);
 });
 
+test('filters by country, length, access, and trailer', async () => {
+  const facts = 'title countries minutes trailerId offers { access }';
+  const find = async (filter: string) => {
+    const { data } = await api.query(
+      `{ movies(limit: 100, filter: { ${filter} }) { movies { ${facts} } } }`,
+    );
+    const { movies } = data as {
+      movies: {
+        movies: {
+          countries: string[];
+          minutes: number | null;
+          trailerId: string | null;
+          offers: { access: string }[];
+        }[];
+      };
+    };
+    expect(movies.movies.length).toBeGreaterThan(0);
+    return movies.movies;
+  };
+  for (const { countries } of await find('country: "Iceland"'))
+    expect(countries).toContain('Iceland');
+  for (const { minutes } of await find('minMinutes: 90, maxMinutes: 120')) {
+    expect(minutes).toBeGreaterThanOrEqual(90);
+    expect(minutes).toBeLessThanOrEqual(120);
+  }
+  for (const { minutes } of await find('minMinutes: 121'))
+    expect(minutes).toBeGreaterThan(120);
+  for (const { trailerId } of await find('hasTrailer: true'))
+    expect(trailerId).not.toBeNull();
+  for (const { offers } of await find('access: SUBSCRIPTION'))
+    expect(offers.map(({ access }) => access)).toContain('SUBSCRIPTION');
+});
+
+test('suggests titles before people', async () => {
+  const suggest = async (args: string) => {
+    const { data, errors } = await api.query(
+      `{ suggestedMovies(${args}) { title } }`,
+    );
+    if (errors) throw new Error(errors[0]?.message);
+    const { suggestedMovies } = data as {
+      suggestedMovies: { title: string }[];
+    };
+    return suggestedMovies.map(({ title }) => title);
+  };
+  expect((await suggest('search: "cha"'))[0]).toBe('Charade');
+  // It has the word later in its title.
+  expect((await suggest('search: "northwest"'))[0]).toBe('North by Northwest');
+  expect(await suggest('search: "audrey hep"')).toEqual(['Charade']);
+  expect(await suggest('search: "a", limit: 3')).toHaveLength(3);
+  expect(await suggest('search: "?!"')).toEqual([]);
+  await expect(suggest('search: "a", limit: 50')).rejects.toThrow('limit');
+});
+
 test('treats wildcards and quotes in a search as plain text', async () => {
   expect(await titles('(filter: { search: "%" })')).toEqual([]);
   expect(await titles('(filter: { search: "_" })')).toEqual([]);

@@ -1,14 +1,15 @@
 import { DropdownMenu } from '@shelfspace/ui/dropdown-menu';
 import { User } from '@shelfspace/ui/icons';
 import { Logo } from '@shelfspace/ui/logo';
-import { SearchField } from '@shelfspace/ui/search-field';
 import { TopBar } from '@shelfspace/ui/top-bar';
-import { Form, Link, NavLink, useSubmit } from 'react-router';
+import { Link, NavLink, useLocation, useSubmit } from 'react-router';
 import { paths } from '../../paths.ts';
 import type { Viewer } from '../account/viewer.ts';
+import { MovieSearch } from '../search/movie-search.tsx';
 
 export function SiteHeader({ viewer }: { viewer: Viewer | null }) {
   const submit = useSubmit();
+  const { pathname, search } = useLocation();
   const links = [
     { name: 'Browse', to: paths.movies },
     { name: 'Spin the reel', to: paths.reel },
@@ -27,11 +28,8 @@ export function SiteHeader({ viewer }: { viewer: Viewer | null }) {
           {name}
         </NavLink>
       ))}
-      search={
-        <Form action={paths.movies} role="search">
-          <SearchField label="Search movies" name="q" />
-        </Form>
-      }
+      search={<MovieSearch />}
+      page={pathname + search}
       action={
         viewer ? (
           <DropdownMenu

@@ -27,10 +27,16 @@ const BrowseQuery = graphql(
 export async function browseMovies(query: URLSearchParams) {
   const { page, ...selection } = readSelection(query, await getMovieFilters());
   const { genre, decade, service, words, sort } = selection;
+  const { country, length, access, hasTrailer } = selection;
   const filter = {
     genre: genre.picked?.slug ?? null,
     decade: decade.picked?.slug ?? null,
     service: service.picked?.slug ?? null,
+    country: country.picked?.name ?? null,
+    minMinutes: length.picked?.least ?? null,
+    maxMinutes: length.picked?.most ?? null,
+    access: access.picked?.value ?? null,
+    hasTrailer: hasTrailer || null,
     search: words || null,
   };
   const pages = await Promise.all(

@@ -10,6 +10,7 @@ const filters: MovieFilters = {
   genres: [{ slug: 'film-noir', name: 'Film noir', movieCount: 2 }],
   decades: [{ slug: '1940s', name: '1940s', movieCount: 2 }],
   services: [{ slug: 'apple-tv', name: 'Apple TV', movieCount: 2 }],
+  countries: [{ slug: 'south-korea', name: 'South Korea', movieCount: 1 }],
   sorts: ['NEWEST', 'OLDEST', 'TITLE'],
 };
 const read = (query: string) =>
@@ -29,6 +30,27 @@ test('reads choices from the address', () => {
   expect(service.picked?.name).toBe('Apple TV');
   expect(words).toBe('gilda');
   expect(sort).toBe('TITLE');
+});
+
+test('sends the fine filters to the API', async () => {
+  const calls = stubApi({
+    MovieFilters: () => ({ movieFilters: filters }),
+    Browse: () => ({ movies: { totalCount: 0, movies: [] } }),
+  });
+  vi.resetModules();
+  const { browseMovies: browse } = await import('./browse.server.ts');
+  await browse(
+    new URLSearchParams(
+      'country=south-korea&length=short&access=rent-or-buy&trailer=yes',
+    ),
+  );
+  expect(calls.at(-1)?.variables.filter).toMatchObject({
+    country: 'South Korea',
+    minMinutes: null,
+    maxMinutes: 89,
+    access: 'RENT_OR_BUY',
+    hasTrailer: true,
+  });
 });
 
 test('ignores empty and unknown choices', () => {

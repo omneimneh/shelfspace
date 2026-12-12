@@ -2,20 +2,29 @@ import type { Prisma } from '../../database/generated/client.ts';
 import { badInput } from '../../graphql/bad-input.ts';
 import { builder } from '../../graphql/builder.ts';
 import { publishedMovies } from '../catalog/published.ts';
-import { toWords } from '../catalog/search-text.ts';
 import { yearsOfDecade } from './decades.ts';
+import { findWords } from './find-words.ts';
 import { MovieSort, orderBy, sortsFor } from './movie-sort.ts';
-import { Movie } from './movie-type.ts';
+import { AccessEnum, Movie } from './movie-type.ts';
 
 const LARGEST_PAGE = 100;
 const LAST_OFFSET = 10_000;
-const LONGEST_SEARCH = 100;
+/** In minutes. No movie is longer, so it stands for no limit. */
+const LONGEST_MOVIE = 100_000;
 
 const MovieFilter = builder.inputType('MovieFilter', {
   fields: (t) => ({
     genre: t.string({ description: 'A slug from `movieFilters.genres`.' }),
     decade: t.string({ description: 'Such as `1950s`.' }),
     service: t.string({ description: 'A slug from `movieFilters.services`.' }),
+    access: t.field({
+      type: AccessEnum,
+      description: 'How to watch it. With `service`, it is about that service.',
+    }),
+    country: t.string({ description: 'A name from `movieFilters.countries`.' }),
+    minMinutes: t.int(),
+    maxMinutes: t.int(),
+    hasTrailer: t.boolean(),
     search: t.string({
       description: 'Every word must be in the title, a director, or the cast.',
     }),
@@ -120,24 +129,35 @@ builder.prismaObjectField(Movie, 'offers', (t) =>
 );
 
 function toWhere(filter: Filter): Prisma.CatalogItemWhereInput {
-  const { genre, decade, service, search } = filter;
+  const { genre, decade, service, access, search } = filter;
+  const { country, minMinutes, maxMinutes, hasTrailer } = filter;
   const where: Prisma.CatalogItemWhereInput = { ...publishedMovies };
   if (genre) where.genre = { slug: genre };
-  if (service)
-    where.movie = { offers: { some: { service: { slug: service } } } };
+  const hasLength = minMinutes != null || maxMinutes != null;
+  where.movie = {
+    ...(service || access
+      ? {
+          offers: {
+            some: {
+              ...(service ? { service: { slug: service } } : {}),
+              ...(access ? { access } : {}),
+            },
+          },
+        }
+      : {}),
+    ...(country ? { countries: { has: country } } : {}),
+    ...(hasLength
+      ? { minutes: { gte: minMinutes ?? 0, lte: maxMinutes ?? LONGEST_MOVIE } }
+      : {}),
+    ...(hasTrailer == null
+      ? {}
+      : { trailerId: hasTrailer ? { not: null } : null }),
+  };
   if (decade) {
     const years = yearsOfDecade(decade);
     if (!years) throw badInput('decade must look like 1950s.');
     where.year = years;
   }
-  if (search) {
-    if (search.length > LONGEST_SEARCH)
-      throw badInput(`search can have up to ${LONGEST_SEARCH} characters.`);
-    const words = toWords(search);
-    // Punctuation alone matches nothing, instead of everything.
-    where.AND = words.length
-      ? words.map((word) => ({ searchText: { contains: word } }))
-      : [{ id: { in: [] } }];
-  }
+  if (search) where.AND = findWords(search);
   return where;
 }

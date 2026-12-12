@@ -23,6 +23,16 @@ const filtersOf = ({ genre, decade, service }: BrowseResult) => ({
   service: service.picked?.name,
 });
 
+/** Words and fine filters make endless lists, so they never get a page of their own. */
+const isNarrowed = (result: BrowseResult) =>
+  Boolean(
+    result.words ||
+    result.country.picked ||
+    result.length.picked ||
+    result.access.picked ||
+    result.hasTrailer,
+  );
+
 export const meta = ({ loaderData }: Route.MetaArgs) => {
   if (!loaderData) return [];
   const { result, siteUrl } = loaderData;
@@ -36,8 +46,7 @@ export const meta = ({ loaderData }: Route.MetaArgs) => {
       path: isFiltered ? paths.moviesBy(filters) : paths.movies,
       siteUrl,
     }),
-    // Searches have endless addresses, so search engines should skip them.
-    ...(result.words || result.count === 0
+    ...(isNarrowed(result) || result.count === 0
       ? [{ name: 'robots', content: 'noindex' }]
       : []),
   ];
@@ -53,8 +62,9 @@ export default function Browse({ loaderData }: Route.ComponentProps) {
     next?.pathname === paths.movies &&
     !new URLSearchParams(next.search).has('page');
   const filters = filtersOf(result);
-  const heading = describeSelection({ ...filters, words });
-  const isFiltered = Object.values({ ...filters, words }).some(Boolean);
+  const country = result.country.picked?.name;
+  const heading = describeSelection({ ...filters, country, words });
+  const isFiltered = isNarrowed(result) || Object.values(filters).some(Boolean);
 
   const more = new URLSearchParams(query);
   if (nextPage) more.set('page', String(nextPage));
@@ -85,7 +95,7 @@ export default function Browse({ loaderData }: Route.ComponentProps) {
         </ShelfGrid>
       ) : (
         <p className="gutter py-20 text-xl">
-          This shelf is empty. Try another genre, decade, or service.
+          This shelf is empty. Try fewer filters or other words.
         </p>
       )}
       {nextPage ? (

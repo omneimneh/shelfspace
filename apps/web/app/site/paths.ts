@@ -25,6 +25,8 @@ export const paths = {
         value ? [[name, toSlug(value)]] : [],
       ),
     )}`,
+  suggestions: (words: string) =>
+    `/suggestions?${new URLSearchParams({ q: words })}`,
   search: (words: string) => `/movies?${new URLSearchParams({ q: words })}`,
   /** Pass the page to open after signing in. */
   signIn: (next?: string) =>

@@ -1,5 +1,7 @@
+import { Disclosure } from '@shelfspace/ui/disclosure';
 import { SearchField } from '@shelfspace/ui/search-field';
 import { Select } from '@shelfspace/ui/select';
+import { Switch } from '@shelfspace/ui/switch';
 import { useEffect, useRef } from 'react';
 import { Form, useNavigate, useNavigation } from 'react-router';
 import { paths } from '../../paths.ts';
@@ -76,6 +78,37 @@ export function BrowseForm({ result }: { result: BrowseResult }) {
     );
   };
 
+  const extra = (
+    name: 'country' | 'length' | 'access',
+    label: string,
+    any: string,
+  ) => {
+    const { options, picked } = result[name];
+    return (
+      <Select
+        label={label}
+        name={name}
+        variant="form"
+        value={pending ? (pending.get(name) ?? ANY) : (picked?.slug ?? ANY)}
+        onChange={(value) => apply({ name, value })}
+        options={[
+          { value: ANY, text: any },
+          ...options.map((option) => ({
+            value: option.slug,
+            text: option.name,
+          })),
+        ]}
+      />
+    );
+  };
+  const { country, length, access, hasTrailer } = result;
+  const extraCount = [
+    country.picked,
+    length.picked,
+    access.picked,
+    hasTrailer,
+  ].filter(Boolean).length;
+
   return (
     <Form
       ref={form}
@@ -111,6 +144,29 @@ export function BrowseForm({ result }: { result: BrowseResult }) {
           options={sorts}
           onChange={(value) => apply({ name: 'sort', value })}
         />
+      </div>
+      <div className="mt-3">
+        <Disclosure
+          title="More filters"
+          note={extraCount ? `${extraCount} on` : undefined}
+          defaultOpen={extraCount > 0}
+        >
+          <div className="grid max-w-5xl items-end gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+            {extra('country', 'Country', 'Any country')}
+            {extra('length', 'Length', 'Any length')}
+            {extra('access', 'How to watch', 'Any way')}
+            <Switch
+              label="Has a trailer"
+              name="trailer"
+              value="yes"
+              checked={pending ? pending.has('trailer') : hasTrailer}
+              onChange={(isOn) =>
+                apply({ name: 'trailer', value: isOn ? 'yes' : '' })
+              }
+              className="h-13 items-center"
+            />
+          </div>
+        </Disclosure>
       </div>
     </Form>
   );

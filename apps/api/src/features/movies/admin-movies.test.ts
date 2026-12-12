@@ -292,3 +292,28 @@ test.each([
 ])('refuses %s', async (_name, changes) => {
   expect((await create(admin, changes)).code).toBe('BAD_USER_INPUT');
 });
+
+test('finds movies by what they lack, and sorts them', async () => {
+  const find = async (args: string) => {
+    const { result } = await run(
+      admin,
+      `{ adminMovies(limit: 100, ${args}) { movies { title year genre trailerId } } }`,
+    );
+    return result.movies as {
+      title: string;
+      year: number;
+      genre: string;
+      trailerId: string | null;
+    }[];
+  };
+  const lacking = await find('missing: TRAILER, sort: TITLE');
+  expect(lacking.length).toBeGreaterThan(1);
+  expect(lacking.every(({ trailerId }) => !trailerId)).toBe(true);
+  const years = (await find('genre: "Thriller", sort: OLDEST')).map(
+    ({ year }) => year,
+  );
+  expect(years.length).toBeGreaterThan(1);
+  expect(years).toEqual([...years].sort());
+  for (const { year } of await find('decade: "1950s"'))
+    expect(Math.floor(year / 10)).toBe(195);
+});
