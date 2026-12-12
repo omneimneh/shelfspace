@@ -94,7 +94,7 @@ const toText = (html: string) =>
 
 /** Public domain pages often name a notice here instead of a person. */
 const NOT_A_PERSON =
-  /unknown|anonymous|uncredited|not credited|copyright|distribut/i;
+  /unknown|anonymous|uncredited|not credited|not mentioned|employee|copyright|©|distribut|incorporate/i;
 
 function readAuthor(html: string, license: LicenseName | null) {
   const author = toText(html).slice(0, 200);

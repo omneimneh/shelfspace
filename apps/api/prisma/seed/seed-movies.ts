@@ -7,10 +7,18 @@ import {
 
 type SeedMovie = Omit<MovieInput, 'offers'> & { services: string[] };
 
+/** Chosen by hand, with trailers and film frames. Tests use only these. */
+export const FEATURED_MOVIES = 'movies.json';
+/** Collected with the importer. Their synopses are our own. */
+export const MORE_MOVIES = 'more-movies.json';
+
+export async function readSeed(name: string): Promise<SeedMovie[]> {
+  const file = new URL(name, import.meta.url);
+  return JSON.parse(await readFile(file, 'utf8'));
+}
+
 /** Adds missing movies. It never changes or removes a movie that exists. */
-export async function seedMovies(database: Database) {
-  const file = new URL('./movies.json', import.meta.url);
-  const movies: SeedMovie[] = JSON.parse(await readFile(file, 'utf8'));
+export async function seedMovies(database: Database, movies: SeedMovie[]) {
   const existing = await database.catalogItem.findMany({
     where: { kind: 'MOVIE' },
     select: { slug: true },

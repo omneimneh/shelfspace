@@ -25,7 +25,7 @@ The GraphQL API owns all data. It serves the public movie catalog, and handles [
 - Limits: 100 movies per page, 32 KB per request, 2 MB per image, and a maximum query depth and complexity.
 - Only errors made with `badInput` explain themselves. All others say "Unexpected error."
 - Supabase can serve tables over its own web API. Turn on row security for each new table. A test checks it.
-- The seed adds missing movies, and never changes one that exists.
+- The seed adds missing movies, and never changes one that exists. Tests use only `movies.json`, which is small.
 
 ## Change the schema
 1. Edit `schema.prisma`, and run `pnpm db:migrate --name <change>`.

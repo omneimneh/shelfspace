@@ -1,7 +1,11 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
-import { seedMovies } from '../../prisma/seed/seed-movies.ts';
+import {
+  FEATURED_MOVIES,
+  readSeed,
+  seedMovies,
+} from '../../prisma/seed/seed-movies.ts';
 import { connectDatabase } from '../database/database.ts';
 import type { Email } from '../email/send-email.ts';
 import { createAuth } from '../features/accounts/auth.ts';
@@ -45,7 +49,7 @@ export async function startTestApi() {
     `postgresql://postgres@${socket.getServerConn()}/postgres?sslmode=disable`,
     1,
   );
-  await seedMovies(database);
+  await seedMovies(database, await readSeed(FEATURED_MOVIES));
 
   const emails: Email[] = [];
   const auth = createAuth({
