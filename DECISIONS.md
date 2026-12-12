@@ -144,6 +144,16 @@ The importer uses the official Wikidata and Wikimedia Commons APIs. Both are ope
 IMDb ids work as search terms only. We never read IMDb pages, because its terms forbid scraping.
 People decide on possible duplicates, because two movies can share a title and year. Dracula (1931) has an English and a Spanish version.
 
+### Seed movies
+The seed has 306 movies. Their facts come from Wikidata, and their synopses were written for this app.
+We took posters that Commons lists as public domain, or that a distributor released under Creative Commons. A few newer labels looked wrong, so we left those movies out.
+Most new movies have no streaming services yet, because we do not want to invent more of them.
+
+### Docker images
+The site and the API have one image each, so each can restart and grow alone. Both run as a user that cannot change the app's files.
+Packages come straight from the lockfile, so an image gets the same versions that the tests used.
+The API image includes the Prisma command, because the same image also applies table changes before a release.
+
 ### Prisma 7
 Prisma 7 is the newest stable major version, and its GraphQL plugin supports it. The Drizzle plugin depends on a Drizzle release candidate.
 The npm `latest` tag for `prisma` points to a version 8 release candidate, so we must pin version 7 for every Prisma package.

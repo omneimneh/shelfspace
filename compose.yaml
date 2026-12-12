@@ -1,4 +1,5 @@
 # The database and the image store for local work. Production uses managed ones.
+# With the profile "app", it also runs the whole app as production builds it.
 name: shelfspace
 
 services:
@@ -39,6 +40,54 @@ services:
       interval: 2s
       timeout: 3s
       retries: 20
+
+  # Prepares the tables and the movies, and then stops.
+  setup:
+    profiles: [app]
+    build: &api-build { context: ., dockerfile: apps/api/Dockerfile }
+    image: shelfspace-api
+    command: ['sh', '-c', 'npm run db:deploy && npm run db:seed']
+    environment: &database
+      DATABASE_URL: postgresql://shelfspace:${POSTGRES_PASSWORD}@database:5432/shelfspace
+    depends_on: { database: { condition: service_healthy } }
+
+  # No open port, because only the site may call the API.
+  api:
+    profiles: [app]
+    build: *api-build
+    image: shelfspace-api
+    environment:
+      <<: *database
+      # Production mode needs https and real email, so this computer cannot use it.
+      NODE_ENV: development
+      SITE_URL: http://localhost:3000
+      CONTACT_URL: ${CONTACT_URL:-}
+      AUTH_SECRET: ${AUTH_SECRET:?Set it in .env. See .env.example.}
+      IMAGE_BUCKET_URL: http://images:7070/shelfspace-images
+      IMAGE_BUCKET_KEY_ID: ${IMAGE_BUCKET_KEY_ID}
+      IMAGE_BUCKET_KEY: ${IMAGE_BUCKET_KEY}
+    depends_on:
+      images: { condition: service_healthy }
+      setup: { condition: service_completed_successfully }
+    healthcheck: &health
+      test: ['CMD', 'nc', '-z', 'localhost', '4000']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  web:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    image: shelfspace-web
+    environment:
+      API_URL: http://api:4000/graphql
+      SITE_URL: http://localhost:3000
+    # Only this computer can connect.
+    ports: ['127.0.0.1:3000:3000']
+    depends_on: { api: { condition: service_healthy } }
+    healthcheck:
+      <<: *health
+      test: ['CMD', 'nc', '-z', 'localhost', '3000']
 
 volumes:
   images:

@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @shelfspace/api --filter @shelfspace/web dev",
+    "docker": "docker compose --profile app up --build --wait",
+    "docker:stop": "docker compose --profile app stop",
     "db:start": "docker compose up -d --wait",
     "db:migrate": "pnpm --filter @shelfspace/api db:migrate",
     "db:seed": "pnpm --filter @shelfspace/api db:seed",

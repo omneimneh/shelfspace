@@ -16,6 +16,14 @@ To become an admin, sign up and run `pnpm make-admin <your email>`. Emails appea
 
 The GraphQL API runs at http://localhost:4000/graphql. Open it in a browser to try queries.
 
+## Run everything in Docker
+
+This needs only Docker and the `.env` file from step 1. It builds the app as production does, and adds the movies.
+
+1. Run `docker compose --profile app up --build --wait`, and open http://localhost:3000.
+2. Run `docker compose logs api` to read the emails that the app would send.
+3. Run `docker compose exec api npm run make-admin <your email>` to become an admin.
+
 ## Check it
 
 `pnpm check` runs the format, lint, type, and test checks. The tests do not need Docker.
