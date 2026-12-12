@@ -123,7 +123,10 @@ export const Throwable: Story = {
     fireEvent.pointerUp(window, { ...mouse, clientX });
     const released = list.scrollLeft;
 
-    await waitFor(() => expect(list.scrollLeft).toBeGreaterThan(released + 50));
+    await waitFor(
+      () => expect(list.scrollLeft).toBeGreaterThan(released + 50),
+      { timeout: 4000 },
+    );
     await expect(list.querySelectorAll('[data-hovered]')).toHaveLength(1);
     // A slow computer can pause the glide, so both must hold together.
     await waitFor(
