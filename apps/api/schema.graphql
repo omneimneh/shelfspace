@@ -120,12 +120,22 @@ type Offer {
   service: String!
 }
 
+enum Permission {
+  DELETE_MOVIES
+  EDIT_MOVIES
+  MANAGE_MEMBERS
+  MANAGE_ROLES
+  PUBLISH_MOVIES
+  SEE_MEMBERS
+}
+
 type Query {
   """The movies that open the home page, in order."""
   featuredMovies: [Movie!]!
   movie(slug: String!): Movie
   movieFilters: MovieFilters!
   movies(filter: MovieFilter, limit: Int! = 24, offset: Int! = 0, sort: MovieSort): MoviePage!
+  viewer: Viewer
 }
 
 """Movies that share something, such as the same director."""
@@ -147,4 +157,13 @@ enum RelationReason {
 type Scores {
   metacritic: Int
   rottenTomatoes: Int!
+}
+
+"""The member who is signed in."""
+type Viewer {
+  name: String!
+
+  """What the member may do. The API checks this again."""
+  permissions: [Permission!]!
+  role: String!
 }

@@ -10,6 +10,7 @@
     "db:migrate": "node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate dev",
     "db:deploy": "node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy",
     "db:seed": "node --env-file-if-exists=../../.env prisma/seed/main.ts",
+    "make-admin": "node --env-file-if-exists=../../.env scripts/make-admin.ts",
     "typecheck": "tsc",
     "test": "vitest run"
   },
@@ -19,6 +20,7 @@
     "@pothos/plugin-prisma": "4.17.4",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "better-auth": "1.7.30",
     "graphql": "17.1.0",
     "graphql-yoga": "6.2.0"
   },

@@ -3,11 +3,14 @@ import ComplexityPlugin from '@pothos/plugin-complexity';
 import PrismaPlugin from '@pothos/plugin-prisma';
 import type { Database } from '../database/database.ts';
 import type PrismaTypes from '../database/pothos-types.ts';
+import type { Viewer } from '../features/accounts/viewer.ts';
 import { getDatamodel } from '../database/pothos-types.ts';
 
 export type Context = {
   database: Database;
   showCriticScores: boolean;
+  /** Looks up the member on the first call only. */
+  viewer: () => Promise<Viewer | null>;
 };
 
 export const builder = new SchemaBuilder<{

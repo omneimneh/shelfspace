@@ -92,6 +92,13 @@ The trade-off is that one person maintains most of Pothos. Leaving it would mean
 Only the site's server calls the API, so browsers cannot reach it and it needs no CORS rules. This costs one more network step for each page.
 The tests run on PGlite, a Postgres inside Node. They stay fast and need no Docker.
 
+### Better Auth for sign-in
+Better Auth handles sign-up, email checks, password resets, and sessions, and it works with Prisma 7. Writing these flows ourselves would risk more mistakes.
+It had 4 critical and 24 high advisories by 2026-12-12. Most concern add-ons that we leave off, and all are fixed in our version. We must update it quickly when new ones appear.
+Supabase Auth needs its own local setup, and its docs advise against cookies that page scripts cannot read. Auth.js sends new projects to Better Auth.
+Roles live in our own tables, because Better Auth defines its admin roles in code.
+Passwords use Argon2id from Node instead of the library's scrypt settings, which are weaker than OWASP advises. This needs no extra package.
+
 ### Credits and cookies without banners
 Creative Commons licenses allow credit in any reasonable way for the medium. A short credit next to each poster links to a full credits page.
 We set only needed cookies, so EU rules do not require a banner. YouTube can track visitors, so trailers ask first and remember the answer.
@@ -154,4 +161,5 @@ In production with real users, we would move to a costlier database plan with ba
 - **Changed feature:** the AI showed movie age as buttons for each decade, and then as a dial for one year. The author asked for a time machine that selects a range of years.
 - **Simplified suggestion:** the AI proposed writing our own parental guidance. The author asked for a link to existing guidance instead, which needs no upkeep.
 - **Rejected component:** the AI used the browser's select, although the author had chosen Ark UI. The author said it did not look good, so the AI rebuilt it on Ark UI.
+- **Rejected background:** the AI put a movie photo behind the sign-in form. The author asked for a procedural film animation and a list of member benefits.
 - **Wrong answer:** the AI said NestJS does not work with TypeScript 7. The author doubted it. Only the NestJS build tool fails, and there are workarounds.

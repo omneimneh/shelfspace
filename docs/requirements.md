@@ -49,7 +49,7 @@ The answer is both: the frontend is what users see, and the backend carries secu
 - Every user has two default lists: Watchlist and Watched.
 - Optional: users can create their own custom lists.
 - Personal lists are private by default. Sharing may come later.
-- Sign-in uses email and password. Google sign-in is added only if time allows.
+- Sign-in uses email and password, with Better Auth. Google sign-in is added only if time allows.
 - Seed posters must be real posters that are in the public domain or openly licensed. Do not use generated posters.
 - The seed must mix classics, well-known titles, and films from 2000 or later.
 - The app sends email through Resend. An environment variable turns real sending off for local work, and the email content is then shown locally.
@@ -79,7 +79,6 @@ The answer is both: the frontend is what users see, and the backend carries secu
 
 ## Open questions
 
-- Which auth library do we use?
 - Can members write public reviews, or only rate movies?
 - Privacy and terms pages need the legal owner, contact address, and governing law.
 - Which address on the Cloudflare domain sends email?

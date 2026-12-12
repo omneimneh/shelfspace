@@ -158,3 +158,94 @@ model Feature {
   focusSmall   String
   position     Int    @unique
 }
+
+/// A member. Better Auth owns the first fields, and we own the role and the suspension.
+model User {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+  updatedAt     DateTime  @updatedAt @db.Timestamptz
+  /// New users get the Member role. See default-roles.ts.
+  roleId        String    @default(dbgenerated("'00000000-0000-7000-8000-000000000001'::uuid")) @db.Uuid
+  role          Role      @relation(fields: [roleId], references: [id])
+  suspendedAt   DateTime? @db.Timestamptz
+  sessions      Session[]
+  accounts      Account[]
+
+  @@index([roleId])
+}
+
+model Role {
+  id          String       @id @default(uuid(7)) @db.Uuid
+  name        String       @unique
+  permissions Permission[]
+  users       User[]
+}
+
+enum Permission {
+  EDIT_MOVIES
+  PUBLISH_MOVIES
+  DELETE_MOVIES
+  SEE_MEMBERS
+  MANAGE_MEMBERS
+  MANAGE_ROLES
+}
+
+/// Better Auth: one signed-in browser.
+model Session {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  token     String   @unique
+  expiresAt DateTime @db.Timestamptz
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+  /// We leave these two empty, because nothing needs them.
+  ipAddress String?
+  userAgent String?
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Better Auth: one way to sign in. It holds the password hash.
+model Account {
+  id                    String    @id @default(uuid(7)) @db.Uuid
+  accountId             String
+  providerId            String
+  userId                String    @db.Uuid
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime? @db.Timestamptz
+  refreshTokenExpiresAt DateTime? @db.Timestamptz
+  scope                 String?
+  createdAt             DateTime  @default(now()) @db.Timestamptz
+  updatedAt             DateTime  @updatedAt @db.Timestamptz
+
+  @@index([userId])
+}
+
+/// Better Auth: short-lived proofs, such as a password reset link.
+model Verification {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  identifier String
+  value      String
+  expiresAt  DateTime @db.Timestamptz
+  createdAt  DateTime @default(now()) @db.Timestamptz
+  updatedAt  DateTime @updatedAt @db.Timestamptz
+
+  @@index([identifier])
+}
+
+/// Better Auth: how often an address used a sign-in page.
+model RateLimit {
+  id          String @id @default(uuid(7)) @db.Uuid
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}

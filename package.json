@@ -11,6 +11,7 @@
     "db:start": "docker compose up -d --wait database",
     "db:migrate": "pnpm --filter @shelfspace/api db:migrate",
     "db:seed": "pnpm --filter @shelfspace/api db:seed",
+    "make-admin": "pnpm --filter @shelfspace/api make-admin",
     "storybook": "pnpm --filter @shelfspace/ui storybook",
     "build": "pnpm -r build",
     "format": "prettier --write .",

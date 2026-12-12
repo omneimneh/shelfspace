@@ -3,9 +3,16 @@ import { PGlite } from '@electric-sql/pglite';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 import { seedMovies } from '../../prisma/seed/seed-movies.ts';
 import { connectDatabase } from '../database/database.ts';
+import type { Email } from '../email/send-email.ts';
+import { createAuth } from '../features/accounts/auth.ts';
 import { createGraphQLServer } from '../graphql/server.ts';
 
 const migrations = new URL('../../prisma/migrations/', import.meta.url);
+
+/** The address of the site in tests. */
+export const SITE = 'http://site.test';
+
+type Settings = { showCriticScores?: boolean; cookie?: string };
 
 type Result = {
   // Tests read any shape, and their assertions check it.
@@ -38,34 +45,59 @@ export async function startTestApi() {
   );
   await seedMovies(database);
 
-  function request(
-    body: object,
-    settings: { showCriticScores?: boolean } = {},
-  ) {
-    const server = createGraphQLServer({
+  const emails: Email[] = [];
+  const auth = createAuth({
+    database,
+    sendEmail: (email) => emails.push(email),
+    secret: 'only-for-tests-and-not-a-secret-at-all',
+    siteUrl: SITE,
+  });
+  function createServer(showCriticScores = false) {
+    return createGraphQLServer({
       database,
-      showCriticScores: settings.showCriticScores ?? false,
+      auth,
+      showCriticScores,
       isProduction: true,
       log: false,
     });
+  }
+
+  function post(
+    path: string,
+    body: object,
+    headers: Record<string, string> = {},
+    server = createServer(),
+  ) {
     const text = JSON.stringify(body);
-    return server.fetch('http://api.test/graphql', {
+    return server.fetch(`http://api.test${path}`, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
         'content-length': String(Buffer.byteLength(text)),
+        ...headers,
       },
       body: text,
     });
   }
 
+  function request(body: object, { showCriticScores, cookie }: Settings = {}) {
+    return post(
+      '/graphql',
+      body,
+      cookie ? { cookie } : {},
+      createServer(showCriticScores),
+    );
+  }
+
   return {
     database,
+    auth,
+    emails,
+    post,
+    get: (path: string, headers: Record<string, string> = {}) =>
+      createServer().fetch(`http://api.test${path}`, { headers }),
     request,
-    async query(
-      query: string,
-      settings?: { showCriticScores?: boolean },
-    ): Promise<Result> {
+    async query(query: string, settings?: Settings): Promise<Result> {
       const response = await request({ query }, settings);
       return response.json();
     },
