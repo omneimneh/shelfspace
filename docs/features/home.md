@@ -18,11 +18,12 @@ The first page visitors see. It helps them pick a movie fast, by service, genre,
 5. Critic scores appear only when `SHOW_CRITIC_SCORES=true`.
 
 ## Rules
+- The site keeps the catalog for a minute, so a change in admin takes about that long to show. Movie pages and Browse results are always current.
 - Streaming services are invented until real data is imported. The page says so under the services shelf.
 - The page loads every movie at once. This suits a few hundred movies, and not thousands.
 - A trailer loads from YouTube only after the visitor agrees. The answer is kept for six months.
 - The admin link shows only for users who can open admin. The API still checks every request.
-- Service buttons show names without logos. See [DECISIONS.md](../../DECISIONS.md).
+- Service buttons show names without logos. See [decisions.md](../decisions.md).
 - Empty sections stay hidden.
 
 ## Test

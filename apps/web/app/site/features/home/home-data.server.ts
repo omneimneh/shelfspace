@@ -1,7 +1,8 @@
 import { graphql, type ResultOf } from '@shelfspace/api-client/graphql';
 import { request } from '@shelfspace/api-client/request.server';
-import { listAllMovies } from '../catalog/catalog.server.ts';
+import { CATALOG_FRESH_FOR, listAllMovies } from '../catalog/catalog.server.ts';
 import { movieFields } from '../catalog/movie.ts';
+import { remember } from '../catalog/remember.ts';
 
 const FeaturedMoviesQuery = graphql(
   `
@@ -34,12 +35,20 @@ type FeaturedMovie = ResultOf<
   typeof FeaturedMoviesQuery
 >['featuredMovies'][number];
 
+const getFeatured = remember(
+  async () =>
+    (await request(FeaturedMoviesQuery, {})).featuredMovies.flatMap(
+      toHeroMovie,
+    ),
+  CATALOG_FRESH_FOR,
+);
+
 export async function getHomeData() {
-  const [movies, { featuredMovies }] = await Promise.all([
+  const [movies, featured] = await Promise.all([
     listAllMovies(),
-    request(FeaturedMoviesQuery, {}),
+    getFeatured(),
   ]);
-  return { movies, featured: featuredMovies.flatMap(toHeroMovie) };
+  return { movies, featured };
 }
 
 function toHeroMovie({ feature, cast, ...movie }: FeaturedMovie) {

@@ -1,7 +1,12 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeMovie } from '../../testing/make-movie.ts';
 import { stubApi } from '../../testing/stub-api.ts';
-import { getHomeData } from './home-data.server.ts';
+
+// Each test starts without the movies that the last one left in memory.
+async function getHomeData() {
+  vi.resetModules();
+  return (await import('./home-data.server.ts')).getHomeData();
+}
 
 afterEach(() => {
   vi.unstubAllGlobals();
