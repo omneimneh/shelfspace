@@ -7,7 +7,10 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "pnpm --filter @shelfspace/web dev",
+    "dev": "pnpm --parallel --filter @shelfspace/api --filter @shelfspace/web dev",
+    "db:start": "docker compose up -d --wait database",
+    "db:migrate": "pnpm --filter @shelfspace/api db:migrate",
+    "db:seed": "pnpm --filter @shelfspace/api db:seed",
     "storybook": "pnpm --filter @shelfspace/ui storybook",
     "build": "pnpm -r build",
     "format": "prettier --write .",

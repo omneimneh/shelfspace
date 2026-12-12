@@ -9,7 +9,7 @@ One repository with pnpm workspaces. The reasons are in [DECISIONS.md](../DECISI
 | `apps/web/app/site/` | Pages and features for visitors and members |
 | `apps/web/app/admin/` | Pages and features for catalog and user management |
 | `apps/web/app/root.tsx`, `routes.ts` | The thin shell that joins both areas |
-| `apps/api/` | The Node API, and later the database schema and seed. Empty until its framework is chosen. |
+| `apps/api/` | The GraphQL API, the database schema, and the seed. See [features/api.md](features/api.md). |
 | `packages/ui/` | The design system and shared components, with its own Storybook and tests |
 
 ## Boundaries

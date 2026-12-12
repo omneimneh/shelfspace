@@ -3,7 +3,7 @@
 Shelfspace is a production-grade movie library web app, built from zero. Books may follow later as a separate feature.
 Scope: [docs/requirements.md](docs/requirements.md). Decisions and reasons: [DECISIONS.md](DECISIONS.md).
 
-Decided: React Router in framework mode with server rendering, a Node API, TypeScript, Prisma 7, Docker, Railway, Supabase Postgres, and Backblaze B2. The user decides everything else in the stack.
+Decided: React Router in framework mode with server rendering, a GraphQL API on Yoga and Pothos, TypeScript, Prisma 7, Docker, Railway, Supabase Postgres, and Backblaze B2. The user decides everything else in the stack.
 
 ## Skills
 
@@ -77,7 +77,10 @@ Run these from the repository root. They need Node 26 and pnpm 12.
 | Command | Purpose |
 | --- | --- |
 | `pnpm install` | Install packages |
-| `pnpm dev` | Run the web app with live reload |
+| `pnpm dev` | Run the site and the API with live reload |
+| `pnpm db:start` | Start the local database in Docker |
+| `pnpm db:migrate` | Apply table changes, or create them with `--name` |
+| `pnpm db:seed` | Add missing movies |
 | `pnpm storybook` | Show the design system at port 6006 |
 | `pnpm build` | Build for production |
 | `pnpm check` | Run format, lint, type, and test checks |

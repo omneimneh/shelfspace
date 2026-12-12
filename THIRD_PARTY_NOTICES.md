@@ -11,6 +11,10 @@ Shelfspace ships these works. Each license allows commercial use.
 | [Motion](https://motion.dev) | MIT | Motion B.V. |
 | [React](https://react.dev) | MIT | Meta Platforms, Inc. and affiliates |
 | [React Router](https://reactrouter.com) | MIT | React Training LLC, Remix Software Inc., Shopify Inc. |
+| [GraphQL.js](https://www.graphql-js.org) | MIT | GraphQL Contributors |
+| [GraphQL Yoga](https://the-guild.dev/graphql/yoga-server) | MIT | Graphcool, Prisma, The Guild |
+| [Pothos](https://pothos-graphql.dev) | ISC | Michael Hayes |
+| [Prisma](https://www.prisma.io) | Apache-2.0 | Prisma Data, Inc. |
 
 Movie facts come from [Wikidata](https://www.wikidata.org) under CC0.
 Posters and film frames come from Wikimedia Commons. The site's image credits page lists each one.

@@ -1,0 +1,21 @@
+# The database for local work. Production uses a managed Postgres.
+name: shelfspace
+
+services:
+  database:
+    image: postgres:17.12-alpine3.24
+    environment:
+      POSTGRES_USER: shelfspace
+      POSTGRES_DB: shelfspace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env. See .env.example.}
+    # Only this computer can connect.
+    ports: ['127.0.0.1:5432:5432']
+    volumes: ['database:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'shelfspace']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  database:

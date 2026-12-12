@@ -1,0 +1,32 @@
+import SchemaBuilder from '@pothos/core';
+import ComplexityPlugin from '@pothos/plugin-complexity';
+import PrismaPlugin from '@pothos/plugin-prisma';
+import type { Database } from '../database/database.ts';
+import type PrismaTypes from '../database/pothos-types.ts';
+import { getDatamodel } from '../database/pothos-types.ts';
+
+export type Context = {
+  database: Database;
+  showCriticScores: boolean;
+};
+
+export const builder = new SchemaBuilder<{
+  Context: Context;
+  DefaultFieldNullability: false;
+  PrismaTypes: PrismaTypes;
+}>({
+  plugins: [ComplexityPlugin, PrismaPlugin],
+  defaultFieldNullability: false,
+  prisma: {
+    client: ({ database }) => database,
+    dmmf: getDatamodel(),
+  },
+  // Room for the largest page the site asks for, and not much more.
+  complexity: {
+    defaultComplexity: 1,
+    defaultListMultiplier: 10,
+    limit: { complexity: 6000, depth: 8, breadth: 100 },
+  },
+});
+
+builder.queryType({});

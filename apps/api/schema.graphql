@@ -1,0 +1,150 @@
+enum Access {
+  RENT_OR_BUY
+  SUBSCRIPTION
+}
+
+type CastMember {
+  name: String!
+  role: String
+}
+
+"""How the movie looks when it opens the home page."""
+type Feature {
+  focus: String!
+  focusSmall: String!
+  hook: String!
+  scene: Image!
+  thumbnailSrc: String!
+}
+
+type FilterChoice {
+  movieCount: Int!
+  name: String!
+  slug: String!
+}
+
+type Image {
+  author: String
+
+  """The name of the work at its source."""
+  file: String!
+  height: Int!
+
+  """Empty when the work is public domain in the United States."""
+  license: License
+  source: String!
+  src: String!
+  width: Int!
+}
+
+type License {
+  name: String!
+  url: String!
+}
+
+type Movie {
+  """The leads come first."""
+  cast: [CastMember!]!
+  composers: [String!]!
+  countries: [String!]!
+  decade: String!
+  directors: [String!]!
+  feature: Feature
+  genre: String!
+
+  """A color from the poster, such as `#2f7a5a`."""
+  glow: String!
+  imdbId: String
+  minutes: Int
+  offers: [Offer!]!
+  overview: String!
+  poster: Image!
+
+  """The closest reasons come first. No group is empty."""
+  related: [RelatedMovies!]!
+
+  """Empty unless SHOW_CRITIC_SCORES is on."""
+  scores: Scores
+
+  """Every service that shows the movie in any country."""
+  services: [String!]!
+  slug: String!
+  title: String!
+
+  """A YouTube video from an official channel."""
+  trailerId: String
+  writers: [String!]!
+  year: Int!
+}
+
+input MovieFilter {
+  """Such as `1950s`."""
+  decade: String
+
+  """A slug from `movieFilters.genres`."""
+  genre: String
+
+  """Every word must be in the title, a director, or the cast."""
+  search: String
+
+  """A slug from `movieFilters.services`."""
+  service: String
+}
+
+"""Every choice that finds at least one movie."""
+type MovieFilters {
+  decades: [FilterChoice!]!
+  genres: [FilterChoice!]!
+  services: [FilterChoice!]!
+
+  """The first one is the default."""
+  sorts: [MovieSort!]!
+}
+
+type MoviePage {
+  movies: [Movie!]!
+  totalCount: Int!
+}
+
+enum MovieSort {
+  CRITICS
+  NEWEST
+  OLDEST
+  TITLE
+}
+
+"""A service that shows the movie in one country."""
+type Offer {
+  access: Access!
+  countryCode: String!
+  service: String!
+}
+
+type Query {
+  """The movies that open the home page, in order."""
+  featuredMovies: [Movie!]!
+  movie(slug: String!): Movie
+  movieFilters: MovieFilters!
+  movies(filter: MovieFilter, limit: Int! = 24, offset: Int! = 0, sort: MovieSort): MoviePage!
+}
+
+"""Movies that share something, such as the same director."""
+type RelatedMovies {
+  movies: [Movie!]!
+
+  """The person, genre, or decade they share."""
+  name: String!
+  reason: RelationReason!
+}
+
+enum RelationReason {
+  ACTOR
+  DECADE
+  DIRECTOR
+  GENRE
+}
+
+type Scores {
+  metacritic: Int
+  rottenTomatoes: Int!
+}

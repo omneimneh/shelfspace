@@ -1,6 +1,33 @@
 {
   "name": "@shelfspace/api",
-  "description": "The Node API",
+  "description": "The GraphQL API and the database",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "dev": "node --import ./load-env.ts --watch-path=src src/main.ts",
+    "start": "node src/main.ts",
+    "db:migrate": "node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate dev",
+    "db:deploy": "node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy",
+    "db:seed": "node --env-file-if-exists=../../.env prisma/seed/main.ts",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@pothos/core": "4.18.1",
+    "@pothos/plugin-complexity": "4.2.3",
+    "@pothos/plugin-prisma": "4.17.4",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "graphql": "17.1.0",
+    "graphql-yoga": "6.2.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-socket": "0.3.3",
+    "@types/node": "catalog:",
+    "prisma": "7.10.1",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
 }

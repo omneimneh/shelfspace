@@ -1,0 +1,25 @@
+# Shelfspace
+
+A movie library for people who cannot pick what to watch.
+
+## Run it locally
+
+You need Node 26, pnpm 12, and Docker.
+
+1. Copy `.env.example` to `.env`. Pick a database password, and write it in both lines that need it.
+2. Run `pnpm install`.
+3. Run `pnpm db:start` to start Postgres in Docker.
+4. Run `pnpm db:migrate`, and then `pnpm db:seed` to add the movies.
+5. Run `pnpm dev`, and open http://localhost:5173.
+
+The GraphQL API runs at http://localhost:4000/graphql. Open it in a browser to try queries.
+
+## Check it
+
+`pnpm check` runs the format, lint, type, and test checks. The tests do not need Docker.
+
+## Read more
+
+- [DECISIONS.md](DECISIONS.md): why the app is built this way
+- [docs/structure.md](docs/structure.md): where everything is
+- [docs/features/](docs/features/): how each feature works

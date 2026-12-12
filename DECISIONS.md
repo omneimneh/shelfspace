@@ -83,6 +83,15 @@ Embla replaces normal scrolling and assumes a 60 Hz screen. Blossom loses moment
 The site and admin need different slices of the same movie data. GraphQL lets each page ask for exactly what it shows, in one request.
 The trade-off is more setup than REST, and caching needs care because most requests use one address.
 
+### Yoga and Pothos for the API
+Pothos builds the API's types from the Prisma schema, so the database and the API cannot drift apart. Yoga is a small server that runs them.
+NestJS is better known, but it needs more code, and its build tool does not support TypeScript 7 yet. Apollo Server had released a new major version two days before.
+The trade-off is that one person maintains most of Pothos. Leaving it would mean rewriting the type definitions, but not the rules or the database.
+
+### The API stays private
+Only the site's server calls the API, so browsers cannot reach it and it needs no CORS rules. This costs one more network step for each page.
+The tests run on PGlite, a Postgres inside Node. They stay fast and need no Docker.
+
 ### Credits and cookies without banners
 Creative Commons licenses allow credit in any reasonable way for the medium. A short credit next to each poster links to a full credits page.
 We set only needed cookies, so EU rules do not require a banner. YouTube can track visitors, so trailers ask first and remember the answer.
@@ -144,3 +153,5 @@ In production with real users, we would move to a costlier database plan with ba
 - **Rejected quality:** the first drag gesture from the AI had no momentum and froze hover effects. The author asked for library research and then chose Motion.
 - **Changed feature:** the AI showed movie age as buttons for each decade, and then as a dial for one year. The author asked for a time machine that selects a range of years.
 - **Simplified suggestion:** the AI proposed writing our own parental guidance. The author asked for a link to existing guidance instead, which needs no upkeep.
+- **Rejected component:** the AI used the browser's select, although the author had chosen Ark UI. The author said it did not look good, so the AI rebuilt it on Ark UI.
+- **Wrong answer:** the AI said NestJS does not work with TypeScript 7. The author doubted it. Only the NestJS build tool fails, and there are workarounds.

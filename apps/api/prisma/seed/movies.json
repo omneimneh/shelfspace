@@ -1,0 +1,1822 @@
+[
+  {
+    "slug": "the-phantom-of-the-opera",
+    "title": "The Phantom of the Opera",
+    "year": 1925,
+    "genre": "Horror",
+    "glow": "#2f7a5a",
+    "overview": "A masked man lives below the Paris Opera and wants to make one singer a star. He also wants her for himself, and the opera house starts to pay for it.",
+    "minutes": 106,
+    "countries": ["United States"],
+    "imdbId": "tt0016220",
+    "directors": ["Rupert Julian"],
+    "writers": ["Elliott J. Clawson", "Raymond L. Schrock"],
+    "composers": ["Gustav Hinrichs"],
+    "cast": [
+      {
+        "name": "Lon Chaney",
+        "role": "The Phantom"
+      },
+      {
+        "name": "Mary Philbin",
+        "role": "Christine Daaé"
+      },
+      {
+        "name": "Norman Kerry",
+        "role": "Raoul de Chagny"
+      },
+      {
+        "name": "Arthur Edmund Carewe"
+      },
+      {
+        "name": "Gibson Gowland"
+      },
+      {
+        "name": "Snitz Edwards"
+      }
+    ],
+    "services": ["Netflix", "Apple TV"],
+    "rottenTomatoes": 90,
+    "cover": {
+      "src": "/sample/posters/phantom.webp",
+      "width": 440,
+      "height": 689,
+      "file": "The Phantom of the Opera (1925 film)",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925_film).jpg"
+    }
+  },
+  {
+    "slug": "the-general",
+    "title": "The General",
+    "year": 1926,
+    "genre": "Comedy",
+    "glow": "#4fa3e0",
+    "overview": "Spies steal a train engineer's beloved locomotive, with his fiancée on board. He chases them alone, through enemy lines and back again.",
+    "minutes": 75,
+    "countries": ["United States"],
+    "imdbId": "tt0017925",
+    "directors": ["Buster Keaton"],
+    "writers": ["Al Boasberg", "Clyde Bruckman", "Buster Keaton"],
+    "composers": [],
+    "cast": [
+      {
+        "name": "Buster Keaton",
+        "role": "Johnnie Gray"
+      },
+      {
+        "name": "Marion Mack",
+        "role": "Annabelle Lee"
+      },
+      {
+        "name": "Glen Cavender"
+      },
+      {
+        "name": "Joe Keaton"
+      },
+      {
+        "name": "Frederick Vroom"
+      }
+    ],
+    "services": ["Prime Video", "Max"],
+    "rottenTomatoes": 92,
+    "cover": {
+      "src": "/sample/posters/general.webp",
+      "width": 440,
+      "height": 644,
+      "file": "The General (1926) - Movie Poster 2",
+      "source": "https://commons.wikimedia.org/wiki/File:The_General_(1926)_-_Movie_Poster_2.png"
+    }
+  },
+  {
+    "slug": "wings",
+    "title": "Wings",
+    "year": 1927,
+    "genre": "War",
+    "glow": "#ff7a2f",
+    "overview": "Two young men from the same town love the same woman and become fighter pilots. The war in the air turns rivals into friends, and tests both.",
+    "minutes": 141,
+    "countries": ["United States"],
+    "imdbId": "tt0018578",
+    "directors": ["William A. Wellman"],
+    "writers": ["Hope Loring", "Louis D. Lighton"],
+    "composers": ["John Stepan Zamecnik"],
+    "cast": [
+      {
+        "name": "Clara Bow",
+        "role": "Mary Preston"
+      },
+      {
+        "name": "Charles Rogers",
+        "role": "Jack Powell"
+      },
+      {
+        "name": "Richard Arlen",
+        "role": "David Armstrong"
+      },
+      {
+        "name": "Gary Cooper",
+        "role": "Cadet White"
+      },
+      {
+        "name": "Henry B. Walthall"
+      },
+      {
+        "name": "Julia Swayne Gordon"
+      }
+    ],
+    "services": ["Apple TV", "MUBI"],
+    "rottenTomatoes": 94,
+    "metacritic": 78,
+    "cover": {
+      "src": "/sample/posters/wings.webp",
+      "width": 440,
+      "height": 549,
+      "file": "Wings (1927) poster",
+      "source": "https://commons.wikimedia.org/wiki/File:Wings_(1927)_poster.jpg"
+    }
+  },
+  {
+    "slug": "sunrise",
+    "title": "Sunrise",
+    "year": 1927,
+    "genre": "Romance",
+    "glow": "#e8c63a",
+    "overview": "A farmer falls for a visitor from the city, who wants his wife out of the way. A trip across the lake changes what he thought he wanted.",
+    "minutes": 91,
+    "countries": ["United States"],
+    "imdbId": "tt0018455",
+    "directors": ["F. W. Murnau"],
+    "writers": ["Carl Mayer"],
+    "composers": ["Hugo Riesenfeld"],
+    "cast": [
+      {
+        "name": "George O'Brien",
+        "role": "The Man"
+      },
+      {
+        "name": "Janet Gaynor",
+        "role": "The Wife"
+      },
+      {
+        "name": "Margaret Livingston",
+        "role": "The Woman from the City"
+      },
+      {
+        "name": "J. Farrell MacDonald"
+      },
+      {
+        "name": "Jane Winton"
+      },
+      {
+        "name": "Arthur Housman"
+      }
+    ],
+    "services": ["Netflix", "Max"],
+    "rottenTomatoes": 98,
+    "metacritic": 95,
+    "cover": {
+      "src": "/sample/posters/sunrise.webp",
+      "width": 440,
+      "height": 693,
+      "file": "Sunrise - A Song of Two Humans",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunrise_-_A_Song_of_Two_Humans.jpg"
+    }
+  },
+  {
+    "slug": "dracula",
+    "title": "Dracula",
+    "year": 1931,
+    "genre": "Horror",
+    "glow": "#1238e8",
+    "overview": "A polite count leaves Transylvania for London, and people there begin to die. One professor understands what moved in next door.",
+    "minutes": 75,
+    "countries": ["United States"],
+    "imdbId": "tt0021814",
+    "directors": ["Tod Browning"],
+    "writers": ["Garrett Fort"],
+    "composers": [],
+    "cast": [
+      {
+        "name": "Bela Lugosi",
+        "role": "Count Dracula"
+      },
+      {
+        "name": "Helen Chandler",
+        "role": "Mina"
+      },
+      {
+        "name": "David Manners",
+        "role": "John Harker"
+      },
+      {
+        "name": "Dwight Frye",
+        "role": "Renfield"
+      },
+      {
+        "name": "Edward Van Sloan",
+        "role": "Van Helsing"
+      },
+      {
+        "name": "Herbert Bunston",
+        "role": "Dr. Seward"
+      }
+    ],
+    "services": ["Prime Video", "MUBI"],
+    "rottenTomatoes": 94,
+    "metacritic": 71,
+    "cover": {
+      "src": "/sample/posters/dracula.webp",
+      "width": 440,
+      "height": 675,
+      "file": "Dracula (1931 film poster - Style A)",
+      "source": "https://commons.wikimedia.org/wiki/File:Dracula_(1931_film_poster_-_Style_A).jpg"
+    }
+  },
+  {
+    "slug": "frankenstein",
+    "title": "Frankenstein",
+    "year": 1931,
+    "genre": "Horror",
+    "glow": "#86c440",
+    "overview": "A scientist builds a man from the dead and brings him to life in a storm. Then he learns that making a life is easier than caring for one.",
+    "minutes": 71,
+    "countries": ["United States"],
+    "imdbId": "tt0021884",
+    "directors": ["James Whale"],
+    "writers": ["Francis Edward Faragoh", "Garrett Fort"],
+    "composers": ["Bernhard Kaun"],
+    "cast": [
+      {
+        "name": "Colin Clive",
+        "role": "Henry Frankenstein"
+      },
+      {
+        "name": "Mae Clarke",
+        "role": "Elizabeth"
+      },
+      {
+        "name": "Boris Karloff",
+        "role": "The Monster"
+      },
+      {
+        "name": "John Boles",
+        "role": "Victor Moritz"
+      },
+      {
+        "name": "Edward Van Sloan",
+        "role": "Dr. Waldman"
+      },
+      {
+        "name": "Dwight Frye",
+        "role": "Fritz"
+      }
+    ],
+    "services": ["Netflix", "Apple TV"],
+    "rottenTomatoes": 94,
+    "metacritic": 91,
+    "cover": {
+      "src": "/sample/posters/frankenstein.webp",
+      "width": 440,
+      "height": 658,
+      "file": "Frankenstein poster 1931",
+      "author": "Karoly Grosz",
+      "source": "https://commons.wikimedia.org/wiki/File:Frankenstein_poster_1931.jpg"
+    }
+  },
+  {
+    "slug": "the-39-steps",
+    "title": "The 39 Steps",
+    "year": 1935,
+    "genre": "Thriller",
+    "glow": "#f0c020",
+    "overview": "A stranger is killed in a visitor's London flat, and he gets the blame. He runs to Scotland to find the spies, handcuffed to a woman who does not believe him.",
+    "minutes": 86,
+    "countries": ["United Kingdom"],
+    "imdbId": "tt0026029",
+    "directors": ["Alfred Hitchcock"],
+    "writers": ["Charles Bennett", "Alma Reville", "Ian Hay"],
+    "composers": [],
+    "cast": [
+      {
+        "name": "Robert Donat",
+        "role": "Richard Hannay"
+      },
+      {
+        "name": "Madeleine Carroll",
+        "role": "Pamela"
+      },
+      {
+        "name": "Lucie Mannheim",
+        "role": "Annabella Smith"
+      },
+      {
+        "name": "Godfrey Tearle",
+        "role": "Professor Jordan"
+      },
+      {
+        "name": "Peggy Ashcroft"
+      },
+      {
+        "name": "John Laurie"
+      }
+    ],
+    "services": ["Prime Video", "Max"],
+    "rottenTomatoes": 96,
+    "cover": {
+      "src": "/sample/posters/steps.webp",
+      "width": 440,
+      "height": 653,
+      "file": "The 39 Steps (1935) - poster",
+      "source": "https://commons.wikimedia.org/wiki/File:The_39_Steps_(1935)_-_poster.jpg"
+    }
+  },
+  {
+    "slug": "the-great-dictator",
+    "title": "The Great Dictator",
+    "year": 1940,
+    "genre": "Comedy",
+    "glow": "#d4e157",
+    "overview": "A Jewish barber looks exactly like the dictator who wants to destroy his people. The mix-up gives the quiet man the loudest microphone in the country.",
+    "minutes": 125,
+    "countries": ["United States"],
+    "imdbId": "tt0032553",
+    "directors": ["Charlie Chaplin"],
+    "writers": ["Charlie Chaplin"],
+    "composers": ["Charlie Chaplin", "Meredith Willson"],
+    "cast": [
+      {
+        "name": "Charlie Chaplin",
+        "role": "The barber and Adenoid Hynkel"
+      },
+      {
+        "name": "Paulette Goddard",
+        "role": "Hannah"
+      },
+      {
+        "name": "Jack Oakie",
+        "role": "Benzino Napaloni"
+      },
+      {
+        "name": "Reginald Gardiner",
+        "role": "Schultz"
+      },
+      {
+        "name": "Henry Daniell",
+        "role": "Garbitsch"
+      },
+      {
+        "name": "Billy Gilbert",
+        "role": "Herring"
+      }
+    ],
+    "services": ["Apple TV", "MUBI"],
+    "rottenTomatoes": 92,
+    "cover": {
+      "src": "/sample/posters/dictator.webp",
+      "width": 440,
+      "height": 662,
+      "file": "The Great Dictator (1940) poster",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Great_Dictator_(1940)_poster.jpg"
+    }
+  },
+  {
+    "slug": "casablanca",
+    "title": "Casablanca",
+    "year": 1942,
+    "genre": "Romance",
+    "glow": "#d3122f",
+    "overview": "Everyone in wartime Casablanca wants a way out, and Rick's bar is where they wait. Then the woman who broke his heart asks for his help.",
+    "minutes": 102,
+    "countries": ["United States"],
+    "imdbId": "tt0034583",
+    "trailerId": "MF7JH_54d8c",
+    "directors": ["Michael Curtiz"],
+    "writers": ["Julius J. Epstein", "Philip G. Epstein", "Howard Koch"],
+    "composers": ["Max Steiner"],
+    "cast": [
+      {
+        "name": "Humphrey Bogart",
+        "role": "Rick Blaine"
+      },
+      {
+        "name": "Ingrid Bergman",
+        "role": "Ilsa Lund"
+      },
+      {
+        "name": "Paul Henreid",
+        "role": "Victor Laszlo"
+      },
+      {
+        "name": "Claude Rains",
+        "role": "Captain Renault"
+      },
+      {
+        "name": "Conrad Veidt",
+        "role": "Major Strasser"
+      },
+      {
+        "name": "Sydney Greenstreet",
+        "role": "Signor Ferrari"
+      }
+    ],
+    "services": ["Netflix", "Max"],
+    "rottenTomatoes": 99,
+    "metacritic": 100,
+    "cover": {
+      "src": "/sample/posters/casablanca.webp",
+      "width": 440,
+      "height": 652,
+      "file": "CasablancaPoster-Gold",
+      "author": "Bill Gold",
+      "source": "https://commons.wikimedia.org/wiki/File:CasablancaPoster-Gold.jpg"
+    },
+    "feature": {
+      "position": 4,
+      "hook": "He runs a bar to forget her. She walks in.",
+      "focus": "50% 30%",
+      "focusSmall": "50% 0%",
+      "thumbnailSrc": "/sample/scenes/casablanca-small.webp",
+      "scene": {
+        "src": "/sample/scenes/casablanca.webp",
+        "width": 570,
+        "height": 359,
+        "file": "Principal Cast in Casablanca Trailer crop",
+        "source": "https://commons.wikimedia.org/wiki/File:Principal_Cast_in_Casablanca_Trailer_crop.jpg"
+      }
+    }
+  },
+  {
+    "slug": "double-indemnity",
+    "title": "Double Indemnity",
+    "year": 1944,
+    "genre": "Film noir",
+    "glow": "#e8788c",
+    "overview": "An insurance salesman helps a customer's wife plan the perfect accident. His best friend at the office is the one man who never believes in accidents.",
+    "minutes": 107,
+    "countries": ["United States"],
+    "imdbId": "tt0036775",
+    "trailerId": "yKrrAa2o9Eg",
+    "directors": ["Billy Wilder"],
+    "writers": ["Billy Wilder", "Raymond Chandler"],
+    "composers": ["Miklós Rózsa"],
+    "cast": [
+      {
+        "name": "Fred MacMurray",
+        "role": "Walter Neff"
+      },
+      {
+        "name": "Barbara Stanwyck",
+        "role": "Phyllis Dietrichson"
+      },
+      {
+        "name": "Edward G. Robinson",
+        "role": "Barton Keyes"
+      },
+      {
+        "name": "Porter Hall"
+      },
+      {
+        "name": "Jean Heather",
+        "role": "Lola"
+      },
+      {
+        "name": "Tom Powers",
+        "role": "Mr. Dietrichson"
+      }
+    ],
+    "services": ["Prime Video", "MUBI"],
+    "rottenTomatoes": 97,
+    "metacritic": 95,
+    "cover": {
+      "src": "/sample/posters/indemnity.webp",
+      "width": 440,
+      "height": 664,
+      "file": "Double Indemnity (1944 poster)",
+      "source": "https://commons.wikimedia.org/wiki/File:Double_Indemnity_(1944_poster).jpg"
+    }
+  },
+  {
+    "slug": "gilda",
+    "title": "Gilda",
+    "year": 1946,
+    "genre": "Film noir",
+    "glow": "#00a88c",
+    "overview": "A gambler finds work with a casino owner in Buenos Aires. Then the boss comes home with a new wife, and the two of them already know each other.",
+    "minutes": 110,
+    "countries": ["United States"],
+    "imdbId": "tt0038559",
+    "directors": ["Charles Vidor"],
+    "writers": ["Marion Parsonnet"],
+    "composers": ["Hugo Friedhofer"],
+    "cast": [
+      {
+        "name": "Rita Hayworth",
+        "role": "Gilda"
+      },
+      {
+        "name": "Glenn Ford",
+        "role": "Johnny Farrell"
+      },
+      {
+        "name": "George Macready",
+        "role": "Ballin Mundson"
+      },
+      {
+        "name": "Joseph Calleia"
+      },
+      {
+        "name": "Steven Geray"
+      },
+      {
+        "name": "Joe Sawyer"
+      }
+    ],
+    "services": ["Netflix", "Apple TV"],
+    "rottenTomatoes": 90,
+    "cover": {
+      "src": "/sample/posters/gilda.webp",
+      "width": 440,
+      "height": 664,
+      "file": "Gilda (1946 one-sheet poster - Style B)",
+      "source": "https://commons.wikimedia.org/wiki/File:Gilda_(1946_one-sheet_poster_-_Style_B).jpg"
+    }
+  },
+  {
+    "slug": "notorious",
+    "title": "Notorious",
+    "year": 1946,
+    "genre": "Thriller",
+    "glow": "#3f8fb0",
+    "overview": "An American agent recruits a traitor's daughter to spy on her father's friends in Rio. The job asks her to marry one of them, and the agent says nothing.",
+    "minutes": 102,
+    "countries": ["United States"],
+    "imdbId": "tt0038787",
+    "directors": ["Alfred Hitchcock"],
+    "writers": ["Ben Hecht"],
+    "composers": ["Roy Webb"],
+    "cast": [
+      {
+        "name": "Cary Grant",
+        "role": "Devlin"
+      },
+      {
+        "name": "Ingrid Bergman",
+        "role": "Alicia Huberman"
+      },
+      {
+        "name": "Claude Rains",
+        "role": "Alexander Sebastian"
+      },
+      {
+        "name": "Louis Calhern",
+        "role": "Paul Prescott"
+      },
+      {
+        "name": "Leopoldine Konstantin",
+        "role": "Madame Sebastian"
+      },
+      {
+        "name": "Reinhold Schünzel"
+      }
+    ],
+    "services": ["Prime Video", "Max"],
+    "rottenTomatoes": 96,
+    "metacritic": 100,
+    "cover": {
+      "src": "/sample/posters/notorious.webp",
+      "width": 440,
+      "height": 658,
+      "file": "Notorious (1946 film poster)",
+      "source": "https://commons.wikimedia.org/wiki/File:Notorious_(1946_film_poster).jpg"
+    }
+  },
+  {
+    "slug": "its-a-wonderful-life",
+    "title": "It's a Wonderful Life",
+    "year": 1946,
+    "genre": "Drama",
+    "glow": "#d8452f",
+    "overview": "George Bailey gave up every plan he had to help his small town. On his worst night, an angel shows him that town without him.",
+    "minutes": 125,
+    "countries": ["United States"],
+    "imdbId": "tt0038650",
+    "directors": ["Frank Capra"],
+    "writers": ["Frances Goodrich", "Albert Hackett", "Frank Capra"],
+    "composers": ["Dimitri Tiomkin"],
+    "cast": [
+      {
+        "name": "James Stewart",
+        "role": "George Bailey"
+      },
+      {
+        "name": "Donna Reed",
+        "role": "Mary Hatch"
+      },
+      {
+        "name": "Lionel Barrymore",
+        "role": "Mr. Potter"
+      },
+      {
+        "name": "Thomas Mitchell",
+        "role": "Uncle Billy"
+      },
+      {
+        "name": "Henry Travers",
+        "role": "Clarence"
+      },
+      {
+        "name": "Beulah Bondi"
+      }
+    ],
+    "services": ["Apple TV", "MUBI"],
+    "rottenTomatoes": 94,
+    "metacritic": 89,
+    "cover": {
+      "src": "/sample/posters/wonderful.webp",
+      "width": 440,
+      "height": 663,
+      "file": "It's a Wonderful Life (1946 poster)",
+      "source": "https://commons.wikimedia.org/wiki/File:It%27s_a_Wonderful_Life_(1946_poster).jpeg"
+    }
+  },
+  {
+    "slug": "all-about-eve",
+    "title": "All About Eve",
+    "year": 1950,
+    "genre": "Drama",
+    "glow": "#e0342c",
+    "overview": "A shy fan becomes the assistant of a great stage actress. She is helpful, grateful, and always watching.",
+    "minutes": 138,
+    "countries": ["United States"],
+    "imdbId": "tt0042192",
+    "directors": ["Joseph L. Mankiewicz"],
+    "writers": ["Joseph L. Mankiewicz"],
+    "composers": ["Alfred Newman"],
+    "cast": [
+      {
+        "name": "Bette Davis",
+        "role": "Margo Channing"
+      },
+      {
+        "name": "Anne Baxter",
+        "role": "Eve Harrington"
+      },
+      {
+        "name": "George Sanders",
+        "role": "Addison DeWitt"
+      },
+      {
+        "name": "Celeste Holm",
+        "role": "Karen Richards"
+      },
+      {
+        "name": "Gary Merrill",
+        "role": "Bill Sampson"
+      },
+      {
+        "name": "Thelma Ritter",
+        "role": "Birdie"
+      }
+    ],
+    "services": ["Netflix", "Max"],
+    "rottenTomatoes": 99,
+    "metacritic": 98,
+    "cover": {
+      "src": "/sample/posters/eve.webp",
+      "width": 440,
+      "height": 675,
+      "file": "All About Eve (1950 poster - retouch)",
+      "source": "https://commons.wikimedia.org/wiki/File:All_About_Eve_(1950_poster_-_retouch).jpg"
+    }
+  },
+  {
+    "slug": "rebel-without-a-cause",
+    "title": "Rebel Without a Cause",
+    "year": 1955,
+    "genre": "Drama",
+    "glow": "#e2482d",
+    "overview": "A teenager starts again at a new school and makes the wrong enemies on day one. Over one night, three lonely kids try to be a family.",
+    "minutes": 106,
+    "countries": ["United States"],
+    "imdbId": "tt0048545",
+    "directors": ["Nicholas Ray"],
+    "writers": ["Stewart Stern"],
+    "composers": ["Leonard Rosenman"],
+    "cast": [
+      {
+        "name": "James Dean",
+        "role": "Jim Stark"
+      },
+      {
+        "name": "Natalie Wood",
+        "role": "Judy"
+      },
+      {
+        "name": "Sal Mineo",
+        "role": "Plato"
+      },
+      {
+        "name": "Jim Backus",
+        "role": "Frank Stark"
+      },
+      {
+        "name": "Ann Doran"
+      },
+      {
+        "name": "Corey Allen",
+        "role": "Buzz"
+      }
+    ],
+    "services": ["Prime Video", "MUBI"],
+    "rottenTomatoes": 91,
+    "metacritic": 89,
+    "cover": {
+      "src": "/sample/posters/rebel.webp",
+      "width": 440,
+      "height": 676,
+      "file": "Rebel Without a Cause (1955 poster)",
+      "source": "https://commons.wikimedia.org/wiki/File:Rebel_Without_a_Cause_(1955_poster).jpg"
+    }
+  },
+  {
+    "slug": "the-searchers",
+    "title": "The Searchers",
+    "year": 1956,
+    "genre": "Western",
+    "glow": "#f39a1f",
+    "overview": "A war veteran spends years looking for his niece, taken in a raid. The young man beside him starts to fear what happens when they find her.",
+    "minutes": 119,
+    "countries": ["United States"],
+    "imdbId": "tt0049730",
+    "trailerId": "ii_7QnXPQxA",
+    "directors": ["John Ford"],
+    "writers": ["Frank S. Nugent"],
+    "composers": ["Max Steiner"],
+    "cast": [
+      {
+        "name": "John Wayne",
+        "role": "Ethan Edwards"
+      },
+      {
+        "name": "Jeffrey Hunter",
+        "role": "Martin Pawley"
+      },
+      {
+        "name": "Vera Miles",
+        "role": "Laurie Jorgensen"
+      },
+      {
+        "name": "Ward Bond",
+        "role": "Reverend Clayton"
+      },
+      {
+        "name": "Natalie Wood",
+        "role": "Debbie Edwards"
+      },
+      {
+        "name": "John Qualen",
+        "role": "Lars Jorgensen"
+      }
+    ],
+    "services": ["Netflix", "Apple TV"],
+    "rottenTomatoes": 87,
+    "metacritic": 94,
+    "cover": {
+      "src": "/sample/posters/searchers.webp",
+      "width": 440,
+      "height": 673,
+      "file": "SearchersPoster-BillGold",
+      "author": "Bill Gold",
+      "source": "https://commons.wikimedia.org/wiki/File:SearchersPoster-BillGold.jpg"
+    },
+    "feature": {
+      "position": 2,
+      "hook": "A search for a lost girl becomes an obsession.",
+      "focus": "50% 40%",
+      "focusSmall": "30% 0%",
+      "thumbnailSrc": "/sample/scenes/searchers-small.webp",
+      "scene": {
+        "src": "/sample/scenes/searchers.webp",
+        "width": 872,
+        "height": 477,
+        "file": "The searchers Ford Trailer screenshot (15)",
+        "source": "https://commons.wikimedia.org/wiki/File:The_searchers_Ford_Trailer_screenshot_(15).jpg"
+      }
+    }
+  },
+  {
+    "slug": "the-bridge-on-the-river-kwai",
+    "title": "The Bridge on the River Kwai",
+    "year": 1957,
+    "genre": "War",
+    "glow": "#e23a22",
+    "overview": "British prisoners must build a railway bridge for their captors. Their colonel decides to build it well, while others are on the way to blow it up.",
+    "minutes": 156,
+    "countries": ["United Kingdom", "United States"],
+    "imdbId": "tt0050212",
+    "directors": ["David Lean"],
+    "writers": ["Carl Foreman", "Michael Wilson"],
+    "composers": ["Malcolm Arnold"],
+    "cast": [
+      {
+        "name": "William Holden",
+        "role": "Shears"
+      },
+      {
+        "name": "Alec Guinness",
+        "role": "Colonel Nicholson"
+      },
+      {
+        "name": "Jack Hawkins",
+        "role": "Major Warden"
+      },
+      {
+        "name": "Sessue Hayakawa",
+        "role": "Colonel Saito"
+      },
+      {
+        "name": "James Donald",
+        "role": "Major Clipton"
+      },
+      {
+        "name": "Geoffrey Horne",
+        "role": "Lieutenant Joyce"
+      }
+    ],
+    "services": ["Prime Video", "Max"],
+    "rottenTomatoes": 96,
+    "metacritic": 88,
+    "cover": {
+      "src": "/sample/posters/kwai.webp",
+      "width": 440,
+      "height": 681,
+      "file": "The Bridge on the River Kwai (1958 US poster - Style A)",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Bridge_on_the_River_Kwai_(1958_US_poster_-_Style_A).jpg"
+    }
+  },
+  {
+    "slug": "vertigo",
+    "title": "Vertigo",
+    "year": 1958,
+    "genre": "Thriller",
+    "glow": "#ff4a1c",
+    "overview": "A detective who is afraid of heights follows a friend's wife around San Francisco. Watching her becomes a job, then a love, then something worse.",
+    "minutes": 128,
+    "countries": ["United States"],
+    "imdbId": "tt0052357",
+    "trailerId": "Z5jvQwwHQNY",
+    "directors": ["Alfred Hitchcock"],
+    "writers": ["Alec Coppel", "Samuel A. Taylor"],
+    "composers": ["Bernard Herrmann"],
+    "cast": [
+      {
+        "name": "James Stewart",
+        "role": "Scottie Ferguson"
+      },
+      {
+        "name": "Kim Novak",
+        "role": "Madeleine Elster"
+      },
+      {
+        "name": "Barbara Bel Geddes",
+        "role": "Midge"
+      },
+      {
+        "name": "Tom Helmore",
+        "role": "Gavin Elster"
+      },
+      {
+        "name": "Henry Jones"
+      },
+      {
+        "name": "Ellen Corby"
+      }
+    ],
+    "services": ["Apple TV", "MUBI"],
+    "rottenTomatoes": 93,
+    "metacritic": 100,
+    "cover": {
+      "src": "/sample/posters/vertigo.webp",
+      "width": 440,
+      "height": 682,
+      "file": "Vertigomovie",
+      "author": "Saul Bass",
+      "source": "https://commons.wikimedia.org/wiki/File:Vertigomovie.jpg"
+    },
+    "feature": {
+      "position": 5,
+      "hook": "He was hired to follow her. He never stopped.",
+      "focus": "50% 35%",
+      "focusSmall": "50% 0%",
+      "thumbnailSrc": "/sample/scenes/vertigo-small.webp",
+      "scene": {
+        "src": "/sample/scenes/vertigo.webp",
+        "width": 628,
+        "height": 352,
+        "file": "Vertigo 1958 trailer embrace",
+        "source": "https://commons.wikimedia.org/wiki/File:Vertigo_1958_trailer_embrace.jpg"
+      }
+    }
+  },
+  {
+    "slug": "anatomy-of-a-murder",
+    "title": "Anatomy of a Murder",
+    "year": 1959,
+    "genre": "Crime",
+    "glow": "#ffab00",
+    "overview": "A soldier admits that he killed a man, and a small-town lawyer takes the case. In court, the truth matters less than what the jury can be told.",
+    "minutes": 160,
+    "countries": ["United States"],
+    "imdbId": "tt0052561",
+    "directors": ["Otto Preminger"],
+    "writers": ["Wendell Mayes"],
+    "composers": ["Duke Ellington"],
+    "cast": [
+      {
+        "name": "James Stewart",
+        "role": "Paul Biegler"
+      },
+      {
+        "name": "Lee Remick",
+        "role": "Laura Manion"
+      },
+      {
+        "name": "Ben Gazzara",
+        "role": "Frederick Manion"
+      },
+      {
+        "name": "Arthur O'Connell",
+        "role": "Parnell McCarthy"
+      },
+      {
+        "name": "George C. Scott",
+        "role": "Claude Dancer"
+      },
+      {
+        "name": "Eve Arden",
+        "role": "Maida"
+      }
+    ],
+    "services": ["Netflix", "Max"],
+    "rottenTomatoes": 100,
+    "metacritic": 95,
+    "cover": {
+      "src": "/sample/posters/anatomy.webp",
+      "width": 440,
+      "height": 652,
+      "file": "AnatomyMurder2",
+      "author": "Saul Bass",
+      "source": "https://commons.wikimedia.org/wiki/File:AnatomyMurder2.jpg"
+    }
+  },
+  {
+    "slug": "plan-9-from-outer-space",
+    "title": "Plan 9 from Outer Space",
+    "year": 1959,
+    "genre": "Science fiction",
+    "glow": "#5b3df0",
+    "overview": "Aliens raise the dead near Hollywood to stop humans from building a terrible weapon. The saucers wobble, and that is half the fun.",
+    "minutes": 79,
+    "countries": ["United States"],
+    "imdbId": "tt0052077",
+    "directors": ["Ed Wood"],
+    "writers": ["Ed Wood"],
+    "composers": [],
+    "cast": [
+      {
+        "name": "Gregory Walcott",
+        "role": "Jeff Trent"
+      },
+      {
+        "name": "Mona McKinnon",
+        "role": "Paula Trent"
+      },
+      {
+        "name": "Tor Johnson",
+        "role": "Inspector Clay"
+      },
+      {
+        "name": "Maila Nurmi",
+        "role": "Vampire Girl"
+      },
+      {
+        "name": "Bela Lugosi"
+      },
+      {
+        "name": "Dudley Manlove",
+        "role": "Eros"
+      }
+    ],
+    "services": ["Prime Video", "MUBI"],
+    "rottenTomatoes": 66,
+    "cover": {
+      "src": "/sample/posters/plan9.webp",
+      "width": 440,
+      "height": 684,
+      "file": "Plan nine from outer space",
+      "source": "https://commons.wikimedia.org/wiki/File:Plan_nine_from_outer_space.jpg"
+    }
+  },
+  {
+    "slug": "rio-bravo",
+    "title": "Rio Bravo",
+    "year": 1959,
+    "genre": "Western",
+    "glow": "#b98a4a",
+    "overview": "A sheriff holds a killer in jail while a hired gang surrounds the town. His only help is a drunk, an old man, a boy, and a gambler who should have left.",
+    "minutes": 136,
+    "countries": ["United States"],
+    "imdbId": "tt0053221",
+    "directors": ["Howard Hawks"],
+    "writers": ["Jules Furthman", "Leigh Brackett"],
+    "composers": ["Dimitri Tiomkin"],
+    "cast": [
+      {
+        "name": "John Wayne",
+        "role": "John T. Chance"
+      },
+      {
+        "name": "Dean Martin",
+        "role": "Dude"
+      },
+      {
+        "name": "Ricky Nelson",
+        "role": "Colorado"
+      },
+      {
+        "name": "Angie Dickinson",
+        "role": "Feathers"
+      },
+      {
+        "name": "Walter Brennan",
+        "role": "Stumpy"
+      },
+      {
+        "name": "Ward Bond",
+        "role": "Pat Wheeler"
+      }
+    ],
+    "services": ["Netflix", "Apple TV"],
+    "rottenTomatoes": 96,
+    "metacritic": 93,
+    "cover": {
+      "src": "/sample/posters/riobravo.webp",
+      "width": 440,
+      "height": 686,
+      "file": "Rio Bravo (1959 poster)",
+      "source": "https://commons.wikimedia.org/wiki/File:Rio_Bravo_(1959_poster).jpg"
+    }
+  },
+  {
+    "slug": "north-by-northwest",
+    "title": "North by Northwest",
+    "year": 1959,
+    "genre": "Thriller",
+    "glow": "#e2502a",
+    "overview": "Spies mistake an advertising man for an agent who does not exist. Framed for murder, he runs from New York to Mount Rushmore, and a stranger on the train may be helping him.",
+    "minutes": 136,
+    "countries": ["United States"],
+    "imdbId": "tt0053125",
+    "trailerId": "cPNiwc3ogIo",
+    "directors": ["Alfred Hitchcock"],
+    "writers": ["Ernest Lehman"],
+    "composers": ["Bernard Herrmann"],
+    "cast": [
+      {
+        "name": "Cary Grant",
+        "role": "Roger Thornhill"
+      },
+      {
+        "name": "Eva Marie Saint",
+        "role": "Eve Kendall"
+      },
+      {
+        "name": "James Mason",
+        "role": "Phillip Vandamm"
+      },
+      {
+        "name": "Martin Landau",
+        "role": "Leonard"
+      },
+      {
+        "name": "Jessie Royce Landis",
+        "role": "Clara Thornhill"
+      },
+      {
+        "name": "Leo G. Carroll",
+        "role": "The Professor"
+      }
+    ],
+    "services": ["Prime Video", "Max"],
+    "rottenTomatoes": 97,
+    "metacritic": 98,
+    "cover": {
+      "src": "/sample/posters/northwest.webp",
+      "width": 440,
+      "height": 769,
+      "file": "Northbynorthwest1",
+      "source": "https://commons.wikimedia.org/wiki/File:Northbynorthwest1.jpg"
+    },
+    "feature": {
+      "position": 1,
+      "hook": "One wrong name, and the whole country is hunting him.",
+      "focus": "60% 30%",
+      "focusSmall": "26% 0%",
+      "thumbnailSrc": "/sample/scenes/northwest-small.webp",
+      "scene": {
+        "src": "/sample/scenes/northwest.webp",
+        "width": 1088,
+        "height": 576,
+        "file": "North by Northwest movie trailer screenshot (10)",
+        "source": "https://commons.wikimedia.org/wiki/File:North_by_Northwest_movie_trailer_screenshot_(10).jpg"
+      }
+    }
+  },
+  {
+    "slug": "psycho",
+    "title": "Psycho",
+    "year": 1960,
+    "genre": "Horror",
+    "glow": "#f7e600",
+    "overview": "A woman on the run with stolen money stops at a quiet motel in the rain. The young owner is kind, and his mother is listening.",
+    "minutes": 109,
+    "countries": ["United States"],
+    "imdbId": "tt0054215",
+    "directors": ["Alfred Hitchcock"],
+    "writers": ["Joseph Stefano"],
+    "composers": ["Bernard Herrmann"],
+    "cast": [
+      {
+        "name": "Anthony Perkins",
+        "role": "Norman Bates"
+      },
+      {
+        "name": "Janet Leigh",
+        "role": "Marion Crane"
+      },
+      {
+        "name": "Vera Miles",
+        "role": "Lila Crane"
+      },
+      {
+        "name": "John Gavin",
+        "role": "Sam Loomis"
+      },
+      {
+        "name": "Martin Balsam",
+        "role": "Arbogast"
+      },
+      {
+        "name": "John McIntire",
+        "role": "Sheriff Chambers"
+      }
+    ],
+    "services": ["Apple TV", "MUBI"],
+    "rottenTomatoes": 97,
+    "metacritic": 97,
+    "cover": {
+      "src": "/sample/posters/psycho.webp",
+      "width": 440,
+      "height": 652,
+      "file": "Psycho (1960) theatrical poster (retouched)",
+      "author": "Macario Gómez Quibus",
+      "source": "https://commons.wikimedia.org/wiki/File:Psycho_(1960)_theatrical_poster_(retouched).jpg"
+    }
+  },
+  {
+    "slug": "the-magnificent-seven",
+    "title": "The Magnificent Seven",
+    "year": 1960,
+    "genre": "Western",
+    "glow": "#ffc81f",
+    "overview": "Bandits rob the same Mexican village after every harvest. The farmers pool what little they have and hire seven gunmen to teach them to fight back.",
+    "minutes": 128,
+    "countries": ["United States"],
+    "imdbId": "tt0054047",
+    "directors": ["John Sturges"],
+    "writers": ["William Roberts"],
+    "composers": ["Elmer Bernstein"],
+    "cast": [
+      {
+        "name": "Yul Brynner",
+        "role": "Chris Adams"
+      },
+      {
+        "name": "Steve McQueen",
+        "role": "Vin Tanner"
+      },
+      {
+        "name": "Eli Wallach",
+        "role": "Calvera"
+      },
+      {
+        "name": "Charles Bronson",
+        "role": "Bernardo O'Reilly"
+      },
+      {
+        "name": "James Coburn",
+        "role": "Britt"
+      },
+      {
+        "name": "Robert Vaughn",
+        "role": "Lee"
+      }
+    ],
+    "services": ["Netflix", "Max"],
+    "rottenTomatoes": 89,
+    "metacritic": 74,
+    "cover": {
+      "src": "/sample/posters/seven.webp",
+      "width": 440,
+      "height": 674,
+      "file": "The Magnificent Seven (1960 poster)",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Magnificent_Seven_(1960_poster).jpg"
+    }
+  },
+  {
+    "slug": "spartacus",
+    "title": "Spartacus",
+    "year": 1960,
+    "genre": "Historical",
+    "glow": "#efe9dd",
+    "overview": "A slave trained to kill for a crowd turns on his owners instead. Thousands join him, and Rome sends everything it has.",
+    "minutes": 197,
+    "countries": ["United States"],
+    "imdbId": "tt0054331",
+    "directors": ["Stanley Kubrick"],
+    "writers": ["Dalton Trumbo"],
+    "composers": ["Alex North"],
+    "cast": [
+      {
+        "name": "Kirk Douglas",
+        "role": "Spartacus"
+      },
+      {
+        "name": "Laurence Olivier",
+        "role": "Crassus"
+      },
+      {
+        "name": "Jean Simmons",
+        "role": "Varinia"
+      },
+      {
+        "name": "Charles Laughton",
+        "role": "Gracchus"
+      },
+      {
+        "name": "Peter Ustinov",
+        "role": "Batiatus"
+      },
+      {
+        "name": "Tony Curtis",
+        "role": "Antoninus"
+      }
+    ],
+    "services": ["Prime Video", "MUBI"],
+    "rottenTomatoes": 94,
+    "metacritic": 87,
+    "cover": {
+      "src": "/sample/posters/spartacus.webp",
+      "width": 440,
+      "height": 660,
+      "file": "Spartacus - 1960 - poster",
+      "author": "Reynold Brown",
+      "source": "https://commons.wikimedia.org/wiki/File:Spartacus_-_1960_-_poster.png"
+    }
+  },
+  {
+    "slug": "lawrence-of-arabia",
+    "title": "Lawrence of Arabia",
+    "year": 1962,
+    "genre": "Adventure",
+    "glow": "#e2a54a",
+    "overview": "A young British officer crosses the desert and unites Arab tribes against the Ottoman army. The further he goes, the less he knows whose side he is on.",
+    "minutes": 216,
+    "countries": ["United Kingdom", "United States"],
+    "imdbId": "tt0056172",
+    "directors": ["David Lean"],
+    "writers": ["Robert Bolt", "Michael Wilson"],
+    "composers": ["Maurice Jarre"],
+    "cast": [
+      {
+        "name": "Peter O'Toole",
+        "role": "T. E. Lawrence"
+      },
+      {
+        "name": "Alec Guinness",
+        "role": "Prince Faisal"
+      },
+      {
+        "name": "Omar Sharif",
+        "role": "Sherif Ali"
+      },
+      {
+        "name": "Anthony Quinn",
+        "role": "Auda abu Tayi"
+      },
+      {
+        "name": "Jack Hawkins",
+        "role": "General Allenby"
+      },
+      {
+        "name": "José Ferrer",
+        "role": "The Turkish Bey"
+      }
+    ],
+    "services": ["Netflix", "Apple TV"],
+    "rottenTomatoes": 93,
+    "metacritic": 100,
+    "cover": {
+      "src": "/sample/posters/lawrence.webp",
+      "width": 440,
+      "height": 670,
+      "file": "Lawrence of arabia ver3 xxlg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lawrence_of_arabia_ver3_xxlg.jpg"
+    }
+  },
+  {
+    "slug": "charade",
+    "title": "Charade",
+    "year": 1963,
+    "genre": "Romance",
+    "glow": "#ff8ac0",
+    "overview": "A widow in Paris learns that her husband stole a fortune, and three men want it back. A charming stranger offers to help, under a new name each day.",
+    "minutes": 113,
+    "countries": ["United States"],
+    "imdbId": "tt0056923",
+    "trailerId": "C6T2Q4XO7uA",
+    "directors": ["Stanley Donen"],
+    "writers": ["Peter Stone"],
+    "composers": ["Henry Mancini"],
+    "cast": [
+      {
+        "name": "Cary Grant",
+        "role": "Peter Joshua"
+      },
+      {
+        "name": "Audrey Hepburn",
+        "role": "Regina Lampert"
+      },
+      {
+        "name": "Walter Matthau",
+        "role": "Hamilton Bartholomew"
+      },
+      {
+        "name": "James Coburn",
+        "role": "Tex Panthollow"
+      },
+      {
+        "name": "George Kennedy",
+        "role": "Herman Scobie"
+      },
+      {
+        "name": "Ned Glass",
+        "role": "Leopold Gideon"
+      }
+    ],
+    "services": ["Prime Video", "Max"],
+    "rottenTomatoes": 94,
+    "metacritic": 83,
+    "cover": {
+      "src": "/sample/posters/charade.webp",
+      "width": 440,
+      "height": 678,
+      "file": "Charade (1963 poster)",
+      "source": "https://commons.wikimedia.org/wiki/File:Charade_(1963_poster).jpg"
+    },
+    "feature": {
+      "position": 3,
+      "hook": "Her husband is dead, the money is gone, and everyone is lying.",
+      "focus": "50% 30%",
+      "focusSmall": "50% 0%",
+      "thumbnailSrc": "/sample/scenes/charade-small.webp",
+      "scene": {
+        "src": "/sample/scenes/charade.webp",
+        "width": 1600,
+        "height": 865,
+        "file": "Charade 1963 Audrey Hepburn and Cary Grant",
+        "source": "https://commons.wikimedia.org/wiki/File:Charade_1963_Audrey_Hepburn_and_Cary_Grant.jpg"
+      }
+    }
+  },
+  {
+    "slug": "cleopatra",
+    "title": "Cleopatra",
+    "year": 1963,
+    "genre": "Historical",
+    "glow": "#8a4fc0",
+    "overview": "The queen of Egypt wins over Caesar, and then Mark Antony, to keep her throne. Rome is watching, and Octavian is in no hurry.",
+    "minutes": 241,
+    "countries": ["United States", "United Kingdom", "Switzerland"],
+    "imdbId": "tt0056937",
+    "directors": ["Joseph L. Mankiewicz"],
+    "writers": ["Joseph L. Mankiewicz", "Ranald MacDougall", "Sidney Buchman"],
+    "composers": ["Alex North"],
+    "cast": [
+      {
+        "name": "Elizabeth Taylor",
+        "role": "Cleopatra"
+      },
+      {
+        "name": "Richard Burton",
+        "role": "Mark Antony"
+      },
+      {
+        "name": "Rex Harrison",
+        "role": "Julius Caesar"
+      },
+      {
+        "name": "Roddy McDowall",
+        "role": "Octavian"
+      },
+      {
+        "name": "Martin Landau",
+        "role": "Rufio"
+      },
+      {
+        "name": "Hume Cronyn",
+        "role": "Sosigenes"
+      }
+    ],
+    "services": ["Apple TV", "MUBI"],
+    "rottenTomatoes": 56,
+    "metacritic": 60,
+    "cover": {
+      "src": "/sample/posters/cleopatra.webp",
+      "width": 440,
+      "height": 671,
+      "file": "Cleopatra poster",
+      "source": "https://commons.wikimedia.org/wiki/File:Cleopatra_poster.jpg"
+    }
+  },
+  {
+    "slug": "the-sound-of-music",
+    "title": "The Sound of Music",
+    "year": 1965,
+    "genre": "Musical",
+    "glow": "#e0608a",
+    "overview": "A young woman who is too lively for the convent becomes a governess for seven children. She brings music back to the house, just as Austria starts to change.",
+    "minutes": 174,
+    "countries": ["United States"],
+    "imdbId": "tt0059742",
+    "directors": ["Robert Wise"],
+    "writers": ["Ernest Lehman"],
+    "composers": ["Richard Rodgers", "Irwin Kostal"],
+    "cast": [
+      {
+        "name": "Julie Andrews",
+        "role": "Maria"
+      },
+      {
+        "name": "Christopher Plummer",
+        "role": "Captain von Trapp"
+      },
+      {
+        "name": "Eleanor Parker",
+        "role": "The Baroness"
+      },
+      {
+        "name": "Richard Haydn",
+        "role": "Max Detweiler"
+      },
+      {
+        "name": "Peggy Wood",
+        "role": "Mother Abbess"
+      },
+      {
+        "name": "Charmian Carr",
+        "role": "Liesl"
+      }
+    ],
+    "services": ["Netflix", "Max"],
+    "rottenTomatoes": 83,
+    "metacritic": 63,
+    "cover": {
+      "src": "/sample/posters/music.webp",
+      "width": 440,
+      "height": 660,
+      "file": "Sound of music",
+      "source": "https://commons.wikimedia.org/wiki/File:Sound_of_music.jpg"
+    }
+  },
+  {
+    "slug": "cool-hand-luke",
+    "title": "Cool Hand Luke",
+    "year": 1967,
+    "genre": "Drama",
+    "glow": "#e8402c",
+    "overview": "Luke goes to a prison camp for cutting the heads off parking meters. He will not stay down, and that makes him a hero and a problem.",
+    "minutes": 123,
+    "countries": ["United States"],
+    "imdbId": "tt0061512",
+    "directors": ["Stuart Rosenberg"],
+    "writers": ["Donn Pearce", "Frank Pierson"],
+    "composers": ["Lalo Schifrin"],
+    "cast": [
+      {
+        "name": "Paul Newman",
+        "role": "Luke"
+      },
+      {
+        "name": "George Kennedy",
+        "role": "Dragline"
+      },
+      {
+        "name": "Strother Martin",
+        "role": "Captain"
+      },
+      {
+        "name": "J. D. Cannon",
+        "role": "Society Red"
+      },
+      {
+        "name": "Jo Van Fleet",
+        "role": "Arletta"
+      },
+      {
+        "name": "Harry Dean Stanton",
+        "role": "Tramp"
+      }
+    ],
+    "services": ["Prime Video", "MUBI"],
+    "rottenTomatoes": 100,
+    "metacritic": 92,
+    "cover": {
+      "src": "/sample/posters/coolhand.webp",
+      "width": 440,
+      "height": 620,
+      "file": "Cool Hand Luke poster",
+      "source": "https://commons.wikimedia.org/wiki/File:Cool_Hand_Luke_poster.jpg"
+    }
+  },
+  {
+    "slug": "mash",
+    "title": "MASH",
+    "year": 1970,
+    "genre": "Comedy",
+    "glow": "#8fa04a",
+    "overview": "Surgeons at a field hospital in Korea save lives all day. The rest of the time, they break every rule the army has to stay sane.",
+    "minutes": 116,
+    "countries": ["United States"],
+    "imdbId": "tt0066026",
+    "directors": ["Robert Altman"],
+    "writers": ["Ring Lardner Jr."],
+    "composers": ["Johnny Mandel"],
+    "cast": [
+      {
+        "name": "Donald Sutherland",
+        "role": "Hawkeye Pierce"
+      },
+      {
+        "name": "Elliott Gould",
+        "role": "Trapper John McIntyre"
+      },
+      {
+        "name": "Tom Skerritt",
+        "role": "Duke Forrest"
+      },
+      {
+        "name": "Sally Kellerman",
+        "role": "Margaret Houlihan"
+      },
+      {
+        "name": "Robert Duvall",
+        "role": "Frank Burns"
+      },
+      {
+        "name": "René Auberjonois",
+        "role": "Father Mulcahy"
+      }
+    ],
+    "services": ["Netflix", "Apple TV"],
+    "rottenTomatoes": 85,
+    "metacritic": 80,
+    "cover": {
+      "src": "/sample/posters/mash.webp",
+      "width": 440,
+      "height": 665,
+      "file": "M*A*S*H (1970 film poster)",
+      "source": "https://commons.wikimedia.org/wiki/File:M*A*S*H_(1970_film_poster).jpg"
+    }
+  },
+  {
+    "slug": "volcano",
+    "title": "Volcano",
+    "year": 2011,
+    "genre": "Drama",
+    "glow": "#9fe0dc",
+    "overview": "A bitter man retires and finds that his family is happier without him. When his wife falls ill, he gets a late and hard chance to care for someone.",
+    "minutes": 99,
+    "countries": ["Iceland"],
+    "imdbId": "tt1695831",
+    "directors": ["Rúnar Rúnarsson"],
+    "writers": ["Rúnar Rúnarsson"],
+    "composers": ["Kjartan Sveinsson"],
+    "cast": [
+      {
+        "name": "Theódór Júlíusson",
+        "role": "Hannes"
+      },
+      {
+        "name": "Margrét Helga Jóhannsdóttir",
+        "role": "Anna"
+      },
+      {
+        "name": "Elma Lísa Gunnarsdóttir"
+      },
+      {
+        "name": "Þorsteinn Bachmann"
+      },
+      {
+        "name": "Benedikt Erlingsson"
+      }
+    ],
+    "services": ["Prime Video", "Max"],
+    "cover": {
+      "src": "/sample/posters/volcano.webp",
+      "width": 440,
+      "height": 635,
+      "file": "Affiche 4 Volcano Fr",
+      "author": "EyeSteelFilm",
+      "source": "https://commons.wikimedia.org/wiki/File:Affiche_4_Volcano_Fr.jpg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  },
+  {
+    "slug": "tears-of-steel",
+    "title": "Tears of Steel",
+    "year": 2012,
+    "genre": "Science fiction",
+    "glow": "#33506e",
+    "overview": "In a future Amsterdam, warriors and scientists meet in the Old Church. They restage one painful moment from the past to save the world from its robots.",
+    "minutes": 12,
+    "countries": ["Netherlands"],
+    "imdbId": "tt2285752",
+    "directors": ["Ian Hubert"],
+    "writers": ["Ian Hubert"],
+    "composers": [],
+    "cast": [
+      {
+        "name": "Derek de Lint"
+      },
+      {
+        "name": "Sergio Hasselbaink"
+      },
+      {
+        "name": "Rogier Schippers"
+      },
+      {
+        "name": "Vanja Rukavina"
+      },
+      {
+        "name": "Denise Rebergen"
+      }
+    ],
+    "services": ["Apple TV", "MUBI"],
+    "cover": {
+      "src": "/sample/posters/tears.webp",
+      "width": 440,
+      "height": 652,
+      "file": "Tos-poster",
+      "author": "Blender Foundation | Project Mango",
+      "source": "https://commons.wikimedia.org/wiki/File:Tos-poster.png",
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    }
+  },
+  {
+    "slug": "truth-and-justice",
+    "title": "Truth and Justice",
+    "year": 2019,
+    "genre": "Drama",
+    "glow": "#16211f",
+    "overview": "A young farmer buys poor, wet land and swears to make it bloom. Years of work and a war with his neighbor cost him the people he did it for.",
+    "minutes": 165,
+    "countries": ["Estonia"],
+    "imdbId": "tt5593384",
+    "directors": ["Tanel Toom"],
+    "writers": ["Tanel Toom"],
+    "composers": ["Mihkel Zilmer"],
+    "cast": [
+      {
+        "name": "Priit Loog",
+        "role": "Andres"
+      },
+      {
+        "name": "Priit Võigemast",
+        "role": "Pearu"
+      },
+      {
+        "name": "Maiken Pius",
+        "role": "Krõõt"
+      },
+      {
+        "name": "Simeoni Sundja",
+        "role": "Juss"
+      },
+      {
+        "name": "Ester Kuntu",
+        "role": "Mari"
+      },
+      {
+        "name": "Indrek Sammul"
+      }
+    ],
+    "services": ["Netflix", "Max"],
+    "cover": {
+      "src": "/sample/posters/truth.webp",
+      "width": 440,
+      "height": 652,
+      "file": "TODE JA OIGUS põhiposter",
+      "author": "Allfilm",
+      "source": "https://commons.wikimedia.org/wiki/File:TODE_JA_OIGUS_p%C3%B5hiposter.jpg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  },
+  {
+    "slug": "tug-of-war",
+    "title": "Tug of War",
+    "year": 2021,
+    "genre": "Romance",
+    "glow": "#8c2f1c",
+    "overview": "In 1950s Zanzibar, a young rebel falls for a bride who has run from her marriage. Their love and the fight against British rule become the same secret.",
+    "countries": ["Tanzania"],
+    "imdbId": "tt15138462",
+    "directors": ["Amil Shivji"],
+    "writers": [],
+    "composers": [],
+    "cast": [],
+    "services": ["Prime Video", "MUBI"],
+    "cover": {
+      "src": "/sample/posters/tugofwar.webp",
+      "width": 440,
+      "height": 623,
+      "file": "Tug of War (Vuta N'Kuvute) Poster",
+      "author": "AmilShivji",
+      "source": "https://commons.wikimedia.org/wiki/File:Tug_of_War_(Vuta_N%27Kuvute)_Poster.jpg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  },
+  {
+    "slug": "sew-torn",
+    "title": "Sew Torn",
+    "year": 2024,
+    "genre": "Thriller",
+    "glow": "#c9cdcf",
+    "overview": "A seamstress with a failing shop finds a drug deal gone wrong on a mountain road. She has a case of money, a needle and thread, and three ways it could go.",
+    "minutes": 95,
+    "countries": ["United States", "Switzerland"],
+    "imdbId": "tt23157384",
+    "directors": ["Freddy Macdonald"],
+    "writers": ["Freddy Macdonald", "Fred Macdonald"],
+    "composers": ["Jacob Tardien"],
+    "cast": [
+      {
+        "name": "Eve Connolly",
+        "role": "Barbara Duggen"
+      },
+      {
+        "name": "Calum Worthy",
+        "role": "Joshua Armitage"
+      },
+      {
+        "name": "John Lynch",
+        "role": "Hudson Armitage"
+      },
+      {
+        "name": "K Callan"
+      },
+      {
+        "name": "Ron Cook"
+      },
+      {
+        "name": "Caroline Goodall"
+      }
+    ],
+    "services": ["Netflix", "Apple TV"],
+    "rottenTomatoes": 95,
+    "cover": {
+      "src": "/sample/posters/sewtorn.webp",
+      "width": 440,
+      "height": 626,
+      "file": "Sew Torn Poster",
+      "author": "Sew Torn, LLC",
+      "source": "https://commons.wikimedia.org/wiki/File:Sew_Torn_Poster.jpg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  }
+]

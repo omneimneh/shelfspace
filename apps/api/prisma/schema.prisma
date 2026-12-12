@@ -1,0 +1,160 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/database/generated"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+generator pothos {
+  provider     = "prisma-pothos-types"
+  clientOutput = "./generated/client.ts"
+  output       = "../src/database/pothos-types.ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// What every kind of work has in common. Movie-only facts live in Movie.
+model CatalogItem {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  kind       ItemKind
+  slug       String
+  title      String
+  year       Int
+  overview   String
+  status     PublishStatus @default(DRAFT)
+  /// A color from the cover. It only appears as light.
+  glow       String
+  /// The title, makers, and cast in plain lowercase words. See search-text.ts.
+  searchText String
+  genreId    String        @db.Uuid
+  genre      Genre         @relation(fields: [genreId], references: [id])
+  coverId    String        @unique @db.Uuid
+  cover      Image         @relation("cover", fields: [coverId], references: [id])
+  credits    Credit[]
+  movie      Movie?
+  createdAt  DateTime      @default(now()) @db.Timestamptz
+  updatedAt  DateTime      @updatedAt @db.Timestamptz
+
+  @@unique([kind, slug])
+  @@index([kind, status, year])
+  @@index([genreId])
+}
+
+enum ItemKind {
+  MOVIE
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Genre {
+  id    String        @id @default(uuid(7)) @db.Uuid
+  slug  String        @unique
+  name  String        @unique
+  items CatalogItem[]
+}
+
+/// Every image keeps its source and license. No license means public domain in the United States.
+model Image {
+  id          String       @id @default(uuid(7)) @db.Uuid
+  src         String
+  width       Int
+  height      Int
+  /// The name of the work at its source.
+  file        String
+  author      String?
+  source      String
+  licenseName String?
+  licenseUrl  String?
+  coverOf     CatalogItem? @relation("cover")
+  sceneOf     Feature?
+}
+
+model Person {
+  id      String   @id @default(uuid(7)) @db.Uuid
+  name    String   @unique
+  credits Credit[]
+}
+
+model Credit {
+  id       String      @id @default(uuid(7)) @db.Uuid
+  itemId   String      @db.Uuid
+  item     CatalogItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  personId String      @db.Uuid
+  person   Person      @relation(fields: [personId], references: [id])
+  job      Job
+  /// The character, for actors.
+  role     String?
+  /// The most important person comes first.
+  position Int
+
+  @@unique([itemId, personId, job])
+  @@index([personId])
+}
+
+enum Job {
+  DIRECTOR
+  WRITER
+  COMPOSER
+  ACTOR
+}
+
+model Movie {
+  itemId         String      @id @db.Uuid
+  item           CatalogItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  minutes        Int?
+  imdbId         String      @unique
+  /// A YouTube video from an official channel.
+  trailerId      String?
+  countries      String[]
+  rottenTomatoes Int?
+  metacritic     Int?
+  offers         Offer[]
+  feature        Feature?
+}
+
+model StreamingService {
+  id     String  @id @default(uuid(7)) @db.Uuid
+  slug   String  @unique
+  name   String  @unique
+  offers Offer[]
+}
+
+/// Where people in one country can watch a movie.
+model Offer {
+  movieId     String           @db.Uuid
+  movie       Movie            @relation(fields: [movieId], references: [itemId], onDelete: Cascade)
+  serviceId   String           @db.Uuid
+  service     StreamingService @relation(fields: [serviceId], references: [id])
+  /// ISO 3166-1 alpha-2.
+  countryCode String           @db.Char(2)
+  access      Access
+
+  @@id([movieId, countryCode, serviceId, access])
+  @@index([serviceId])
+}
+
+enum Access {
+  SUBSCRIPTION
+  RENT_OR_BUY
+}
+
+/// A movie that can open the home page, with a frame from the film.
+model Feature {
+  movieId      String @id @db.Uuid
+  movie        Movie  @relation(fields: [movieId], references: [itemId], onDelete: Cascade)
+  hook         String
+  sceneId      String @unique @db.Uuid
+  scene        Image  @relation(fields: [sceneId], references: [id])
+  thumbnailSrc String
+  /// Where the frame stays in view when a screen crops it, as a CSS position.
+  focus        String
+  focusSmall   String
+  position     Int    @unique
+}

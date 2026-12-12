@@ -68,7 +68,7 @@ The answer is both: the frontend is what users see, and the backend carries secu
 - A 3D reel of posters helps people who cannot decide what to watch.
 - Admins can import movies, review possible duplicates, and publish or unpublish them. Imports start as drafts.
 - Rotten Tomatoes and Metacritic scores stay hidden behind an off switch until their owners give permission.
-- The API uses GraphQL.
+- The API uses GraphQL, with Yoga as its server and Pothos for its types.
 - Posters with a Creative Commons license show a short credit next to the poster. It links to the image credits page, which lists every image with its author, source, license, and changes.
 - The site sets only needed cookies, so it shows no cookie banner. YouTube trailers ask for consent before they load. A footer button reopens the cookie choices.
 - The home page opens with a featured movie that covers the whole screen.
@@ -79,7 +79,7 @@ The answer is both: the frontend is what users see, and the backend carries secu
 
 ## Open questions
 
-- Which API framework and auth library do we use?
+- Which auth library do we use?
 - Can members write public reviews, or only rate movies?
 - Privacy and terms pages need the legal owner, contact address, and governing law.
 - Which address on the Cloudflare domain sends email?
