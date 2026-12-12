@@ -74,7 +74,6 @@ It handles keyboard use, focus, screen readers, and right-to-left languages, whi
 Each component has a Storybook story. Stories with interactions run as browser tests, so the design system can be checked without the app.
 Storybook needs the TypeScript 6 compiler to read component props, so only the `ui` package installs it next to TypeScript 7.
 
-
 ### Motion for thrown rows
 Dragging with a mouse needs real momentum, and browsers do not offer it. Motion calculates the glide, has an MIT license, and adds about 2 KB.
 Rows still use normal browser scrolling, so touch, trackpads, and the keyboard keep working. Our code handles the drag and the hover effects.
@@ -84,6 +83,10 @@ Embla replaces normal scrolling and assumes a 60 Hz screen. Blossom loses moment
 The site and admin need different slices of the same movie data. GraphQL lets each page ask for exactly what it shows, in one request.
 The trade-off is more setup than REST, and caching needs care because most requests use one address.
 
+### Credits and cookies without banners
+Creative Commons licenses allow credit in any reasonable way for the medium. A short credit next to each poster links to a full credits page.
+We set only needed cookies, so EU rules do not require a banner. YouTube can track visitors, so trailers ask first and remember the answer.
+A lawyer should confirm this before launch, and again if we add analytics.
 
 ### React Router in framework mode
 It gives server rendering, page metadata, and correct status codes, and it fits a separate API. Next.js was the main alternative, but it is heavier to self-host.
@@ -91,6 +94,11 @@ It gives server rendering, page metadata, and correct status codes, and it fits 
 ### Cinema design
 The app looks like a dark movie theater with lit library shelves, so visitors understand at once that it is about movies. See [docs/design-system.md](docs/design-system.md).
 Film scenes, particles, and the 3D reel cost more to build and test than a plain grid. Strict motion rules keep them fast.
+
+### Streaming services without logos
+Service buttons show names only. Apple requires a written license for its logos, and Netflix licenses its files for press work.
+HBO Max shares its brand guide after approval, Amazon limits its logos to partners, and MUBI publishes no permission. Checked on 2026-12-12.
+A service can get its icon when its owner allows this use.
 
 ### Outside data for a new catalog
 A new app has few ratings and reviews, so outside data makes it useful from the first day. We never scrape other sites.
@@ -129,6 +137,10 @@ In production with real users, we would move to a costlier database plan with ba
 - **Rejected designs:** the author also rejected the second round. It was striking, but it looked like an art gallery and not like a movie site.
 - **Missed feature:** the AI left trailers out of the movie page. The author caught this and called it very important.
 - **Corrected structure:** the AI proposed UI components inside the web app. The author asked for a separate package and a clear boundary between the site and admin.
+- **Changed layout:** the AI put image credits as plain text at the end of the page. The author asked for credits near the images, so they now sit by each poster and link to a credits page.
+- **Changed sections:** the AI drafted home sections for one director and for this century. The author asked for genres and movie age instead, which work for any catalog.
 - **Reorganized code:** the AI kept all components in one flat folder. The author asked for folders by group, which makes the library easier to browse.
 - **Neutral component names:** the AI gave basic components themed names, such as a "theater" dialog. The author asked for neutral ones, so the parts stay reusable.
+- **Rejected quality:** the first drag gesture from the AI had no momentum and froze hover effects. The author asked for library research and then chose Motion.
+- **Changed feature:** the AI showed movie age as buttons for each decade, and then as a dial for one year. The author asked for a time machine that selects a range of years.
 - **Simplified suggestion:** the AI proposed writing our own parental guidance. The author asked for a link to existing guidance instead, which needs no upkeep.

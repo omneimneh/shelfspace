@@ -1,5 +1,21 @@
 import { type RouteConfigEntry, relative } from '@react-router/dev/routes';
 
-const { index } = relative(import.meta.dirname);
+const { index, layout, route } = relative(import.meta.dirname);
 
-export const siteRoutes: RouteConfigEntry[] = [index('./pages/home.tsx')];
+const unfinished = (path: string) =>
+  route(path, './pages/unfinished.tsx', { id: `unfinished-${path}` });
+
+export const siteRoutes: RouteConfigEntry[] = [
+  layout('./layout.tsx', [
+    index('./pages/home.tsx'),
+    route('credits', './pages/credits.tsx'),
+    route('lists', './pages/lists.tsx'),
+    route('sign-in', './pages/sign-in.tsx'),
+    unfinished('movies'),
+    unfinished('movies/:slug'),
+    unfinished('reel'),
+    unfinished('privacy'),
+    unfinished('terms'),
+    route('*', './pages/not-found.tsx'),
+  ]),
+];
